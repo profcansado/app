@@ -9,7 +9,7 @@
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v7";
+const CACHE = "app-pc-v8";
 const SHELL = [
   "./",
   "./index.html",
@@ -18,7 +18,7 @@ const SHELL = [
   "./css/parque.css?v=cabecalho1",
   "./css/app.css?v=cabecalho1",
   "./js/config.js?v=cabecalho1",
-  "./js/auth.js?v=2",
+  "./js/auth.js?v=teste7dias1",
   "./js/md.js?v=cabecalho1",
   "./js/data-loader.js?v=cabecalho1",
   "./js/extra-format.js?v=cabecalho1",
@@ -47,7 +47,7 @@ const SHELL = [
   "./data/extras.js?v=cabecalho1",
   "./data/search-index.js?v=cabecalho1",
   "./js/app-shell.js?v=cabecalho1",
-  "./js/app.js?v=cabecalho1",
+  "./js/app.js?v=teste7dias1",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
