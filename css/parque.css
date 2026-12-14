@@ -188,10 +188,32 @@ h1,h2,h3,.section-title,.page-head h1,.lesson-hero h1,.login-card h1{
 .crumbs{font-weight:700}.crumbs a{color:var(--pq-azul)}
 .mini-title{font-family:'Archivo',Arial,sans-serif;text-transform:uppercase}
 
-/* topo: creme, borda grossa embaixo, menu em pílulas */
+/* topo: creme, borda grossa embaixo, menu em pílulas.
+   Grade de duas linhas (marca+busca+ações / navegação) para nada
+   espremer nem sobrepor em nenhuma largura: marca, busca, 7 pílulas,
+   instalar e sair nunca couberam numa linha só dentro de 1120px —
+   a busca encolhia até o botão "Buscar" vazar sobre o "Início". */
 .topbar{background:var(--pq-creme);color:var(--pq-tinta);border-bottom:4px solid var(--pq-tinta);box-shadow:none}
-.topbar-inner{max-width:1120px;padding:10px 16px;flex-wrap:wrap}
-.brand{color:var(--pq-tinta)}
+.topbar-inner{max-width:1120px;margin:0 auto;padding:10px 16px;display:grid;align-items:center;
+  grid-template-columns:auto minmax(180px,1fr) auto auto;
+  grid-template-areas:"brand search instalar sair" "nav nav nav nav";
+  column-gap:12px;row-gap:10px}
+.brand{grid-area:brand;color:var(--pq-tinta);min-width:0}
+.topbar-search{grid-area:search;min-width:0}
+.topbar-search input{min-width:0}
+.topbar-search button{flex:0 0 auto}
+.topbar nav{grid-area:nav}
+.btn-instalar{grid-area:instalar}
+.btn-logout{grid-area:sair;margin-left:0}
+@media(max-width:980px){
+  .brand-name{font-size:14px}
+  .brand-name small{display:none}
+}
+@media(max-width:760px){
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand sair" "search search";padding:8px 12px;row-gap:8px}
+  .topbar-home .topbar-inner{grid-template-areas:"brand sair"}
+}
 .brand-mark{width:38px;height:38px;border-radius:11px;background:var(--pq-amarelo);color:var(--pq-tinta);
   border:var(--pq-borda);box-shadow:3px 3px 0 var(--pq-tinta);font-family:'Archivo',Arial,sans-serif}
 .brand-name{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:15px}
@@ -600,10 +622,6 @@ input,select,textarea{font-size:16px}
 }
 .gp-resultado .prompt-text{color:var(--pq-tinta)}
 .gp-resultado .prompt-free{color:var(--pq-verde)}
-@media(min-width:761px) and (max-width:1250px){
-  .topbar-search{order:3;flex-basis:100%}
-  .topbar nav{margin-left:auto}
-}
 
 /* ---------- dinâmicas dentro de Ferramentas (destaque) ---------- */
 .pq-dinamicas-destaque{position:relative;overflow:hidden;background:var(--pq-vermelho);color:#fff;
@@ -623,10 +641,6 @@ input,select,textarea{font-size:16px}
 .pq-dd-meio{width:190px;height:95px;border-radius:190px 190px 0 0;background:var(--pq-azul);right:120px;bottom:0}
 .pq-dd-barra{width:130px;height:32px;border-radius:10px;background:var(--pq-verde);right:36px;bottom:38px;transform:rotate(-4deg)}
 @media(max-width:760px){.pq-dd-formas{display:none}.pq-dinamicas-destaque{padding:20px 16px}}
-@media(min-width:761px) and (max-width:1400px){
-  .topbar-search{order:3;flex-basis:100%}
-  .topbar nav{margin-left:auto}
-}
 @media(max-width:760px){
   .bottomnav a,.bottomnav button{font-size:10.5px;letter-spacing:-.2px}
 }
