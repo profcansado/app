@@ -58,6 +58,12 @@ button{font-family:inherit;cursor:pointer}
   padding:0;background:transparent;color:#fff;display:flex;align-items:center;justify-content:center}
 .btn-logout svg{width:19px;height:19px}
 .btn-logout:hover{background:rgba(255,255,255,.14)}
+.topbar nav a.blog-link{color:var(--yellow);font-weight:800;background:rgba(255,196,0,.16);border-radius:999px;padding:6px 12px}
+.topbar nav a.blog-link:hover{background:rgba(255,196,0,.3);color:#fff}
+.footer .footer-blog{display:inline-block;margin-top:8px;font-weight:800;color:var(--indigo-2);text-decoration:none;
+  border-bottom:3px solid var(--yellow);padding-bottom:1px}
+.footer .footer-blog:hover{color:var(--indigo)}
+
 .topbar-home .topbar-search{display:none}
 
 /* ---------- barra de navegação inferior (só no celular) ---------- */
