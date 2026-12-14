@@ -2,51 +2,52 @@
 // Regras de segurança (não afrouxar):
 // 1. Só intercepta GET da MESMA origem. Login/Supabase (outra origem),
 //    POST e qualquer chamada de auth passam direto, sem cache.
-// 2. HTML, JS, CSS e dados são NETWORK-FIRST: com internet, sempre vem
-//    a versão nova do servidor; o cache é só reserva para offline.
-//    Assim uma atualização nunca fica presa servindo app velho.
+// 2. HTML, JS, CSS e dados são NETWORK-FIRST com cache:"no-cache":
+//    com internet, sempre revalida no servidor (o cache HTTP do
+//    GitHub Pages, max-age=600, NÃO pode segurar a versão velha);
+//    o Cache Storage é só reserva para offline.
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v4";
+const CACHE = "app-pc-v6";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=busca1",
-  "./css/parque.css?v=busca1",
-  "./css/app.css?v=busca1",
-  "./js/config.js?v=busca1",
+  "./css/style.css?v=mapa1",
+  "./css/parque.css?v=mapa1",
+  "./css/app.css?v=mapa1",
+  "./js/config.js?v=mapa1",
   "./js/auth.js?v=2",
-  "./js/md.js?v=busca1",
-  "./js/data-loader.js?v=busca1",
-  "./js/extra-format.js?v=busca1",
-  "./js/parque-dinamicas.js?v=busca1",
-  "./js/parque-dinamicas-fi.js?v=busca1",
-  "./js/parque-dinamicas-fii.js?v=busca1",
-  "./js/parque-dinamicas-em.js?v=busca1",
-  "./js/parque-textos.js?v=busca1",
-  "./js/conteudo-dinamicas2.js?v=busca1",
-  "./js/conteudo-dinamicas-meta.js?v=busca1",
-  "./js/conteudo-textos2.js?v=busca1",
-  "./js/conteudo-textos-extra.js?v=busca1",
-  "./js/conteudo-textos-regionais.js?v=busca1",
-  "./js/conteudo-sequencias.js?v=busca1",
-  "./js/conteudo-avaliacao.js?v=busca1",
-  "./js/conteudo-gestao.js?v=busca1",
-  "./js/conteudo-enem.js?v=busca1",
-  "./js/views-sequencias.js?v=busca1",
-  "./js/views-avaliacao.js?v=busca1",
-  "./js/views-gestao.js?v=busca1",
-  "./js/views-enem-treino.js?v=busca1",
-  "./js/views-turmas.js?v=busca1",
-  "./js/parque.js?v=busca1",
+  "./js/md.js?v=mapa1",
+  "./js/data-loader.js?v=mapa1",
+  "./js/extra-format.js?v=mapa1",
+  "./js/parque-dinamicas.js?v=mapa1",
+  "./js/parque-dinamicas-fi.js?v=mapa1",
+  "./js/parque-dinamicas-fii.js?v=mapa1",
+  "./js/parque-dinamicas-em.js?v=mapa1",
+  "./js/parque-textos.js?v=mapa1",
+  "./js/conteudo-dinamicas2.js?v=mapa1",
+  "./js/conteudo-dinamicas-meta.js?v=mapa1",
+  "./js/conteudo-textos2.js?v=mapa1",
+  "./js/conteudo-textos-extra.js?v=mapa1",
+  "./js/conteudo-textos-regionais.js?v=mapa1",
+  "./js/conteudo-sequencias.js?v=mapa1",
+  "./js/conteudo-avaliacao.js?v=mapa1",
+  "./js/conteudo-gestao.js?v=mapa1",
+  "./js/conteudo-enem.js?v=mapa1",
+  "./js/views-sequencias.js?v=mapa1",
+  "./js/views-avaliacao.js?v=mapa1",
+  "./js/views-gestao.js?v=mapa1",
+  "./js/views-enem-treino.js?v=mapa1",
+  "./js/views-turmas.js?v=mapa1",
+  "./js/parque.js?v=mapa1",
   // dados principais do Pack: offline de verdade depois da 1ª visita
-  "./data/manifest.js?v=busca1",
-  "./data/extras.js?v=busca1",
-  "./data/search-index.js?v=busca1",
-  "./js/app-shell.js?v=busca1",
-  "./js/app.js?v=busca1",
+  "./data/manifest.js?v=mapa1",
+  "./data/extras.js?v=mapa1",
+  "./data/search-index.js?v=mapa1",
+  "./js/app-shell.js?v=mapa1",
+  "./js/app.js?v=mapa1",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -57,7 +58,12 @@ const SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(SHELL))
+      // cache:"reload" ignora o cache HTTP: o precache guarda os
+      // arquivos NOVOS, não cópias velhas com nome de cache novo.
+      // Um arquivo que falhar não derruba o resto do shell.
+      .then((cache) => Promise.all(SHELL.map((url) =>
+        cache.add(new Request(url, { cache: "reload" })).catch(() => {})
+      )))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -95,16 +101,20 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // network-first: app sempre novo com internet; cache só offline
+  // network-first revalidando sempre (no-cache): nem o cache HTTP
+  // segura HTML/JS/CSS velhos; Cache Storage só entra offline
   event.respondWith(
-    fetch(req).then((res) => {
+    fetch(req, { cache: "no-cache" }).then((res) => {
       if (res && res.ok) {
         const copia = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copia));
       }
       return res;
     }).catch(() =>
-      caches.match(req).then((cached) => cached || caches.match("./index.html"))
+      // ignoreSearch: offline funciona mesmo se o ?v= da página
+      // diferir do ?v= guardado no precache
+      caches.match(req, { ignoreSearch: true })
+        .then((cached) => cached || caches.match("./index.html"))
     )
   );
 });
