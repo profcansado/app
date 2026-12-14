@@ -218,7 +218,7 @@ const PackAuth = (function () {
         // não no corpo — no corpo ele é ignorado e o link volta
         // para a Site URL (página de vendas). Bug confirmado
         // em 11/12/2026.
-        const destino = encodeURIComponent("https://profcansado.github.io/pack-professor-cansado/"); // endereço técnico do redirect: só trocar p/ /app/ quando o redirecionamento preservar o #access_token e o /app/ estiver na allowlist do Supabase
+        const destino = encodeURIComponent("https://profcansado.github.io/app/"); // /app/ na allowlist do Supabase desde 2026-12-14 (migração)
         const r = await authFetch("/auth/v1/recover?redirect_to=" + destino, {
           method: "POST",
           body: JSON.stringify({ email: String(email || "").trim().toLowerCase() })
