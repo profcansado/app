@@ -176,6 +176,28 @@
     ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts).map(x=>x.g);
     return {dinamicas,textos,sequencias,gestao};
   }
+  // Filtro matéria + ano sobre o resultado da busca (e sobre o acervo
+  // inteiro quando não há texto): é o que a busca da home promete.
+  function anoCombina(anos, etapas, etapa, anoLabel){
+    if(!etapa && !anoLabel) return true;
+    const normAno=a=>String(a||"").replace(/\s*EM$/,"").trim();
+    if(anoLabel && (anos||[]).map(normAno).includes(normAno(anoLabel))) return true;
+    // sem ano específico daquela série, vale a etapa inteira
+    return !!(etapa && (etapas||[]).includes(etapa) && !(anos||[]).length);
+  }
+  function filtrarBusca(res, materia, etapa, anoLabel){
+    const matOk=lista=>!materia || (lista||[]).includes(materia) || (lista||[]).includes("Todas as matérias");
+    return {
+      dinamicas:(res.dinamicas||[]).filter(d=>matOk(d.materias)&&anoCombina(d.anos,d.etapas,etapa,anoLabel)),
+      textos:(res.textos||[]).filter(t=>(!materia||t.materia===materia)&&anoCombina(t.anos,t.etapas,etapa,anoLabel)),
+      sequencias:(res.sequencias||[]).filter(x=>!materia||x.materia===materia),
+      gestao:res.gestao||[]
+    };
+  }
+  function todosParque(){
+    return {dinamicas:P.dinamicas.slice(),textos:P.textos.slice(),
+      sequencias:(C.sequencias||[]).slice(),gestao:(C.gestao||[]).slice()};
+  }
   function sugestoesBusca(){
     const base=["fotossíntese","fração","cordel","poesia","turma agitada","ditado","Camões","revisão","sem material","ENEM"];
     const mats=[...new Set(P.textos.map(t=>t.materia))];
@@ -275,7 +297,7 @@
       ${favHTML?`<p class="pq-rotulo" style="margin-top:14px">♥ Seus favoritos</p><div class="pq-minis">${favHTML}</div>`:""}
     </section>`;
   }
-  function homeHTML() {
+  function homeHTML(materias) {
     const din = P.dinamicas[indiceDoDia(P.dinamicas.length, 1)];
     const tex = P.textos[indiceDoDia(P.textos.length, 2)];
     return `<section class="pq pq-hero" aria-label="Hoje na sua sala">
@@ -286,17 +308,29 @@
       </div>
       <span class="pq-saudacao">${saudacao()} · Hoje na sua sala</span>
       <h1>Nunca falte <span class="pq-marcado">ideia boa</span> na sua <span class="pq-azul">aula</span>.</h1>
-      <p class="pq-sub">Me conta a situação — eu te entrego dinâmica, texto para imprimir e planejamento pronto. Em segundos, não em horas.</p>
-      <form class="pq-busca" id="hero-search" role="search">
-        <input type="search" name="q" list="pq-sugestoes" placeholder="Busque tudo: fração, poesia, turma agitada, Camões…" aria-label="Buscar planejamento, dinâmica ou texto" autocomplete="off">
-        <datalist id="pq-sugestoes">${sugestoesBusca().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
-        <button type="submit">Buscar no app</button>
+      <p class="pq-sub">Busque pelo tema — ou só escolha a <b>matéria</b> e o <b>ano</b> da sua turma. Eu te entrego planejamento, dinâmica e texto para imprimir.</p>
+      <form class="pq-busca-form" id="hero-search" role="search">
+        <div class="pq-busca">
+          <input type="search" name="q" list="pq-sugestoes" placeholder="Tema ou palavra: fração, poesia, Camões…" aria-label="Buscar planejamento, dinâmica ou texto" autocomplete="off">
+          <datalist id="pq-sugestoes">${sugestoesBusca().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
+          <button type="submit">Buscar</button>
+        </div>
+        <div class="pq-busca-filtros">
+          <label>Matéria
+            <select class="pq-select" name="materia" aria-label="Filtrar por matéria">
+              <option value="">Todas as matérias</option>
+              ${(materias && materias.length ? materias : [...new Set(P.textos.map(t=>t.materia))].sort((a,b)=>a.localeCompare(b,"pt-BR"))).map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}
+            </select></label>
+          <label>Ano / etapa
+            <select class="pq-select" name="ano" aria-label="Filtrar por ano ou etapa">
+              <option value="">Todos os anos</option>
+              <optgroup label="Fundamental I">${[1,2,3,4,5].map(n=>`<option value="fi|${n}o">${n}º ano</option>`).join("")}</optgroup>
+              <optgroup label="Fundamental II">${[6,7,8,9].map(n=>`<option value="fii|${n}o">${n}º ano</option>`).join("")}</optgroup>
+              <optgroup label="Ensino Médio">${[1,2,3].map(n=>`<option value="em|${n}a">${n}ª série</option>`).join("")}</optgroup>
+            </select></label>
+        </div>
+        <p class="pq-busca-dica">Ex.: <b>Matemática + 6º ano</b> já lista as aulas, dinâmicas e textos da turma — sem digitar nada.</p>
       </form>
-      <p class="pq-rotulo">Qual é a situação agora?</p>
-      <div class="pq-situacoes">
-        ${SITUACOES.map(([id, rotulo], i) =>
-          `<a class="pq-chip${i === 0 ? " pq-chip-verm" : i === 1 ? " pq-chip-azul" : ""}" href="#/dinamicas?situacao=${id}">${rotulo}</a>`).join("")}
-      </div>
     </section>
 
     <div class="pq pq-mundos" aria-label="Áreas do app">
@@ -311,7 +345,7 @@
         <p>Poesia, texto de 1 página e leituras ilustradas de arte e patrimônio regional.</p></a>
       <a class="pq-mundo pq-m-verde" href="#/ferramentas"><span class="pq-mundo-num" aria-hidden="true">4</span>
         <span class="pq-mundo-tag">Usar na hora</span><h3>Ferramentas da Sala</h3>
-        <p>Cronômetro, sorteador, semáforo de barulho e grupos.</p></a>
+        <p>Cronômetro, sorteador, barulho, grupos e gerador de prompt.</p></a>
       <a class="pq-mundo pq-m-rosa" href="#/enem"><span class="pq-mundo-num" aria-hidden="true">5</span>
         <span class="pq-mundo-tag">Reta final</span><h3>Terra do ENEM</h3>
         <p>Temas, simulado e redações nota 1000.</p></a>
@@ -332,45 +366,38 @@
         <p>Blog: dinâmicas, jogos e notícias da educação explicadas.</p></a>
     </div>
 
-    ${painelContinuar()}
     <div class="pq pq-dupla">
-      <section class="pq-painel" aria-label="Ideia do dia">
-        <h2>Ideia do dia</h2>
-        <p class="pq-painel-sub">Uma dinâmica e um texto para hoje — amanhã tem outros.</p>
-        ${din ? `<div class="pq-ideia"><b class="pq-ideia-titulo">${esc(din.titulo)}</b>
-          <p>${esc(din.resumo)} (${din.tempoMin} min · ${esc(din.materiais)})</p>
-          <a class="pq-btn pq-btn-sm pq-btn-vermelho" href="#/dinamicas?destaque=${esc(din.id)}">Ver a dinâmica</a></div>` : ""}
-        ${tex ? `<div class="pq-ideia"><b class="pq-ideia-titulo">${esc(tex.titulo)}</b>
-          <p>${esc(tex.chamada)} — ${esc(tex.autor)} · ${esc(tex.materia)}</p>
-          <a class="pq-btn pq-btn-sm pq-btn-amarelo" href="#/texto/${esc(tex.id)}">${tex.secoes ? "Abrir leitura ilustrada" : "Imprimir em 1 página"}</a></div>` : ""}
-      </section>
-
-      <section class="pq-painel" aria-label="Montar minha aula">
-        <h2>Montar minha aula</h2>
-        <p class="pq-painel-sub">Situação + tempo + etapa = pacote pronto para aplicar.</p>
-        <form id="pq-montar">
-          <div class="pq-form-linha">
-            <label>Situação
-              <select class="pq-select" name="situacao">
-                ${SITUACOES.map(([id, r]) => `<option value="${id}">${r}</option>`).join("")}
+      <section class="pq-painel" aria-label="Aula pra amanhã">
+        <h2>Aula pra amanhã</h2>
+        <p class="pq-painel-sub">Escolha a matéria e o ano da turma — eu listo as aulas prontas dela.</p>
+        <form id="pq-amanha">
+          <div class="pq-busca-filtros">
+            <label>Matéria
+              <select class="pq-select" name="materia" aria-label="Matéria da aula de amanhã">
+                <option value="">Todas as matérias</option>
+                ${(materias && materias.length ? materias : [...new Set(P.textos.map(t=>t.materia))].sort((a,b)=>a.localeCompare(b,"pt-BR"))).map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}
               </select></label>
-            <label>Tempo
-              <select class="pq-select" name="tempo">
-                <option value="10">Até 10 min</option>
-                <option value="20" selected>Até 20 min</option>
-                <option value="50">Aula inteira (50)</option>
-              </select></label>
-            <label>Etapa
-              <select class="pq-select" name="etapa">
-                <option value="fi">Fundamental I</option>
-                <option value="fii" selected>Fundamental II</option>
-                <option value="em">Ensino Médio</option>
+            <label>Ano / etapa
+              <select class="pq-select" name="ano" aria-label="Ano da turma">
+                <option value="">Todos os anos</option>
+                <optgroup label="Fundamental I">${[1,2,3,4,5].map(n=>`<option value="fi|${n}o">${n}º ano</option>`).join("")}</optgroup>
+                <optgroup label="Fundamental II">${[6,7,8,9].map(n=>`<option value="fii|${n}o">${n}º ano</option>`).join("")}</optgroup>
+                <optgroup label="Ensino Médio">${[1,2,3].map(n=>`<option value="em|${n}a">${n}ª série</option>`).join("")}</optgroup>
               </select></label>
           </div>
-          <button class="pq-btn pq-btn-azul" type="submit">Montar meu pacote</button>
-          <button class="pq-btn pq-btn-amarelo" type="button" id="pq-surpreenda">Surpreenda-me</button>
+          <button class="pq-btn pq-btn-azul" type="submit" style="margin-top:14px">Ver aulas da minha turma</button>
         </form>
-        <div class="pq-pacote" id="pq-pacote" aria-live="polite"></div>
+      </section>
+
+      <section class="pq-painel" aria-label="Preciso pra agora">
+        <h2>Preciso pra agora</h2>
+        <p class="pq-painel-sub">A turma está aí, na sua frente? Toque na situação e aplique.</p>
+        <div class="pq-agora">
+          <a class="pq-agora-item" href="#/dinamicas?situacao=agitada"><b>Turma agitada</b><small>dinâmica pra baixar a energia</small></a>
+          <a class="pq-agora-item" href="#/dinamicas?situacao=sobrou-tempo"><b>Sobraram 10 minutos</b><small>atividade curta, sem preparar nada</small></a>
+          <a class="pq-agora-item" href="#/dinamicas?situacao=sem-material"><b>Sem material nenhum</b><small>só papel, caneta e a turma</small></a>
+          <a class="pq-agora-item" href="#/dinamicas?situacao=comeco-aula"><b>Começo de aula</b><small>abertura pra prender a atenção</small></a>
+        </div>
       </section>
     </div>`;
   }
@@ -425,6 +452,14 @@
       <button class="pq-btn pq-btn-sm" type="button" id="pq-outra">↻ Outra combinação</button>`;
   }
   function bindHome() {
+    const amanha = document.getElementById("pq-amanha");
+    if (amanha) amanha.addEventListener("submit", e => {
+      e.preventDefault();
+      const params = new URLSearchParams();
+      if (amanha.materia.value) params.set("materia", amanha.materia.value);
+      if (amanha.ano.value) params.set("ano", amanha.ano.value);
+      location.hash = "#/busca" + (params.toString() ? "?" + params.toString() : "");
+    });
     const form = document.getElementById("pq-montar");
     const pacote = document.getElementById("pq-pacote");
     if (!form || !pacote) return;
@@ -466,6 +501,14 @@
       (!f.materia || (d.materias || []).includes(f.materia)) &&
       (!f.bncc || (d.bncc || []).some(c => norm(c).indexOf(norm(f.bncc)) === 0)));
   }
+  // Seletor principal (matéria/ano): um toque, sem parede de chips.
+  function selectFiltro(campo, rotulo, valor, opcoes, attr){
+    return `<label class="pq-filtro-sel">${rotulo}
+      <select class="pq-select" ${attr}="${campo}" aria-label="Filtrar por ${rotulo.toLowerCase()}">
+        <option value="">${campo==="materia"?"Todas as matérias":campo==="ano"?"Todos os anos":"Todas"}</option>
+        ${opcoes.map(([v,r])=>`<option value="${esc(v)}"${String(v)===String(valor)?" selected":""}>${esc(r)}</option>`).join("")}
+      </select></label>`;
+  }
   function viewDinamicas(query) {
     const f = {
       situacao: query.get("situacao") || "", tempo: query.get("tempo") || "",
@@ -493,17 +536,19 @@
     return `<div class="pq">
       <div class="pq-cab"><h1>Terra das <span class="pq-marcado">Dinâmicas</span></h1>
       <p>${P.dinamicas.length} atividades lúdicas com material simples — filtre pela sua situação ou gire a roleta e aplique.</p></div>
-      <div class="pq-filtros pq-colecoes"><span class="pq-rotulo">Coleções</span>
-        ${COLECOES.map(([id, rotulo, pred]) => {
-          const n = P.dinamicas.filter(pred).length;
-          return `<a class="pq-chip pq-chip-colecao" href="#/dinamicas?colecao=${id}" aria-pressed="${f.colecao === id}">${rotulo} <small>(${n})</small></a>`;
-        }).join("")}
+      <div class="pq-busca-filtros pq-filtros-principais">
+        ${selectFiltro("materia","Matéria",f.materia,materiasDin.map(m=>[m,m]),"data-pq-select")}
+        ${selectFiltro("etapa","Etapa",f.etapa,[["fi","Fundamental I"],["fii","Fundamental II"],["em","Ensino Médio"]],"data-pq-select")}
+        ${selectFiltro("situacao","Situação",f.situacao,SITUACOES,"data-pq-select")}
       </div>
-      ${grupo("Situação", "situacao", SITUACOES)}
-      ${grupo("Etapa", "etapa", [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
-      <details class="pq-mais-filtros" ${(f.tempo || f.energia || f.objetivo || f.material || f.materia || f.bncc) ? "open" : ""}>
-        <summary>Mais filtros — matéria, BNCC, tempo, energia, material e objetivo</summary>
-        ${grupo("Matéria", "materia", materiasDin.map(m => [m, m]))}
+      <details class="pq-mais-filtros" ${(f.tempo || f.energia || f.objetivo || f.material || f.bncc || f.colecao) ? "open" : ""}>
+        <summary>Mais filtros — coleções, BNCC, tempo, energia, material e objetivo</summary>
+        <div class="pq-filtros pq-colecoes"><span class="pq-rotulo">Coleções</span>
+          ${COLECOES.map(([id, rotulo, pred]) => {
+            const n = P.dinamicas.filter(pred).length;
+            return `<a class="pq-chip pq-chip-colecao" href="#/dinamicas?colecao=${id}" aria-pressed="${f.colecao === id}">${rotulo} <small>(${n})</small></a>`;
+          }).join("")}
+        </div>
         <form class="pq-filtros" id="pq-filtro-bncc"><span class="pq-rotulo">Habilidade BNCC</span>
           <input class="pq-busca" type="search" name="bncc" value="${esc(f.bncc)}" placeholder="Ex.: EF06MA, EM13LP…" aria-label="Filtrar por código de habilidade BNCC" style="max-width:220px">
           <button class="pq-btn pq-btn-sm" type="submit">Filtrar</button>
@@ -528,6 +573,12 @@
     ["situacao", "tempo", "energia", "etapa", "objetivo", "colecao", "material", "materia", "bncc"].forEach(k => {
       const v = query.get(k); if (v) atual[k] = v;
     });
+    document.querySelectorAll("[data-pq-select]").forEach(sel => sel.addEventListener("change", () => {
+      const campo = sel.getAttribute("data-pq-select");
+      if (sel.value) atual[campo] = sel.value; else delete atual[campo];
+      const qs = new URLSearchParams(atual).toString();
+      location.hash = "#/dinamicas" + (qs ? "?" + qs : "");
+    }));
     document.querySelectorAll("[data-pq-filtro]").forEach(b => b.addEventListener("click", () => {
       const [campo, valor] = b.getAttribute("data-pq-filtro").split(":");
       if (valor) atual[campo] = valor; else delete atual[campo];
@@ -647,13 +698,15 @@
     return `<div class="pq">
       <div class="pq-cab"><h1>Biblioteca <span class="pq-marcado">Viva</span></h1>
       <p>${P.textos.length} textos para imprimir — poesia clássica e texto de 1 página A4 de todas as matérias, e leituras ilustradas de arte e patrimônio regional, com atividade pronta. Abra, imprima, aplique.</p></div>
-      ${grupo("Matéria", "materia", materia, materias.map(m => [m, m]))}
-      ${grupo("Etapa", "etapa", etapa, [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
-      ${grupo("Tipo", "tipo", tipo, [...new Set(P.textos.map(t=>t.tipo))].map(v=>[v, TIPO[v]||v]))}
-      ${regioes.length ? grupo("Região", "regiao", regiao, regioes.map(r => [r, r])) : ""}
-      <details class="pq-mais-filtros" ${(ano || tema || estado) ? "open" : ""}>
-        <summary>Mais filtros — ano/série, tema e estado</summary>
-        ${grupo("Ano/série", "ano", ano, anos.map(a => [a, a]))}
+      <div class="pq-busca-filtros pq-filtros-principais">
+        ${selectFiltro("materia","Matéria",materia,materias.map(m=>[m,m]),"data-pq-bselect")}
+        ${selectFiltro("ano","Ano / série",ano,anos.slice().sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})).map(a=>[a,a]),"data-pq-bselect")}
+      </div>
+      <details class="pq-mais-filtros" ${(etapa || tipo || regiao || tema || estado) ? "open" : ""}>
+        <summary>Mais filtros — etapa, tipo, região, tema e estado</summary>
+        ${grupo("Etapa", "etapa", etapa, [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
+        ${grupo("Tipo", "tipo", tipo, [...new Set(P.textos.map(t=>t.tipo))].map(v=>[v, TIPO[v]||v]))}
+        ${regioes.length ? grupo("Região", "regiao", regiao, regioes.map(r => [r, r])) : ""}
         ${grupo("Tema", "tema", tema, temas.map(t => [t, t]))}
         ${estados.length ? grupo("Estado", "estado", estado, estados.map(e => [e, e])) : ""}
       </details>
@@ -676,6 +729,12 @@
   function bindBiblioteca(query) {
     const atual = {};
     ["materia", "etapa", "tipo", "ano", "tema", "regiao", "estado"].forEach(k => { const v = query.get(k); if (v) atual[k] = v; });
+    document.querySelectorAll("[data-pq-bselect]").forEach(sel => sel.addEventListener("change", () => {
+      const campo = sel.getAttribute("data-pq-bselect");
+      if (sel.value) atual[campo] = sel.value; else delete atual[campo];
+      const qs = new URLSearchParams(atual).toString();
+      location.hash = "#/biblioteca" + (qs ? "?" + qs : "");
+    }));
     document.querySelectorAll("[data-pq-bfiltro]").forEach(b => b.addEventListener("click", () => {
       const bruto = b.getAttribute("data-pq-bfiltro");
       const i = bruto.indexOf(":");
@@ -772,7 +831,21 @@
   function viewFerramentas() {
     return `<div class="pq">
       <div class="pq-cab"><h1>Ferramentas <span class="pq-marcado">da Sala</span></h1>
-      <p>Para usar na hora da aula, projetando ou no celular: tempo, sorteio, barulho e grupos sem papelzinho perdido.</p></div>
+      <p>Para usar na hora da aula, projetando ou no celular: dinâmicas, tempo, sorteio, barulho, grupos sem papelzinho perdido — e o gerador de prompt com IA gratuita, logo abaixo.</p></div>
+      <section class="pq-dinamicas-destaque" aria-label="Dinâmicas">
+        <div class="pq-dd-texto">
+          <span class="pq-dd-selo">${P.dinamicas.length} dinâmicas</span>
+          <h2>Terra das <span class="pq-dd-marcado">Dinâmicas</span></h2>
+          <p>Atividade lúdica para qualquer situação e tempo: escolha pela situação da turma e aplique agora.</p>
+          <div class="pq-dd-acoes">
+            <a class="pq-btn pq-btn-vermelho" href="#/dinamicas">Ver todas as dinâmicas</a>
+            <a class="pq-chip" href="#/dinamicas?situacao=agitada">Turma agitada</a>
+            <a class="pq-chip" href="#/dinamicas?situacao=sobrou-tempo">Sobraram 10 minutos</a>
+            <a class="pq-chip" href="#/dinamicas?situacao=sem-material">Sem material</a>
+          </div>
+        </div>
+        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
+      </section>
       <div class="pq-ferramentas">
         <section class="pq-painel pq-ferramenta" aria-label="Cronômetro">
           <h2>Cronômetro</h2><p class="pq-painel-sub">Tempo da atividade, visível para a turma toda.</p>
@@ -1079,11 +1152,11 @@
   }
 
   window.PackParque = {
-    homeHTML, bindHome,
+    homeHTML, bindHome, painelContinuar,
     viewDinamicas, bindDinamicas,
     viewBiblioteca, bindBiblioteca,
     viewTexto, bindTexto,
     viewFerramentas, bindFerramentas,
-    pararFerramentas, buscarParque, sugestoesBusca, comparativoDb
+    pararFerramentas, buscarParque, filtrarBusca, todosParque, sugestoesBusca, comparativoDb
   };
 })();

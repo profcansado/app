@@ -214,13 +214,11 @@
       <form class="topbar-search" id="top-search"><input type="search" name="q" placeholder="Buscar planejamento, tema, matéria…" aria-label="Buscar"><button type="submit">Buscar</button></form>
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
-        <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>Dinâmicas</a>
-        <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca Viva</a>
         <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
         <a href="#/materias" class="${on("materias")}"${cur("materias")}>Matérias</a>
-        <a href="#/prompts" class="${on("prompts")}"${cur("prompts")}>Prompts</a>
-        <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
+        <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
+        <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
       <button class="btn-instalar" id="btn-instalar" type="button" title="Instalar o app na tela inicial">⬇ Instalar app</button>
@@ -228,10 +226,10 @@
     </div></header>
     <nav class="bottomnav" aria-label="Navegação do app">
       <a href="#/" class="${on("home")}"${cur("home")}>${NAV_ICONS.home}<span>Início</span></a>
-      <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>${NAV_ICONS.dinamicas}<span>Dinâmicas</span></a>
+      <a href="#/ferramentas" class="${on("ferramentas") || on("dinamicas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
       <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <button type="button" id="btn-mais" class="${["materias","prompts","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
     </nav>
     <div class="mais-fundo" id="mais-fundo" hidden></div>
     <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
@@ -240,9 +238,8 @@
       <p class="mais-sub">O Pack de Planejamentos e o resto do parque, num toque.</p>
       <div class="mais-grade">
         <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>142 volumes · 3.560 aulas BNCC</small></a>
-        <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos</small></a>
+        <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
         <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Temas, treino e simulado</small></a>
-        <a class="mais-item m-azul" href="#/prompts">${NAV_ICONS.prompts}<b>Prompts com IA</b><small>Gemini gratuito, copiar e colar</small></a>
         <a class="mais-item m-azul" href="#/sequencias">${NAV_ICONS.dinamicas}<b>Minha Semana Resolvida</b><small>Sequências de aulas por tema</small></a>
         <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
         <a class="mais-item m-rosa" href="#/gestao">${NAV_ICONS.home}<b>Gestão de Turma</b><small>Roteiros do que dizer e fazer</small></a>
@@ -505,7 +502,7 @@
       </div>
       <p>Você acabou de entrar no <b>App Professor Cansado</b> — o Pack de Planejamentos inteiro está aqui dentro, junto com dinâmicas, textos e ferramentas. Em menos de 1 minuto dá para sair daqui com a próxima aula pronta:</p>
       <ol class="onboarding-steps">
-        <li><b>1 · Conte a situação</b><span>Toque num chip logo abaixo — “Turma agitada”, “Sobraram 10 minutos” — e receba uma dinâmica que cabe no seu tempo.</span></li>
+        <li><b>1 · Escolha matéria e ano</b><span>Na busca logo abaixo, selecione a matéria e o ano da sua turma — ou digite um tema.</span></li>
         <li><b>2 · Busque tudo numa caixa só</b><span>Tema, matéria ou código BNCC: a busca encontra planejamento, dinâmica e texto de 1 página juntos.</span></li>
         <li><b>3 · Copie ou imprima</b><span>Abra a aula, copie o texto pronto do diário, ou imprima um texto da Biblioteca Viva em 1 página A4.</span></li>
       </ol>
@@ -539,23 +536,13 @@
     return `${topbar("home")}<main class="wrap">
       ${onboardingHTML()}
       <div id="instalar-dica"></div>
-      ${window.PackParque ? PackParque.homeHTML() : ""}
+      ${window.PackParque ? PackParque.homeHTML(subjects().map(x => x.name)) : ""}
       <div class="hero-stats pq-stats">
           <div><b>${vols.length || 142}</b>volumes</div>
           <div><b>${(lessons || 3560).toLocaleString('pt-BR')}</b>planejamentos</div>
           <div><b>${extras || 16}</b>materiais extras</div>
           <div><b>50 min</b>por aula</div>
         </div>
-
-      ${recentes.length ? `<h2 class="section-title">Continue de onde parou</h2>
-      <p class="section-sub">Suas últimas aulas abertas.</p>
-      <div class="lesson-list">${recentes.map(r => {
-        const v = volById(r.vol);
-        return `<a class="lesson-item" href="#/aula/${r.vol}/${r.n}">
-          <span class="lesson-num">${r.n}</span>
-          <span><h3>${esc(r.title)}</h3>
-          <p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>`;
-      }).join("")}</div>` : ""}
 
       ${(favoritos.length || aplicadas.length) ? `<h2 class="section-title">Minhas aulas</h2>
       <p class="section-sub">Suas aulas favoritas e as que você já aplicou — salvas neste aparelho.</p>
@@ -623,6 +610,17 @@
         <h3>${esc(x.title)}</h3><p>${esc(x.desc || "")}</p>
         <div class="meta">${(x.items && x.items.length) ? `<span><b>${x.items.length}</b> itens</span>` : `<span>Arquivo editável para download</span>`}<span>${x.pages ? x.pages + " páginas no PDF" : ""}</span></div></a>`).join("")}</div>
       <p style="margin-top:14px"><a class="btn btn-outline btn-sm" href="#/extras">Ver todos os extras →</a></p>
+      ${recentes.length ? `<h2 class="section-title">Continue de onde parou</h2>
+      <p class="section-sub">Suas últimas aulas abertas.</p>
+      <div class="lesson-list">${recentes.map(r => {
+        const v = volById(r.vol);
+        return `<a class="lesson-item" href="#/aula/${r.vol}/${r.n}">
+          <span class="lesson-num">${r.n}</span>
+          <span><h3>${esc(r.title)}</h3>
+          <p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>`;
+      }).join("")}</div>` : ""}
+
+      ${window.PackParque ? PackParque.painelContinuar() : ""}
     </main>${footer()}`;
   }
   function bindHome() {
@@ -631,8 +629,12 @@
     const f = document.getElementById("hero-search");
     if (f) f.addEventListener("submit", e => {
       e.preventDefault();
+      const params = new URLSearchParams();
       const q = f.q.value.trim();
-      if (q) location.hash = "#/busca?q=" + encodeURIComponent(q);
+      if (q) params.set("q", q);
+      if (f.materia && f.materia.value) params.set("materia", f.materia.value);
+      if (f.ano && f.ano.value) params.set("ano", f.ano.value);
+      location.hash = "#/busca" + (params.toString() ? "?" + params.toString() : "");
     });
     document.querySelectorAll("[data-unfav]").forEach(b => b.addEventListener("click", () => {
       const [vol, n] = b.dataset.unfav.split(":");
@@ -914,7 +916,43 @@
     }));
   }
 
-  function viewBusca(q) {
+  // Ano da busca: "fii|6o" -> {level, yearId, label, etapaLabel}
+  function anoBusca(valor) {
+    const [level, yearId] = String(valor || "").split("|");
+    const lv = ((D.manifest && D.manifest.levels) || []).find(l => l.id === level);
+    const y = lv && lv.years.find(x => x.id === yearId);
+    return y ? { valor, level, yearId, label: y.label, etapaLabel: lv.label } : null;
+  }
+  function buscaFormHTML(q, materia, anoValor) {
+    const levels = (D.manifest && D.manifest.levels) || [];
+    return `<form class="pq-busca-form" id="busca-form" role="search">
+      <div class="pq-busca">
+        <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" placeholder="Tema ou palavra: fração, poesia, Camões…" aria-label="Buscar no app inteiro" autocomplete="off">
+        <datalist id="pq-sugestoes-busca">${(window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8).map(x => `<option value="${esc(x)}"></option>`).join("")}</datalist>
+        <button type="submit">Buscar</button>
+      </div>
+      <div class="pq-busca-filtros">
+        <label>Matéria
+          <select class="pq-select" name="materia" aria-label="Filtrar por matéria">
+            <option value="">Todas as matérias</option>
+            ${subjects().map(x => `<option value="${esc(x.name)}"${x.name === materia ? " selected" : ""}>${esc(x.name)}</option>`).join("")}
+          </select></label>
+        <label>Ano / etapa
+          <select class="pq-select" name="ano" aria-label="Filtrar por ano ou etapa">
+            <option value="">Todos os anos</option>
+            ${levels.map(l => `<optgroup label="${esc(l.label.replace("Ensino ", ""))}">${l.years.map(y => {
+              const v = l.id + "|" + y.id;
+              return `<option value="${v}"${v === anoValor ? " selected" : ""}>${esc(y.label)}</option>`;
+            }).join("")}</optgroup>`).join("")}
+          </select></label>
+      </div>
+    </form>`;
+  }
+  function viewBusca(q, query) {
+    query = query || new URLSearchParams();
+    const materia = query.get("materia") || "";
+    const ano = anoBusca(query.get("ano") || "");
+    const temFiltro = !!(materia || ano);
     const nq = norm(q);
     const idx = D.searchIndex || [];
     const raiz = w => w.replace(/oes$/, "ao").replace(/es$/, "").replace(/s$/, "");
@@ -931,21 +969,27 @@
       }
       return pts;
     };
-    const results = words.length ? idx.map(it => ({it, pts: score(it)})).filter(x => x.pts >= 0)
-      .sort((a,b) => b.pts - a.pts).map(x => x.it) : [];
+    const casaFiltro = it =>
+      (!materia || it.subject === materia) &&
+      (!ano || (it.level === ano.level && it.yearLabel === ano.label));
+    const results = (words.length ? idx.map(it => ({it, pts: score(it)})).filter(x => x.pts >= 0)
+      .sort((a,b) => b.pts - a.pts).map(x => x.it) : idx.slice()).filter(casaFiltro);
     const shown = results.slice(0, 60);
-    const parque = (window.PackParque && q.trim()) ? PackParque.buscarParque(q) : {dinamicas:[], textos:[], sequencias:[], gestao:[]};
+    let parque = window.PackParque
+      ? (q.trim() ? PackParque.buscarParque(q) : PackParque.todosParque())
+      : {dinamicas:[], textos:[], sequencias:[], gestao:[]};
+    if (window.PackParque && temFiltro)
+      parque = PackParque.filtrarBusca(parque, materia, ano && ano.level, ano && ano.label);
+    if (temFiltro && !q.trim()) parque.gestao = [];
     const total = results.length + parque.dinamicas.length + parque.textos.length + (parque.sequencias||[]).length + (parque.gestao||[]).length;
     const sugestoes = (window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8);
-    if (!q.trim()) {
+    if (!q.trim() && !temFiltro) {
       const recentesB = getRecentes(), favoritosB = loadList(LS_FAV);
       return `${topbar("busca")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Busca</div>
       <div class="page-head"><h1>Buscar no app</h1>
-      <p>Tema, matéria, código BNCC ou a situação da turma — planejamentos, dinâmicas e textos juntos, enquanto você digita.</p></div>
-      <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
-        <input type="search" name="q" placeholder="Ex.: fração, poesia, turma agitada, EF05MA…" aria-label="Buscar no app inteiro" autocomplete="off" autofocus>
-        <button type="submit">Buscar</button></form>
+      <p>Digite um tema — ou só escolha a <b>matéria</b> e o <b>ano</b> da turma. Planejamentos, dinâmicas e textos juntos, num resultado só.</p></div>
+      ${buscaFormHTML("", "", "")}
       <p class="pq-rotulo" style="margin-top:22px">Comece por aqui</p>
       <div class="pq-situacoes">${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
       ${recentesB.length ? `<h2 class="section-title">Você abriu por último</h2>
@@ -958,14 +1002,14 @@
         <span><h3>${esc(r.title)}</h3><p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>`; }).join("")}</div>` : ""}
       </main>${footer()}`;
     }
+    const tituloBusca = [q.trim() ? "“" + q.trim() + "”" : "", materia, ano ? ano.label + " · " + ano.etapaLabel : ""]
+      .filter(Boolean).join(" — ");
     return `${topbar("busca")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Busca</div>
-      <div class="page-head"><h1>Resultados para “${esc(q)}”</h1>
-      <p>Uma busca só para o app inteiro: planejamentos do Pack, dinâmicas e textos da Biblioteca Viva — busque também por estado e região.</p></div>
-      <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
-        <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" aria-label="Buscar no app inteiro" autocomplete="off">
-        <datalist id="pq-sugestoes-busca">${sugestoes.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
-        <button type="submit">Buscar</button></form>
+      <div class="page-head"><h1>${esc(tituloBusca || "Buscar no app")}</h1>
+      <p>Planejamentos do Pack, dinâmicas e textos da Biblioteca Viva para essa combinação. Troque a matéria ou o ano e o resultado muda na hora.</p></div>
+      ${buscaFormHTML(q, materia, ano ? ano.valor : "")}
+      ${temFiltro ? `<p style="margin:10px 0 0"><a class="pq-btn pq-btn-sm" href="#/busca${q.trim() ? "?q=" + encodeURIComponent(q.trim()) : ""}">Limpar matéria e ano</a></p>` : ""}
       <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s) · ${(parque.sequencias||[]).length} sequência(s) · ${(parque.gestao||[]).length} roteiro(s) de gestão${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
       ${(parque.sequencias||[]).length ? `<h2 class="section-title">Sequências prontas</h2><div class="lesson-list">${parque.sequencias.slice(0,8).map(s=>`
         <a class="lesson-item" href="#/sequencia/${esc(s.id)}"><span class="lesson-num">${(s.aulas||[]).length} aulas</span>
@@ -983,20 +1027,26 @@
         <a class="result-item" href="#/aula/${r.vol}/${r.n}">
           <span class="path">${esc(r.yearLabel || "")} · ${esc(r.subject || "")} · Aula ${r.n}</span>
           <h3>${esc(r.title)}</h3></a>`).join("") : ""}
-      ${!total ? `<div class="empty"><b>Nada no app com “${esc(q)}”.</b><br>Tente uma palavra só, sem acento não tem problema. Ou comece por aqui:<br><br>
+      ${!total ? `<div class="empty"><b>Nada no app com essa combinação.</b><br>${temFiltro ? "Tire a matéria ou o ano para abrir o resultado — ou " : ""}tente uma palavra só, sem acento não tem problema. Ou comece por aqui:<br><br>
         ${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(" ")}</div>` : ""}
     </main>${footer()}`;
   }
   function bindBusca() {
     const f = document.getElementById("busca-form");
-    if (f) f.addEventListener("submit", e => {
-      e.preventDefault();
+    if (!f) return;
+    const vai = () => {
+      const params = new URLSearchParams();
       const q = f.q.value.trim();
-      if (q) location.hash = "#/busca?q=" + encodeURIComponent(q);
-    });
+      if (q) params.set("q", q);
+      if (f.materia && f.materia.value) params.set("materia", f.materia.value);
+      if (f.ano && f.ano.value) params.set("ano", f.ano.value);
+      location.hash = "#/busca" + (params.toString() ? "?" + params.toString() : "");
+    };
+    f.addEventListener("submit", e => { e.preventDefault(); vai(); });
+    [f.materia, f.ano].forEach(sel => { if (sel) sel.addEventListener("change", vai); });
   }
 
-  // ---------- prompts (#/prompts) ----------
+  // ---------- gerador de prompt (dentro de Ferramentas) ----------
   const GEN_TYPES = {
     planejamento: "Planejamento de aula",
     atividade: "Atividade pronta",
@@ -1056,61 +1106,68 @@
       if (p) copyText(p.prompt, "Prompt copiado! Cole no Gemini gratuito. ✓");
     }));
   }
-  function viewPrompts() {
-    return loadPrompts().then(() => {
-      const cats = D.promptCats || {};
-      const subs = subjects();
-      const levels = (D.manifest && D.manifest.levels) || [];
-      const anoOpts = levels.map(l => l.years.map(y => `<option value="${esc(y.label + " do " + l.label)}">${esc(y.label)} — ${esc(l.label)}</option>`).join("")).join("");
-      return `${topbar("prompts")}<main class="wrap">
-      <div class="crumbs"><a href="#/">Início</a> › Prompts com IA</div>
-      <div class="page-head"><h1>Prompts prontos com IA gratuita</h1>
-      <p>${(D.prompts || []).length} prompts do Pack de Planejamentos reunidos: os da seção 9 de cada planejamento e os 2 cadernos de prompts. Copie, cole no Gemini gratuito e receba o material pronto — sem pagar nada.</p></div>
-
-      <section class="gen-box">
-        <h2>Gerador de prompt</h2>
-        <p>Escolha ano, matéria, tema e tipo de conteúdo. O app monta o prompt completo — <b>copie e cole no Gemini gratuito</b>, que devolve o material pronto.</p>
-        <form id="gen-form" class="gen-form">
-          <label>Ano / série
-            <select id="gen-ano"><option value="">Não especificar</option>${anoOpts}</select></label>
-          <label>Matéria
-            <select id="gen-materia"><option value="">Todas as disciplinas</option>${subs.map(s => `<option value="${esc(s.name)}">${esc(s.name)}</option>`).join("")}</select></label>
-          <label>Tema da aula
-            <input id="gen-tema" type="text" placeholder="Ex.: fotossíntese, frações, cordel" autocomplete="off"></label>
-          <label>Tipo de conteúdo
-            <select id="gen-tipo">${Object.keys(GEN_TYPES).map(k => `<option value="${k}">${GEN_TYPES[k]}</option>`).join("")}</select></label>
-          <button class="btn btn-green" type="submit">Gerar prompt</button>
-        </form>
-        <div id="gen-result" hidden>
-          <div class="prompt-card">
-            <div class="prompt-seal-row"><span class="prompt-seal">✦ PROMPT</span><span class="prompt-free">Gemini gratuito + Flow gratuito</span></div>
-            <p class="prompt-text" id="gen-text"></p>
-            <div class="prompt-actions">
-              <button class="btn btn-yellow btn-sm" id="gen-copy">⧉ Copiar prompt</button>
-              <a class="btn btn-green btn-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Abrir Gemini gratuito ↗</a>
-            </div>
+  // Gerador de prompt: mora dentro de Ferramentas (a seção Prompts saiu
+  // da navegação a pedido de Igor; #/prompts redireciona para cá).
+  function promptSectionHTML() {
+    const subs = subjects();
+    const levels = (D.manifest && D.manifest.levels) || [];
+    const anoOpts = levels.map(l => `<optgroup label="${esc(l.label)}">${l.years.map(y => `<option value="${esc(y.label + " do " + l.label)}">${esc(y.label)}</option>`).join("")}</optgroup>`).join("");
+    return `<section class="pq gerador-prompt" id="gerador-prompt" aria-label="Gerador de prompt com IA gratuita">
+      <div class="gp-cab">
+        <span class="gp-selo">✦ IA gratuita</span>
+        <h2>Gerador de <span class="gp-marcado">prompt</span></h2>
+        <p>Três passos e o prompt sai pronto: copie, cole no <b>Gemini gratuito</b> e receba o material da aula — sem pagar nada.</p>
+      </div>
+      <form id="gen-form" class="gp-form">
+        <fieldset class="gp-passo gp-passo-azul">
+          <legend><span class="gp-num">1</span> Matéria e ano</legend>
+          <div class="gp-grade">
+            <label>Matéria
+              <select id="gen-materia"><option value="">Todas as disciplinas</option>${subs.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("")}</select></label>
+            <label>Ano / série
+              <select id="gen-ano"><option value="">Não especificar</option>${anoOpts}</select></label>
+          </div>
+        </fieldset>
+        <fieldset class="gp-passo gp-passo-vermelho">
+          <legend><span class="gp-num">2</span> Tema e tipo</legend>
+          <div class="gp-grade">
+            <label>Tema da aula
+              <input id="gen-tema" type="text" placeholder="Ex.: fotossíntese, frações, cordel" autocomplete="off"></label>
+            <label>O que você quer
+              <select id="gen-tipo">${Object.keys(GEN_TYPES).map(k => `<option value="${k}">${GEN_TYPES[k]}</option>`).join("")}</select></label>
+          </div>
+        </fieldset>
+        <div class="gp-passo gp-passo-verde gp-passo-acao">
+          <p class="gp-acao-titulo"><span class="gp-num">3</span> Gerar e copiar</p>
+          <button class="pq-btn pq-btn-verde gp-gerar" type="submit">✦ Gerar meu prompt</button>
+        </div>
+      </form>
+      <div id="gen-result" hidden>
+        <div class="prompt-card gp-resultado">
+          <div class="prompt-seal-row"><span class="prompt-seal">✦ PROMPT PRONTO</span><span class="prompt-free">Gemini gratuito + Flow gratuito</span></div>
+          <p class="prompt-text" id="gen-text"></p>
+          <div class="prompt-actions">
+            <button class="btn btn-yellow btn-sm" id="gen-copy">⧉ Copiar prompt</button>
+            <a class="btn btn-green btn-sm" href="https://gemini.google.com" target="_blank" rel="noopener">Abrir Gemini gratuito ↗</a>
           </div>
         </div>
-      </section>
-
-      <h2 class="section-title">Todos os prompts</h2>
-      <p class="section-sub">Filtre por finalidade, matéria ou palavra — cada prompt tem botão de copiar.</p>
-      <div class="filters" id="prompt-cat-filters">
-        <button class="filter-btn ${!promptState.cat ? "active" : ""}" data-cat="">Todas</button>
-        ${Object.keys(cats).map(k => `<button class="filter-btn ${promptState.cat === k ? "active" : ""}" data-cat="${k}">${esc(cats[k])}</button>`).join("")}
       </div>
-      <div class="prompt-search">
-        <input type="search" id="prompt-q" placeholder="Buscar no prompt… ex.: ditado, frações, inclusão" aria-label="Buscar prompt" value="${esc(promptState.q)}">
-        <select id="prompt-subject" aria-label="Filtrar por matéria">
-          <option value="">Todas as matérias</option>
-          ${subs.map(s => `<option value="${esc(s.name)}" ${promptState.subject === s.name ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
-        </select>
-      </div>
-      <p class="search-meta" id="prompt-count"></p>
-      <div id="prompt-list"></div>
-      <p style="text-align:center"><button class="btn btn-outline" id="prompt-more">Ver mais prompts</button></p>
-    </main>${footer()}`;
-    }).catch(() => viewError("Não consegui carregar os prompts. Verifique sua conexão e tente de novo."));
+      <details class="gp-biblioteca" id="prompt-biblioteca">
+        <summary>Prompts prontos do Pack — ver a biblioteca</summary>
+        <p class="gp-bib-sub">Os prompts da seção 9 de cada planejamento e dos cadernos de prompts, reunidos. Filtre e copie.</p>
+        <div class="filters" id="prompt-cat-filters"></div>
+        <div class="prompt-search">
+          <input type="search" id="prompt-q" placeholder="Buscar no prompt… ex.: ditado, frações, inclusão" aria-label="Buscar prompt" value="${esc(promptState.q)}">
+          <select id="prompt-subject" aria-label="Filtrar por matéria">
+            <option value="">Todas as matérias</option>
+            ${subs.map(x => `<option value="${esc(x.name)}" ${promptState.subject === x.name ? "selected" : ""}>${esc(x.name)}</option>`).join("")}
+          </select>
+        </div>
+        <p class="search-meta" id="prompt-count">Carregando prompts…</p>
+        <div id="prompt-list"></div>
+        <p style="text-align:center"><button class="btn btn-outline" id="prompt-more" style="display:none">Ver mais prompts</button></p>
+      </details>
+    </section>`;
   }
   function bindPrompts() {
     const gf = document.getElementById("gen-form");
@@ -1129,18 +1186,38 @@
       if (gc) gc.onclick = () => copyText(text, "Prompt copiado! Cole no Gemini gratuito. ✓");
       if (res) res.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-    document.querySelectorAll("#prompt-cat-filters .filter-btn").forEach(b => b.addEventListener("click", () => {
-      promptState.cat = b.dataset.cat; promptState.shown = 30;
-      document.querySelectorAll("#prompt-cat-filters .filter-btn").forEach(x => x.classList.toggle("active", x === b));
-      renderPromptList();
-    }));
+    // Biblioteca de prompts prontos: carrega só quando o professor abre.
+    const bib = document.getElementById("prompt-biblioteca");
+    let bibPronta = false;
+    function preparaBiblioteca() {
+      if (bibPronta) return;
+      bibPronta = true;
+      loadPrompts().then(() => {
+        const cats = D.promptCats || {};
+        const filtros = document.getElementById("prompt-cat-filters");
+        if (filtros) {
+          filtros.innerHTML = `<button class="filter-btn ${!promptState.cat ? "active" : ""}" data-cat="">Todas</button>` +
+            Object.keys(cats).map(k => `<button class="filter-btn ${promptState.cat === k ? "active" : ""}" data-cat="${k}">${esc(cats[k])}</button>`).join("");
+          filtros.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+            promptState.cat = b.dataset.cat; promptState.shown = 30;
+            filtros.querySelectorAll(".filter-btn").forEach(x => x.classList.toggle("active", x === b));
+            renderPromptList();
+          }));
+        }
+        renderPromptList();
+      }).catch(() => {
+        const c = document.getElementById("prompt-count");
+        if (c) c.textContent = "Não consegui carregar os prompts prontos. Verifique a conexão e abra de novo.";
+        bibPronta = false;
+      });
+    }
+    if (bib) bib.addEventListener("toggle", () => { if (bib.open) preparaBiblioteca(); });
     const q = document.getElementById("prompt-q");
     if (q) q.addEventListener("input", () => { promptState.q = q.value.trim(); promptState.shown = 30; renderPromptList(); });
-    const s = document.getElementById("prompt-subject");
-    if (s) s.addEventListener("change", () => { promptState.subject = s.value; promptState.shown = 30; renderPromptList(); });
+    const sEl = document.getElementById("prompt-subject");
+    if (sEl) sEl.addEventListener("change", () => { promptState.subject = sEl.value; promptState.shown = 30; renderPromptList(); });
     const more = document.getElementById("prompt-more");
     if (more) more.addEventListener("click", () => { promptState.shown += 60; renderPromptList(); });
-    renderPromptList();
   }
 
   // ---------- ENEM ----------
@@ -1421,12 +1498,7 @@
     if (r === "nivel") { app.innerHTML = viewNivel(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materias") { app.innerHTML = viewMaterias(); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materia") { app.innerHTML = viewMateria(a); bindChrome(); window.scrollTo(0, 0); return; }
-    if (r === "prompts") {
-      app.innerHTML = viewLoading(); bindChrome();
-      const h0 = location.hash;
-      viewPrompts().then(h => { if (location.hash !== h0) return; app.innerHTML = h; bindPrompts(); bindChrome(); window.scrollTo(0, 0); });
-      return;
-    }
+    if (r === "prompts") { location.hash = "#/ferramentas?prompt=1"; return; }
     if (r === "ano") { app.innerHTML = viewAno(a, b); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "volume" || r === "aula") {
       app.innerHTML = viewLoading(); bindChrome();
@@ -1447,7 +1519,7 @@
           .catch(() => { if (location.hash === h0) { app.innerHTML = viewError("Não consegui carregar o índice de busca. Confira a conexão e tente de novo."); bindChrome(); } });
         return;
       }
-      app.innerHTML = viewBusca(query.get("q") || ""); bindBusca(); bindChrome(); window.scrollTo(0, 0); return;
+      app.innerHTML = viewBusca(query.get("q") || "", query); bindBusca(); bindChrome(); window.scrollTo(0, 0); return;
     }
     if (r === "enem") {
       app.innerHTML = viewEnem(); bindEnem(); bindChrome();
@@ -1468,7 +1540,16 @@
       if (r === "dinamicas") { app.innerHTML = topbar("dinamicas") + '<main class="wrap">' + PackParque.viewDinamicas(query) + "</main>" + footer(); PackParque.bindDinamicas(query); }
       else if (r === "biblioteca") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewBiblioteca(query) + "</main>" + footer(); PackParque.bindBiblioteca(query); }
       else if (r === "texto") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewTexto(a) + "</main>" + footer(); PackParque.bindTexto(a); }
-      else { app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas() + "</main>" + footer(); PackParque.bindFerramentas(); }
+      else {
+        app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas() + promptSectionHTML() + "</main>" + footer();
+        PackParque.bindFerramentas(); bindPrompts();
+        bindChrome();
+        if (query.get("prompt")) {
+          const alvo = document.getElementById("gerador-prompt");
+          if (alvo) { alvo.scrollIntoView(); return; }
+        }
+        window.scrollTo(0, 0); return;
+      }
       bindChrome(); window.scrollTo(0, 0); return;
     }
     app.innerHTML = viewNotFound(); bindChrome(); window.scrollTo(0, 0);
@@ -1491,7 +1572,6 @@
       biblioteca: "Biblioteca Viva · App Professor Cansado",
       ferramentas: "Ferramentas da Sala · App Professor Cansado",
       materias: "Pack de Planejamentos · App Professor Cansado",
-      prompts: "Prompts com IA · App Professor Cansado",
       extras: "Materiais extras · App Professor Cansado",
       enem: "ENEM · App Professor Cansado",
       sequencias: "Minha Semana Resolvida · App Professor Cansado",
