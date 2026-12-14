@@ -837,3 +837,46 @@ input,select,textarea{font-size:16px}
   .estante-card,.estante-chip,.estante-abrir,.estante-sua{transition:none}
   .estante-card:hover,.estante-chip:hover,.estante-abrir:hover,.estante-sua:hover{transform:none}
 }
+
+/* Coleções especiais (área 05: Afro, Indígena, Financeira, Midiática e IA,
+   Climática, Saúde Mental e Convivência, Pensamento Computacional) */
+.col-cab{background:var(--col-fundo,#2456E6);color:var(--col-texto,#fff);
+  border:2.5px solid var(--pq-tinta);border-radius:20px;box-shadow:7px 7px 0 var(--pq-tinta);
+  padding:22px 24px;margin:4px 0 20px}
+.col-etiqueta{display:inline-block;background:#fff;color:var(--pq-tinta);
+  border:2px solid var(--pq-tinta);border-radius:999px;font-size:11px;font-weight:800;
+  letter-spacing:.7px;text-transform:uppercase;padding:3px 11px;margin-bottom:12px}
+.col-cab h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:clamp(28px,5vw,44px);line-height:.98;margin:0 0 10px;max-width:24ch}
+.col-cab p{margin:0 0 8px;font-size:16px;font-weight:600;max-width:78ch}
+.col-cab .col-cab-meta{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;opacity:.92}
+.col-cab .col-cab-pergunta{font-size:clamp(18px,3vw,23px);font-weight:800;line-height:1.3}
+.col-grade{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:30px}
+.col-plano-card{display:flex;flex-direction:column}
+.col-plano-card p:last-child{margin-top:auto}
+.col-pergunta{font-weight:700;font-size:15px}
+.col-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.col-leitor{background:var(--pq-branco);border:var(--pq-borda);border-radius:20px;
+  box-shadow:var(--pq-sombra);padding:26px 28px;margin-bottom:24px;
+  font-size:16.5px;line-height:1.65;color:var(--pq-tinta)}
+.col-leitor h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:19px;margin:24px 0 8px}
+.col-leitor h2:first-child{margin-top:0}
+.col-leitor p{margin:0 0 12px}
+.col-lista{margin:0 0 12px;padding-left:22px}
+.col-lista li{margin-bottom:7px}
+.col-nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:30px}
+/* nome longo de coleção (ex.: Pensamento Computacional) sem cortar no celular */
+@media(max-width:640px){
+  .estante-colecao .estante-nome{font-size:18px;letter-spacing:-.4px;max-width:100%}
+}
+.col-folha{display:none}
+body.pq-imprimindo .col-folha{display:block}
+.col-folha-corpo{font-size:14.5px;line-height:1.55}
+.col-folha-corpo h2{font-size:16px;text-transform:uppercase;margin:16px 0 6px}
+.col-folha-corpo p{margin:0 0 8px}
+@media(max-width:640px){
+  .col-grade{grid-template-columns:1fr;gap:14px}
+  .col-cab{padding:18px}
+  .col-leitor{padding:20px 18px;font-size:15.5px}
+}
