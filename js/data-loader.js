@@ -52,16 +52,27 @@ const PackData = (function () {
 
   return {
     ready: function () {
-      return !!(D.manifest && D.searchIndex && D.extras);
+      return !!(D.manifest && D.extras);
+    },
+    loadSearch: function () {
+      if (D.searchIndex) return Promise.resolve(D.searchIndex);
+      if (!this._searchLoading) {
+        this._searchLoading = loadOne("data/search-index.js")
+          .then(() => D.searchIndex)
+          .catch((e) => { this._searchLoading = null; throw e; });
+      }
+      return this._searchLoading;
     },
     // Carrega os 3 arquivos iniciais (antes eram <script> no HTML).
     boot: function () {
       if (_boot) return _boot;
-      _boot = (async function () {
-        await loadOne("data/manifest.js");
-        await loadOne("data/search-index.js");
-        await loadOne("data/extras.js");
-      })();
+      // Os 3 arquivos são independentes: carrega em paralelo.
+      // search-index (2,4 MB) fica fora do boot: só carrega na
+      // primeira busca, para a home abrir leve no celular.
+      _boot = Promise.all([
+        loadOne("data/manifest.js"),
+        loadOne("data/extras.js")
+      ]);
       return _boot;
     },
     loadVolume: function (id) {

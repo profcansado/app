@@ -198,37 +198,49 @@
     prompts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
     extras: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>',
     enem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>',
+    dinamicas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>',
+    biblioteca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+    ferramentas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
+    blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>',
     logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
   };
   function topbar(active) {
     const on = (k) => active === k ? "active" : "";
+    const cur = (k) => active === k ? ' aria-current="page"' : "";
     return `<header class="topbar${active === "home" ? " topbar-home" : ""}"><div class="topbar-inner">
       <a class="brand" href="#/"><span class="brand-mark">P</span>
         <span class="brand-name">Pack Professor Cansado<small>PLANEJAMENTOS BNCC</small></span></a>
       <form class="topbar-search" id="top-search"><input type="search" name="q" placeholder="Buscar planejamento, tema, matéria…" aria-label="Buscar"><button type="submit">Buscar</button></form>
       <nav class="topnav" aria-label="Navegação principal">
-        <a href="#/" class="${on("home")}">Início</a>
-        <a href="#/materias" class="${on("materias")}">Matérias</a>
-        <a href="#/prompts" class="${on("prompts")}">Prompts</a>
-        <a href="#/extras" class="${on("extras")}">Extras</a>
-        <a href="#/enem" class="${on("enem")}">ENEM</a>
+        <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
+        <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>Dinâmicas</a>
+        <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca Viva</a>
+        <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
+        <a href="#/materias" class="${on("materias")}"${cur("materias")}>Matérias</a>
+        <a href="#/prompts" class="${on("prompts")}"${cur("prompts")}>Prompts</a>
+        <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
+        <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
+        <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
       <button class="btn-logout" id="btn-logout" aria-label="Sair" title="Sair">${NAV_ICONS.logout}</button>
     </div></header>
     <nav class="bottomnav" aria-label="Navegação principal">
-      <a href="#/" class="${on("home")}">${NAV_ICONS.home}<span>Início</span></a>
-      <a href="#/materias" class="${on("materias")}">${NAV_ICONS.materias}<span>Matérias</span></a>
-      <a href="#/prompts" class="${on("prompts")}">${NAV_ICONS.prompts}<span>Prompts</span></a>
-      <a href="#/extras" class="${on("extras")}">${NAV_ICONS.extras}<span>Extras</span></a>
-      <a href="#/enem" class="${on("enem")}">${NAV_ICONS.enem}<span>ENEM</span></a>
+      <a href="#/" class="${on("home")}"${cur("home")}>${NAV_ICONS.home}<span>Início</span></a>
+      <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>${NAV_ICONS.dinamicas}<span>Dinâmicas</span></a>
+      <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
+      <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
+      <a href="#/materias" class="${on("materias")}"${cur("materias")}>${NAV_ICONS.materias}<span>Matérias</span></a>
+      <a href="#/enem" class="${on("enem")}"${cur("enem")}>${NAV_ICONS.enem}<span>ENEM</span></a>
+      <a href="https://profcansado.github.io/blog/" target="_blank" rel="noopener" aria-label="Blog Professor Cansado (abre em nova aba)">${NAV_ICONS.blog}<span>Blog</span></a>
     </nav>`;
   }
   function footer() {
     const vols = (D.manifest && D.manifest.volumes) || [];
     const lessons = vols.reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     const extras = (D.extras || []).length;
-    return `<footer class="footer"><b>Pack Professor Cansado</b> · ${vols.length || 142} volumes · ${lessons || 3560} planejamentos BNCC · ${extras || 16} materiais extras<br>
-    Feito para professores — abra, leia, copie e aplique.</footer>`;
+    return `<footer class="footer"><b>Pack Professor Cansado</b> · ${vols.length || 142} volumes · ${(lessons || 3560).toLocaleString('pt-BR')} planejamentos BNCC · ${extras || 16} materiais extras<br>
+    Feito para professores — abra, leia, copie e aplique.<br>
+    <a class="footer-blog" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado — dinâmicas, jogos e ferramentas gratuitas ↗</a></footer>`;
   }
   function bindChrome() {
     const f = document.getElementById("top-search");
@@ -263,7 +275,7 @@
       <h1>Pack Professor Cansado</h1>
       <p>Entre com o e-mail da sua compra para abrir os planejamentos BNCC, os extras e copiar tudo o que precisar.</p>
       <ul class="login-facts">
-        <li><b>${lessons || 3560} planejamentos</b> prontos de 50 minutos, do 1º ano ao Ensino Médio</li>
+        <li><b>${(lessons || 3560).toLocaleString('pt-BR')} planejamentos</b> prontos de 50 minutos, do 1º ano ao Ensino Médio</li>
         <li>Busque por tema, matéria ou código BNCC e abra a aula em segundos</li>
         <li>Copie a aula completa e o texto pronto para o diário</li>
       </ul>
@@ -374,20 +386,13 @@
     const subs = subjects();
     const levels = (D.manifest && D.manifest.levels) || [];
     return `${topbar("home")}<main class="wrap">
-      <section class="hero">
-        <div class="hero-text">
-        <h1>O planejamento certo, <em>em segundos</em> — não em horas.</h1>
-        <p>Busque por tema, matéria ou ano. Abra a aula, copie o texto e registre no diário sem retrabalho.</p>
-        <form class="search-big" id="hero-search"><input type="search" name="q" placeholder="Ex.: frações, cordel, fotossíntese, ditado…" aria-label="Buscar planejamento"><button type="submit">Buscar</button></form>
-        <div class="hero-stats">
+      ${window.PackParque ? PackParque.homeHTML() : ""}
+      <div class="hero-stats pq-stats">
           <div><b>${vols.length || 142}</b>volumes</div>
-          <div><b>${lessons || 710}</b>planejamentos</div>
+          <div><b>${(lessons || 3560).toLocaleString('pt-BR')}</b>planejamentos</div>
           <div><b>${extras || 16}</b>materiais extras</div>
           <div><b>50 min</b>por aula</div>
         </div>
-        </div>
-        <img class="hero-img" src="assets/img/hero.webp" alt="Mesa de professora com planejamentos, livros e notebook" loading="lazy">
-      </section>
 
       ${recentes.length ? `<h2 class="section-title">Continue de onde parou</h2>
       <p class="section-sub">Suas últimas aulas abertas.</p>
@@ -452,6 +457,7 @@
     </main>${footer()}`;
   }
   function bindHome() {
+    if (window.PackParque) PackParque.bindHome();
     const f = document.getElementById("hero-search");
     if (f) f.addEventListener("submit", e => {
       e.preventDefault();
@@ -721,26 +727,47 @@
   function viewBusca(q) {
     const nq = norm(q);
     const idx = D.searchIndex || [];
-    // Busca por palavras: TODAS as palavras precisam aparecer (título, tema,
-    // objetivo ou matéria). "frações 5 ano" funciona; a ordem não importa.
-    const words = nq.split(/\s+/).filter(Boolean);
-    const hay = it => (it.text || "") + " " + norm(it.title) + " " + norm(it.subject) + " " + norm(it.yearLabel || "");
-    const results = words.length ? idx.filter(it => words.every(w => hay(it).indexOf(w) !== -1)) : [];
-    // ordena: título começando pela primeira palavra primeiro, depois o resto
-    const first = words[0] || "";
-    results.sort((a, b) => (norm(b.title).indexOf(first) === 0 ? 1 : 0) - (norm(a.title).indexOf(first) === 0 ? 1 : 0));
+    const raiz = w => w.replace(/oes$/, "ao").replace(/es$/, "").replace(/s$/, "");
+    const words = nq.split(/\s+/).filter(w => w.length >= 2).map(raiz);
+    const hay = it => raiz((it.text || "") + " " + norm(it.title) + " " + norm(it.subject) + " " + norm(it.yearLabel || ""));
+    const score = it => {
+      let pts = 0;
+      for (const w of words) {
+        if (norm(it.title).indexOf(w) === 0) pts += 12;
+        else if (norm(it.title).indexOf(w) !== -1) pts += 8;
+        else if (norm(it.subject).indexOf(w) !== -1) pts += 5;
+        else if (hay(it).indexOf(w) !== -1) pts += 2;
+        else return -1;
+      }
+      return pts;
+    };
+    const results = words.length ? idx.map(it => ({it, pts: score(it)})).filter(x => x.pts >= 0)
+      .sort((a,b) => b.pts - a.pts).map(x => x.it) : [];
     const shown = results.slice(0, 60);
+    const parque = (window.PackParque && q.trim()) ? PackParque.buscarParque(q) : {dinamicas:[], textos:[]};
+    const total = results.length + parque.dinamicas.length + parque.textos.length;
+    const sugestoes = (window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8);
     return `${topbar()}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Busca</div>
-      <div class="page-head"><h1>Resultados para “${esc(q)}”</h1></div>
-      <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)">
-        <input type="search" name="q" value="${esc(q)}" aria-label="Buscar"><button type="submit">Buscar</button></form>
-      <p class="search-meta">${results.length} planejamento(s) encontrado(s)${results.length > 60 ? " — mostrando os 60 primeiros" : ""}. Busca por título, tema, objetivo e código BNCC.</p>
-      ${shown.length ? shown.map(r => {
-        return `<a class="result-item" href="#/aula/${r.vol}/${r.n}">
+      <div class="page-head"><h1>Resultados para “${esc(q)}”</h1>
+      <p>Uma busca só para o parque inteiro: planejamentos, dinâmicas e textos de 1 página.</p></div>
+      <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
+        <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" aria-label="Buscar no parque inteiro" autocomplete="off">
+        <datalist id="pq-sugestoes-busca">${sugestoes.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
+        <button type="submit">Buscar</button></form>
+      <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s)${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
+      ${parque.dinamicas.length ? `<h2 class="section-title">Dinâmicas</h2><div class="lesson-list">${parque.dinamicas.slice(0,8).map(d=>`
+        <a class="lesson-item" href="#/dinamicas?destaque=${esc(d.id)}"><span class="lesson-num">${d.tempoMin}m</span>
+        <span><h3>${esc(d.titulo)}</h3><p>${esc(d.resumo)}</p></span></a>`).join("")}</div>` : ""}
+      ${parque.textos.length ? `<h2 class="section-title">Biblioteca Viva — textos de 1 página</h2><div class="lesson-list">${parque.textos.slice(0,8).map(t=>`
+        <a class="lesson-item" href="#/texto/${esc(t.id)}"><span class="lesson-num">A4</span>
+        <span><h3>${esc(t.titulo)}</h3><p>${esc(t.autor)} · ${esc(t.materia)} — ${esc(t.chamada)}</p></span></a>`).join("")}</div>` : ""}
+      ${shown.length ? `<h2 class="section-title">Planejamentos BNCC</h2>` + shown.map(r => `
+        <a class="result-item" href="#/aula/${r.vol}/${r.n}">
           <span class="path">${esc(r.yearLabel || "")} · ${esc(r.subject || "")} · Aula ${r.n}</span>
-          <h3>${esc(r.title)}</h3></a>`;
-      }).join("") : `<div class="empty">Nada por aqui com esse termo. Tente outra palavra — ex.: “fração”, “cordel”, “experimento”, “ditado”.</div>`}
+          <h3>${esc(r.title)}</h3></a>`).join("") : ""}
+      ${!total ? `<div class="empty"><b>Nada no parque com “${esc(q)}”.</b><br>Tente uma palavra só, sem acento não tem problema. Ou comece por aqui:<br><br>
+        ${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(" ")}</div>` : ""}
     </main>${footer()}`;
   }
   function bindBusca() {
@@ -1111,6 +1138,7 @@
   }
   async function render() {
     setMateria(null);
+    if (window.PackParque) PackParque.pararFerramentas();
     // Link de recuperação de senha do e-mail: abre a tela de
     // definir nova senha antes de qualquer outra coisa.
     const recovery = PackAuth.recoveryTokens();
@@ -1124,9 +1152,12 @@
     }
     // Sessão válida no navegador: confere no servidor em segundo
     // plano (conta banida derruba o login sem travar a tela).
-    PackAuth.validateSession().then(function (ok) {
-      if (!ok && PackAuth.isLoggedIn() === false) render();
-    }).catch(function () {});
+    if (!render._ultimaValidacao || Date.now() - render._ultimaValidacao > 60000) {
+      render._ultimaValidacao = Date.now();
+      PackAuth.validateSession().then(function (ok) {
+        if (!ok && PackAuth.isLoggedIn() === false) render();
+      }).catch(function () {});
+    }
     // Os dados iniciais (manifest/busca/extras) carregam aqui —
     // no modo trancado (fase 2) só depois do login.
     if (!PackData.ready()) {
@@ -1154,31 +1185,60 @@
     if (r === "materia") { app.innerHTML = viewMateria(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "prompts") {
       app.innerHTML = viewLoading(); bindChrome();
-      viewPrompts().then(h => { app.innerHTML = h; bindPrompts(); bindChrome(); window.scrollTo(0, 0); });
+      const h0 = location.hash;
+      viewPrompts().then(h => { if (location.hash !== h0) return; app.innerHTML = h; bindPrompts(); bindChrome(); window.scrollTo(0, 0); });
       return;
     }
     if (r === "ano") { app.innerHTML = viewAno(a, b); bindChrome(); window.scrollTo(0, 0); return; }
-    if (r === "volume") {
+    if (r === "volume" || r === "aula") {
       app.innerHTML = viewLoading(); bindChrome();
-      viewVolume(a).then(h => { app.innerHTML = h; bindChrome(); window.scrollTo(0, 0); });
-      return;
-    }
-    if (r === "aula") {
-      app.innerHTML = viewLoading(); bindChrome();
-      viewAula(a, b).then(h => { app.innerHTML = h; bindChrome(); window.scrollTo(0, 0); });
+      const h0 = location.hash;
+      (r === "volume" ? viewVolume(a) : viewAula(a, b)).then(h => {
+        if (location.hash !== h0) return;
+        app.innerHTML = h; bindChrome(); window.scrollTo(0, 0);
+      });
       return;
     }
     if (r === "extras") { app.innerHTML = viewExtras(query.get("kind") || ""); bindExtras(); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "extra") { app.innerHTML = viewExtra(a); bindExtra(a); bindChrome(); window.scrollTo(0, 0); return; }
-    if (r === "busca") { app.innerHTML = viewBusca(query.get("q") || ""); bindBusca(); bindChrome(); window.scrollTo(0, 0); return; }
+    if (r === "busca") {
+      if (!D.searchIndex) {
+        app.innerHTML = viewLoading(); bindChrome();
+        const h0 = location.hash;
+        PackData.loadSearch().then(() => { if (location.hash === h0) render(); })
+          .catch(() => { if (location.hash === h0) { app.innerHTML = viewError("Não consegui carregar o índice de busca. Confira a conexão e tente de novo."); bindChrome(); } });
+        return;
+      }
+      app.innerHTML = viewBusca(query.get("q") || ""); bindBusca(); bindChrome(); window.scrollTo(0, 0); return;
+    }
     if (r === "enem") {
       app.innerHTML = viewEnem(); bindEnem(); bindChrome();
       if (a === "tema" && b) { const el = document.getElementById("tema-" + b); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); }
       else window.scrollTo(0, 0);
       return;
     }
+    if (window.PackParque && (r === "dinamicas" || r === "biblioteca" || r === "texto" || r === "ferramentas")) {
+      if (r === "dinamicas") { app.innerHTML = topbar("dinamicas") + '<main class="wrap">' + PackParque.viewDinamicas(query) + "</main>" + footer(); PackParque.bindDinamicas(query); }
+      else if (r === "biblioteca") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewBiblioteca(query) + "</main>" + footer(); PackParque.bindBiblioteca(query); }
+      else if (r === "texto") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewTexto(a) + "</main>" + footer(); PackParque.bindTexto(a); }
+      else { app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas() + "</main>" + footer(); PackParque.bindFerramentas(); }
+      bindChrome(); window.scrollTo(0, 0); return;
+    }
     app.innerHTML = viewNotFound(); bindChrome(); window.scrollTo(0, 0);
   }
+  const scrollPos = {};
+  let ultimoHash = location.hash || "#/";
+  window.addEventListener("scroll", () => { scrollPos[ultimoHash] = window.scrollY; }, { passive: true });
+  const renderOriginal = render;
+  render = async function () {
+    const destino = location.hash || "#/";
+    const voltar = destino !== ultimoHash && scrollPos[destino] != null;
+    ultimoHash = destino;
+    await renderOriginal();
+    const h1 = app.querySelector("h1");
+    document.title = (h1 ? h1.textContent.trim().slice(0, 60) + " · " : "") + "Pack Professor Cansado";
+    if (voltar) requestAnimationFrame(() => window.scrollTo(0, scrollPos[destino]));
+  };
   window.addEventListener("hashchange", render);
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
   else render();
