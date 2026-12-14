@@ -2,35 +2,51 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pack Professor Cansado — Planejamentos BNCC</title>
-<meta name="description" content="Planejamentos BNCC, dinâmicas, textos de 1 página para imprimir e ferramentas de sala — nunca falte ideia boa na sua aula.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>App Professor Cansado — Planejamentos BNCC, dinâmicas e ferramentas</title>
+<meta name="description" content="O app do professor: o Pack de Planejamentos BNCC completo, 160 dinâmicas, textos de 1 página para imprimir, ferramentas de sala e ENEM — nunca falte ideia boa na sua aula.">
 <meta name="theme-color" content="#FFF6E9">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%23FFC400' stroke='%2317203A' stroke-width='5'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%2317203A'%3EP%3C/text%3E%3C/svg%3E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Professor Cansado">
+<meta name="application-name" content="App Professor Cansado">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=parque3">
-<link rel="stylesheet" href="css/parque.css?v=parque3">
+<link rel="stylesheet" href="css/style.css?v=app1">
+<link rel="stylesheet" href="css/parque.css?v=app1">
+<link rel="stylesheet" href="css/app.css?v=app1">
 </head>
 <body>
-<div id="app"><div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FFF6E9;font-family:Arial,sans-serif;color:#17203A;padding:24px;text-align:center">
-<div style="width:56px;height:56px;border:3px solid #17203A;border-radius:15px;background:#FFC400;box-shadow:5px 5px 0 #17203A;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">P</div>
-<b style="text-transform:uppercase;letter-spacing:.5px">Abrindo o parque…</b>
-<span style="font-weight:600;color:#5A6484">Planejamentos, dinâmicas e textos para imprimir</span>
-<noscript><span>Esta plataforma precisa de JavaScript ligado para funcionar.</span></noscript>
-</div></div>
-<script defer src="js/config.js?v=parque3"></script>
+<div id="app-splash" role="status" aria-label="Abrindo o App Professor Cansado">
+  <div class="splash-marca" aria-hidden="true">
+    <span class="splash-cartao">P</span>
+    <span class="splash-circ"></span>
+    <span class="splash-barra"></span>
+  </div>
+  <h1><span class="splash-app">App</span> Professor Cansado</h1>
+  <p>Planejamentos, dinâmicas e textos para imprimir</p>
+  <div class="splash-trilho" aria-hidden="true"><i></i></div>
+  <noscript><p>Este app precisa de JavaScript ligado para funcionar.</p></noscript>
+</div>
+<div id="app"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF6E9;font-family:Arial,sans-serif;font-weight:700;color:#17203A;padding:24px;text-align:center">Abrindo o App Professor Cansado…</div></div>
+<script defer src="js/config.js?v=app1"></script>
 <script defer src="js/auth.js?v=2"></script>
-<script defer src="js/md.js?v=parque3"></script>
-<script defer src="js/data-loader.js?v=parque3"></script>
-<script defer src="js/extra-format.js?v=parque3"></script>
-<script defer src="js/parque-dinamicas.js?v=parque3"></script>
-<script defer src="js/parque-dinamicas-fi.js?v=parque3"></script>
-<script defer src="js/parque-dinamicas-fii.js?v=parque3"></script>
-<script defer src="js/parque-dinamicas-em.js?v=parque3"></script>
-<script defer src="js/parque-textos.js?v=parque3"></script>
-<script defer src="js/parque.js?v=parque3"></script>
-<script defer src="js/app.js?v=parque3"></script>
+<script defer src="js/md.js?v=app1"></script>
+<script defer src="js/data-loader.js?v=app1"></script>
+<script defer src="js/extra-format.js?v=app1"></script>
+<script defer src="js/parque-dinamicas.js?v=app1"></script>
+<script defer src="js/parque-dinamicas-fi.js?v=app1"></script>
+<script defer src="js/parque-dinamicas-fii.js?v=app1"></script>
+<script defer src="js/parque-dinamicas-em.js?v=app1"></script>
+<script defer src="js/parque-textos.js?v=app1"></script>
+<script defer src="js/parque.js?v=app1"></script>
+<script defer src="js/app-shell.js?v=app1"></script>
+<script defer src="js/app.js?v=app1"></script>
 </body>
 </html>

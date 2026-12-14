@@ -1,4 +1,15 @@
-# Site navegável — Pack Professor Cansado
+# App Professor Cansado — plataforma (o Pack de Planejamentos vive aqui dentro)
+
+> **App Professor Cansado** é o produto: splash, navegação inferior no celular,
+> busca instantânea, favoritos/recentes, modo projetor e PWA instalável
+> (`manifest.webmanifest` + `sw.js` network-first — nunca serve app velho com
+> internet e nunca intercepta o login/Supabase). Dentro do app, o
+> **Pack de Planejamentos** (142 volumes, 3.560 aulas BNCC em PDF) é o acervo,
+> com área própria; dinâmicas, Biblioteca Viva, ferramentas e ENEM são o
+> "muito mais" além do Pack. URL/repo seguem `pack-professor-cansado`.
+> Testes: `node tools/test-parque.js && node tools/test-app.js`.
+> Ao publicar versão nova: subir `?v=` no `index.html`/`js/data-loader.js`
+> e o `CACHE` do `sw.js` juntos.
 
 Site estático (HTML/CSS/JS puros, sem build, sem dependências externas).
 Funciona abrindo o arquivo no navegador ou com um servidor estático simples.
