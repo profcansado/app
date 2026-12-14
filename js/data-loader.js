@@ -1,5 +1,5 @@
 // ============================================================
-// PACK PROFESSOR CANSADO — carregamento dos dados
+// App Professor Cansado — carregamento dos dados (o Pack de Planejamentos)
 // ------------------------------------------------------------
 // Modo público (SERVE_DATA false, fase 1): carrega os arquivos
 // de data/ como <script>, igual a antes.
@@ -49,7 +49,7 @@ const PackData = (function () {
   function loadOne(path) {
     // versão no modo público para não misturar app novo com
     // dado velho em cache; no modo trancado o caminho é o mesmo
-    return serveDataOn() ? loadScriptAuthed(path) : loadScriptUrl(path + "?v=parque3");
+    return serveDataOn() ? loadScriptAuthed(path) : loadScriptUrl(path + "?v=app1");
   }
 
   return {

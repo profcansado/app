@@ -1,6 +1,6 @@
-// Biblioteca Viva — Pack Professor Cansado
+// Biblioteca Viva — App Professor Cansado
 // Textos curtos de 1 página A4 para imprimir e usar em sala.
-// Clássicos apenas em domínio público; demais textos originais do Pack.
+// Clássicos apenas em domínio público; demais textos originais do Professor Cansado.
 window.PACK_PARQUE = window.PACK_PARQUE || {};
 window.PACK_PARQUE.textos = [
   {
@@ -184,7 +184,7 @@ window.PACK_PARQUE.textos = [
     "id": "a-cigarra-e-a-formiga",
     "titulo": "A Cigarra e a Formiga",
     "autor": "Esopo",
-    "fonte": "Fábula clássica de Esopo — versão curta escrita pelo Pack",
+    "fonte": "Fábula clássica de Esopo — versão curta escrita pelo Professor Cansado",
     "materia": "Língua Portuguesa",
     "etapas": [
       "fi",
@@ -206,7 +206,7 @@ window.PACK_PARQUE.textos = [
     "id": "a-raposa-e-as-uvas",
     "titulo": "A Raposa e as Uvas",
     "autor": "Esopo",
-    "fonte": "Fábula clássica de Esopo — versão curta escrita pelo Pack",
+    "fonte": "Fábula clássica de Esopo — versão curta escrita pelo Professor Cansado",
     "materia": "Língua Portuguesa",
     "etapas": [
       "fi",
@@ -227,8 +227,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "o-zero-que-mudou-as-contas",
     "titulo": "O zero que mudou as contas",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Matemática",
     "etapas": [
       "fi",
@@ -250,8 +250,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "por-que-o-ceu-e-azul",
     "titulo": "Por que o céu é azul?",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Ciências",
     "etapas": [
       "fi",
@@ -272,8 +272,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "a-cozinha-verde-das-plantas",
     "titulo": "Fotossíntese: a cozinha verde das plantas",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Biologia",
     "etapas": [
       "fii",
@@ -294,8 +294,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "agua-uma-molecula-pequena",
     "titulo": "Água: uma molécula pequena e cheia de truques",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Química",
     "etapas": [
       "fii",
@@ -316,8 +316,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "por-que-a-lua-nao-cai",
     "titulo": "Por que a Lua não cai na Terra?",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Física",
     "etapas": [
       "fii",
@@ -338,8 +338,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "a-imprensa-que-mudou-o-mundo",
     "titulo": "A imprensa que mudou o mundo",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "História",
     "etapas": [
       "fii",
@@ -360,8 +360,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "rios-voadores-da-amazonia",
     "titulo": "Os rios voadores da Amazônia",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Geografia",
     "etapas": [
       "fii",
@@ -382,8 +382,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "como-as-cores-conversam",
     "titulo": "Como as cores conversam",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Arte",
     "etapas": [
       "fi",
@@ -404,8 +404,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "pinturas-nas-pedras",
     "titulo": "Pinturas nas pedras: a arte mais antiga do Brasil",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "História da Arte",
     "etapas": [
       "fii",
@@ -426,8 +426,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "a-small-garden",
     "titulo": "A Small Garden",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Língua Inglesa",
     "etapas": [
       "fi",
@@ -448,8 +448,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "o-coracao-atleta",
     "titulo": "O coração atleta",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Educação Física",
     "etapas": [
       "fi",
@@ -471,8 +471,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "perguntar-tambem-e-pensar",
     "titulo": "Perguntar também é pensar",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Filosofia",
     "etapas": [
       "fii",
@@ -493,8 +493,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "regras-invisiveis",
     "titulo": "As regras invisíveis da convivência",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Sociologia",
     "etapas": [
       "fii",
@@ -515,8 +515,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "muitas-crencas-um-respeito",
     "titulo": "Muitas crenças, um mesmo respeito",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Ensino Religioso",
     "etapas": [
       "fi",
@@ -538,8 +538,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "um-passo-de-cada-vez",
     "titulo": "Um passo de cada vez",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Projeto de Vida",
     "etapas": [
       "fii",
@@ -560,8 +560,8 @@ window.PACK_PARQUE.textos = [
   {
     "id": "o-cordel-que-canta-o-brasil",
     "titulo": "O cordel que canta o Brasil",
-    "autor": "Texto do Pack Professor Cansado",
-    "fonte": "Texto original do Pack",
+    "autor": "Texto do Professor Cansado",
+    "fonte": "Texto original do Professor Cansado",
     "materia": "Cultura Popular Brasileira",
     "etapas": [
       "fi",

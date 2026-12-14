@@ -1,4 +1,5 @@
-// Pack Professor Cansado — aplicativo do site (SPA, sem build, funciona em file://)
+// App Professor Cansado — o app (SPA, sem build, funciona em file://).
+// Dentro dele vive o Pack de Planejamentos (142 volumes, 3.560 aulas BNCC).
 (function () {
   "use strict";
   window.PACK_DATA = window.PACK_DATA || {};
@@ -64,7 +65,7 @@
   function slugify(s) {
     return norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   }
-  // Matérias do Pack, com contagens (17 no manifesto: Ciências e Biologia são matérias distintas).
+  // Matérias do Pack de Planejamentos, com contagens (17 no manifesto: Ciências e Biologia são matérias distintas).
   function subjects() {
     const map = {};
     (D.manifest.volumes || []).forEach(v => {
@@ -209,7 +210,7 @@
     const cur = (k) => active === k ? ' aria-current="page"' : "";
     return `<header class="topbar${active === "home" ? " topbar-home" : ""}"><div class="topbar-inner">
       <a class="brand" href="#/"><span class="brand-mark">P</span>
-        <span class="brand-name">Pack Professor Cansado<small>PLANEJAMENTOS BNCC</small></span></a>
+        <span class="brand-name">App Professor Cansado<small>PLANEJAMENTOS · DINÂMICAS · FERRAMENTAS</small></span></a>
       <form class="topbar-search" id="top-search"><input type="search" name="q" placeholder="Buscar planejamento, tema, matéria…" aria-label="Buscar"><button type="submit">Buscar</button></form>
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
@@ -222,26 +223,42 @@
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
+      <button class="btn-instalar" id="btn-instalar" type="button" title="Instalar o app na tela inicial">⬇ Instalar app</button>
       <button class="btn-logout" id="btn-logout" aria-label="Sair" title="Sair">${NAV_ICONS.logout}</button>
     </div></header>
-    <nav class="bottomnav" aria-label="Navegação principal">
+    <nav class="bottomnav" aria-label="Navegação do app">
       <a href="#/" class="${on("home")}"${cur("home")}>${NAV_ICONS.home}<span>Início</span></a>
       <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>${NAV_ICONS.dinamicas}<span>Dinâmicas</span></a>
+      <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
-      <a href="#/materias" class="${on("materias")}"${cur("materias")}>${NAV_ICONS.materias}<span>Matérias</span></a>
-      <a href="#/enem" class="${on("enem")}"${cur("enem")}>${NAV_ICONS.enem}<span>ENEM</span></a>
-      <a href="https://profcansado.github.io/blog/" target="_blank" rel="noopener" aria-label="Blog Professor Cansado (abre em nova aba)">${NAV_ICONS.blog}<span>Blog</span></a>
-    </nav>`;
+      <button type="button" id="btn-mais" class="${["materias","prompts","extras","enem","ferramentas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+    </nav>
+    <div class="mais-fundo" id="mais-fundo" hidden></div>
+    <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
+      <div class="mais-puxador" aria-hidden="true"></div>
+      <h2>Mais no app</h2>
+      <p class="mais-sub">O Pack de Planejamentos e o resto do parque, num toque.</p>
+      <div class="mais-grade">
+        <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>142 volumes · 3.560 aulas BNCC</small></a>
+        <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos</small></a>
+        <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Temas, treino e simulado</small></a>
+        <a class="mais-item m-azul" href="#/prompts">${NAV_ICONS.prompts}<b>Prompts com IA</b><small>Gemini gratuito, copiar e colar</small></a>
+        <a class="mais-item m-creme" href="#/extras">${NAV_ICONS.extras}<b>Materiais extras</b><small>PDFs e cadernos do Pack</small></a>
+        <a class="mais-item m-creme" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">${NAV_ICONS.blog}<b>Blog ↗</b><small>Dinâmicas e notícias da educação</small></a>
+        <button type="button" class="mais-item m-verde" id="mais-instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><b>Instalar o app</b><small>Ícone na tela inicial</small></button>
+        <button type="button" class="mais-item m-creme" id="mais-sair">${NAV_ICONS.logout}<b>Sair</b><small>Encerrar a sessão neste aparelho</small></button>
+      </div>
+      <button type="button" class="pq-btn mais-fechar" id="mais-fechar">Fechar</button>
+    </div>`;
   }
   function footer() {
     const vols = (D.manifest && D.manifest.volumes) || [];
     const lessons = vols.reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     const extras = (D.extras || []).length;
-    return `<footer class="footer"><b>Pack Professor Cansado</b> · ${vols.length || 142} volumes · ${(lessons || 3560).toLocaleString('pt-BR')} planejamentos BNCC · ${extras || 16} materiais extras<br>
+    return `<footer class="footer"><b>App Professor Cansado</b> · inclui o <b>Pack de Planejamentos</b> (${vols.length || 142} volumes · ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC) · ${extras || 16} materiais extras<br>
     Feito para professores — abra, leia, copie e aplique.<br>
     <a class="footer-blog" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado — dinâmicas, jogos e ferramentas gratuitas ↗</a><br>
-    <a href="#/" id="footer-tour">Como funciona o parque</a> · Precisa de ajuda? <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">Instagram @profcansado</a></footer>`;
+    <a href="#/" id="footer-tour">Como funciona o app</a> · Precisa de ajuda? <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">Instagram @profcansado</a></footer>`;
   }
   function bindChrome() {
     const f = document.getElementById("top-search");
@@ -255,6 +272,31 @@
       try { localStorage.removeItem("pack-onboarding-v1"); } catch (e) {}
       if ((location.hash || "#/") === "#/") render();
     });
+    const folha = document.getElementById("mais-folha");
+    const fundo = document.getElementById("mais-fundo");
+    const btnMais = document.getElementById("btn-mais");
+    function fecharMais() {
+      if (!folha) return;
+      folha.classList.remove("aberta"); if (fundo) fundo.classList.remove("aberta");
+      if (btnMais) btnMais.setAttribute("aria-expanded", "false");
+      setTimeout(() => { folha.hidden = true; if (fundo) fundo.hidden = true; }, 300);
+    }
+    if (btnMais && folha) btnMais.addEventListener("click", () => {
+      folha.hidden = false; if (fundo) fundo.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        folha.classList.add("aberta"); if (fundo) fundo.classList.add("aberta");
+      }));
+      btnMais.setAttribute("aria-expanded", "true");
+      if (window.AppPC) AppPC.vibrar(8);
+    });
+    if (fundo) fundo.addEventListener("click", fecharMais);
+    const fecharBtn = document.getElementById("mais-fechar");
+    if (fecharBtn) fecharBtn.addEventListener("click", fecharMais);
+    if (folha) folha.querySelectorAll("a").forEach(a => a.addEventListener("click", fecharMais));
+    const maisInstalar = document.getElementById("mais-instalar");
+    if (maisInstalar) maisInstalar.addEventListener("click", () => { fecharMais(); if (window.AppPC) AppPC.instalar(); });
+    const maisSair = document.getElementById("mais-sair");
+    if (maisSair) maisSair.addEventListener("click", () => { PackAuth.logout().catch(function () {}).finally(function () { location.hash = "#/login"; render(); }); });
     const lo = document.getElementById("btn-logout");
     if (lo) lo.addEventListener("click", () => { PackAuth.logout().catch(function () {}).finally(function () { location.hash = "#/login"; render(); }); });
   }
@@ -278,11 +320,11 @@
     const unconfigured = !PackAuth.configured();
     return `<div class="login-screen"><div class="login-card">
       <div class="brand-mark">P</div>
-      <h1>Pack Professor Cansado</h1>
-      <p>Entre com o e-mail da sua compra para abrir o parque inteiro: planejamentos, dinâmicas, textos para imprimir e ferramentas de sala.</p>
+      <h1>App Professor Cansado</h1>
+      <p>Entre com o e-mail da sua compra para abrir o app inteiro: o Pack de Planejamentos completo — e muito mais: dinâmicas, textos para imprimir, ferramentas de sala e ENEM.</p>
       <ul class="login-facts">
-        <li><b>${(lessons || 3560).toLocaleString('pt-BR')} planejamentos BNCC</b> prontos de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
-        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 46} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 26} textos de 1 página</b> prontos para imprimir</li>
+        <li><b>O Pack de Planejamentos completo: ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC</b> prontas de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
+        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 160} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 26} textos de 1 página</b> prontos para imprimir</li>
         <li>Busque por tema, matéria, código BNCC — ou conte a situação da turma e receba a ideia</li>
       </ul>
       <div class="login-tabs" role="tablist" aria-label="Como você quer entrar">
@@ -302,7 +344,7 @@
           <button type="button" class="login-show" id="login-show" aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button>
         </div>
         <div class="login-err" id="login-err" role="alert">E-mail ou senha incorretos. Confira e tente de novo.</div>
-        <button class="btn btn-green" type="submit">Entrar na plataforma</button>
+        <button class="btn btn-green" type="submit">Entrar no app</button>
       </form>
       <form id="reset-form" class="login-reset">
         <label for="reset-email">E-mail da compra</label>
@@ -318,9 +360,9 @@
           <li>Use “Primeiro acesso ou esqueci a senha” e procure o link no spam/promoções.</li>
           <li>Ainda travado? Chame no Instagram <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">@profcansado</a> contando o e-mail da compra — a gente destrava com você.</li>
         </ol>
-        <p>Enquanto isso, o <a href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado</a> tem dinâmicas e ferramentas gratuitas. Ainda não comprou? <a href="https://profcansado.github.io/">Conheça o Pack</a>.</p>
+        <p>Enquanto isso, o <a href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado</a> tem dinâmicas e ferramentas gratuitas. Ainda não comprou? <a href="https://profcansado.github.io/">Conheça o App</a>.</p>
       </div>
-      <p class="login-note">Acesso exclusivo para quem adquiriu o Pack. O acesso é pessoal e intransferível.</p>
+      <p class="login-note">Acesso exclusivo para quem adquiriu o App Professor Cansado. O acesso é pessoal e intransferível.</p>
     </div></div>`;
   }
   function bindLogin() {
@@ -345,7 +387,7 @@
         document.getElementById("login-email").value,
         document.getElementById("login-pass").value
       );
-      if (btn) { btn.disabled = false; btn.textContent = "Entrar na plataforma"; }
+      if (btn) { btn.disabled = false; btn.textContent = "Entrar no app"; }
       if (r.ok) {
         try { localStorage.setItem("pack-ja-entrou", "1"); } catch (e) {}
         const destino = sessionStorage.getItem("pack-destino") || "#/";
@@ -401,7 +443,7 @@
     return `<div class="login-screen"><div class="login-card">
       <div class="brand-mark">P</div>
       <h1>Defina sua nova senha</h1>
-      <p>Você chegou pelo link do e-mail. Crie uma senha só sua (mínimo 6 caracteres) para entrar na plataforma.</p>
+      <p>Você chegou pelo link do e-mail. Crie uma senha só sua (mínimo 6 caracteres) para entrar no app.</p>
       <form id="setpass-form">
         <label for="setpass-1">Nova senha</label>
         <input id="setpass-1" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required minlength="6">
@@ -452,12 +494,12 @@
     let visto = false;
     try { visto = localStorage.getItem(LS_ONBOARDING) === "visto"; } catch (e) {}
     if (visto) return "";
-    return `<section class="onboarding" aria-label="Como funciona o parque">
+    return `<section class="onboarding" aria-label="Como funciona o app">
       <div class="onboarding-head">
-        <h2>Bem-vindo(a) ao parque, professor(a) 🎢</h2>
+        <h2>Bem-vindo(a) ao app, professor(a) 🎢</h2>
         <button type="button" class="onboarding-x" id="onboarding-x" aria-label="Fechar as boas-vindas">✕</button>
       </div>
-      <p>Você acabou de entrar no Pack. Em menos de 1 minuto dá para sair daqui com a próxima aula pronta:</p>
+      <p>Você acabou de entrar no <b>App Professor Cansado</b> — o Pack de Planejamentos inteiro está aqui dentro, junto com dinâmicas, textos e ferramentas. Em menos de 1 minuto dá para sair daqui com a próxima aula pronta:</p>
       <ol class="onboarding-steps">
         <li><b>1 · Conte a situação</b><span>Toque num chip logo abaixo — “Turma agitada”, “Sobraram 10 minutos” — e receba uma dinâmica que cabe no seu tempo.</span></li>
         <li><b>2 · Busque tudo numa caixa só</b><span>Tema, matéria ou código BNCC: a busca encontra planejamento, dinâmica e texto de 1 página juntos.</span></li>
@@ -465,7 +507,7 @@
       </ol>
       <div class="onboarding-actions">
         <a class="btn btn-green" href="#/dinamicas?situacao=agitada">Começar pela minha situação</a>
-        <button type="button" class="btn btn-outline" id="onboarding-ok">Entendi, explorar o parque</button>
+        <button type="button" class="btn btn-outline" id="onboarding-ok">Entendi, explorar o app</button>
       </div>
     </section>`;
   }
@@ -492,6 +534,7 @@
     const levels = (D.manifest && D.manifest.levels) || [];
     return `${topbar("home")}<main class="wrap">
       ${onboardingHTML()}
+      <div id="instalar-dica"></div>
       ${window.PackParque ? PackParque.homeHTML() : ""}
       <div class="hero-stats pq-stats">
           <div><b>${vols.length || 142}</b>volumes</div>
@@ -532,6 +575,22 @@
       }).join("")}</div>` : ""}` : `<h2 class="section-title">Minhas aulas</h2>
       <p class="section-sub">Suas aulas favoritas e as que você já aplicou ficam aqui, salvas neste aparelho.</p>
       <div class="empty">Você ainda não favoritou nada — explore as matérias abaixo.<br><br>Dentro de uma aula, toque em <b>♡ Favoritar</b> ou <b>✓ Já apliquei</b> para encontrá-la aqui rapidinho.<br><br><a class="btn btn-green btn-sm" href="#/materias">Explorar as matérias →</a></div>`}
+
+      <section class="pack-area" aria-label="Pack de Planejamentos, dentro do app">
+        <div class="pack-area-texto">
+          <span class="pq-mundo-tag">Dentro do app</span>
+          <h2>O Pack de Planejamentos</h2>
+          <p>Os ${vols.length || 142} volumes em PDF que você comprou vivem aqui dentro — navegáveis aula a aula, com busca, cópia do diário e favoritos. E o app vai além do Pack: dinâmicas, Biblioteca Viva, ferramentas e ENEM na mesma tela.</p>
+          <div class="pq-acoes">
+            <a class="pq-btn pq-btn-azul" href="#/materias">Abrir os volumes</a>
+            <a class="pq-btn pq-btn-amarelo" href="#/extras">PDFs e materiais extras</a>
+          </div>
+        </div>
+        <div class="pack-area-formas" aria-hidden="true">
+          <span class="f-num">${vols.length || 142}<small>volumes</small></span>
+          <span class="f-circ"></span><span class="f-meio"></span><span class="f-barra"></span>
+        </div>
+      </section>
 
       <h2 class="section-title">Navegue por matéria</h2>
       <p class="section-sub">Entre direto na matéria — todos os anos e níveis num só lugar.</p>
@@ -590,8 +649,8 @@
     const lessons = (D.manifest.volumes || []).reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     return `${topbar("materias")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Matérias</div>
-      <div class="page-head"><h1>Navegue por matéria</h1>
-      <p>${subs.length} matérias · ${D.manifest.volumes.length} volumes · ${lessons} planejamentos — escolha a matéria e veja todos os anos.</p></div>
+      <div class="page-head"><h1>Pack de Planejamentos</h1>
+      <p>${subs.length} matérias · ${D.manifest.volumes.length} volumes · ${lessons.toLocaleString('pt-BR')} planejamentos — o acervo completo do Pack, dentro do app. Escolha a matéria e veja todos os anos.</p></div>
       <div class="grid">${subs.map(s => `<a class="card subject-card" data-subject="${s.slug}" href="#/materia/${s.slug}">
         <img class="subject-img" src="${subjectImg(s.slug)}" alt="Ilustração de ${esc(s.name)}" loading="lazy">
         <h3>${esc(s.name)}</h3>
@@ -717,6 +776,7 @@
                 <button class="btn btn-outline btn-sm" id="font-reset" title="Tamanho normal da letra">A</button>
                 <button class="btn btn-outline btn-sm" id="font-inc" title="Aumentar a letra">A+</button>
               </span>
+              <button class="btn btn-outline btn-sm btn-projetor" id="btn-projetor-aula">⛶ Projetor</button>
               <button class="btn btn-outline btn-sm" id="btn-print">🖨 Imprimir aula</button>
             </div>
           </div>
@@ -759,6 +819,8 @@
         if (bf) bf.addEventListener("click", () => {
           const on = toggleInList(LS_FAV, v.id, lesson.n, lesson.title);
           bf.textContent = on ? "♥ Favoritada" : "♡ Favoritar";
+          bf.classList.remove("pop"); void bf.offsetWidth; bf.classList.add("pop");
+          if (window.AppPC) AppPC.vibrar(10);
           toast(on ? "Aula salva nos favoritos. ♥" : "Aula removida dos favoritos.");
         });
         const ba = document.getElementById("btn-aplicada");
@@ -775,6 +837,23 @@
         if (fr) fr.addEventListener("click", () => applyFontStep(0));
         const fi = document.getElementById("font-inc");
         if (fi) fi.addEventListener("click", () => applyFontStep(getFontStep() + 1));
+        // modo projetor da aula: capa + uma seção por tela, fonte gigante
+        const bproj = document.getElementById("btn-projetor-aula");
+        if (bproj) bproj.addEventListener("click", () => {
+          if (!window.AppPC) return;
+          const co2 = extractCallouts(lesson.md);
+          const partes = String(co2.md || "").replace(/\n## 10\.[\s\S]*$/, "").replace(/^#\s+[^\n]*\n/, "")
+            .split(/(?=^##\s+\d+\.)/m).filter(x => x.trim());
+          const slides = [{ titulo: lesson.title, texto: [co2.eu ? "★ Eu consigo: " + co2.eu : "", co2.pg ? "? Pergunta-guia: " + co2.pg : ""].filter(Boolean).join("\n\n") }];
+          partes.forEach(parte => {
+            const m = parte.match(/^##\s+(\d+)\.\s*(.*)/);
+            const tituloSec = m ? m[1] + ". " + m[2].trim() : "Aula";
+            const corpoSec = PackMD.toPlain(parte.replace(/^##\s+\d+\.\s*[^\n]*\n?/, "")).trim();
+            if (corpoSec) slides.push({ titulo: tituloSec, texto: corpoSec });
+          });
+          if (lesson.diary) slides.push({ titulo: "Como registrar no diário", texto: lesson.diary });
+          AppPC.abrirProjetor({ kicker: v.subject + " · " + v.yearLabel + " · Aula " + lesson.n, titulo: lesson.title, slides });
+        });
         // imprimir
         const bp = document.getElementById("btn-print");
         if (bp) bp.addEventListener("click", () => window.print());
@@ -854,12 +933,33 @@
     const parque = (window.PackParque && q.trim()) ? PackParque.buscarParque(q) : {dinamicas:[], textos:[]};
     const total = results.length + parque.dinamicas.length + parque.textos.length;
     const sugestoes = (window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8);
-    return `${topbar()}<main class="wrap">
+    if (!q.trim()) {
+      const recentesB = getRecentes(), favoritosB = loadList(LS_FAV);
+      return `${topbar("busca")}<main class="wrap">
+      <div class="crumbs"><a href="#/">Início</a> › Busca</div>
+      <div class="page-head"><h1>Buscar no app</h1>
+      <p>Tema, matéria, código BNCC ou a situação da turma — planejamentos, dinâmicas e textos juntos, enquanto você digita.</p></div>
+      <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
+        <input type="search" name="q" placeholder="Ex.: fração, poesia, turma agitada, EF05MA…" aria-label="Buscar no app inteiro" autocomplete="off" autofocus>
+        <button type="submit">Buscar</button></form>
+      <p class="pq-rotulo" style="margin-top:22px">Comece por aqui</p>
+      <div class="pq-situacoes">${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
+      ${recentesB.length ? `<h2 class="section-title">Você abriu por último</h2>
+      <div class="lesson-list">${recentesB.map(r => { const v = volById(r.vol);
+        return `<a class="lesson-item" href="#/aula/${r.vol}/${r.n}"><span class="lesson-num">${r.n}</span>
+        <span><h3>${esc(r.title)}</h3><p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>`; }).join("")}</div>` : ""}
+      ${favoritosB.length ? `<h2 class="section-title">♥ Suas aulas favoritas</h2>
+      <div class="lesson-list">${favoritosB.slice(0,6).map(r => { const v = volById(r.vol);
+        return `<a class="lesson-item" href="#/aula/${r.vol}/${r.n}"><span class="lesson-num">${r.n}</span>
+        <span><h3>${esc(r.title)}</h3><p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>`; }).join("")}</div>` : ""}
+      </main>${footer()}`;
+    }
+    return `${topbar("busca")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Busca</div>
       <div class="page-head"><h1>Resultados para “${esc(q)}”</h1>
-      <p>Uma busca só para o parque inteiro: planejamentos, dinâmicas e textos de 1 página.</p></div>
+      <p>Uma busca só para o app inteiro: planejamentos do Pack, dinâmicas e textos de 1 página.</p></div>
       <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
-        <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" aria-label="Buscar no parque inteiro" autocomplete="off">
+        <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" aria-label="Buscar no app inteiro" autocomplete="off">
         <datalist id="pq-sugestoes-busca">${sugestoes.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
         <button type="submit">Buscar</button></form>
       <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s)${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
@@ -873,7 +973,7 @@
         <a class="result-item" href="#/aula/${r.vol}/${r.n}">
           <span class="path">${esc(r.yearLabel || "")} · ${esc(r.subject || "")} · Aula ${r.n}</span>
           <h3>${esc(r.title)}</h3></a>`).join("") : ""}
-      ${!total ? `<div class="empty"><b>Nada no parque com “${esc(q)}”.</b><br>Tente uma palavra só, sem acento não tem problema. Ou comece por aqui:<br><br>
+      ${!total ? `<div class="empty"><b>Nada no app com “${esc(q)}”.</b><br>Tente uma palavra só, sem acento não tem problema. Ou comece por aqui:<br><br>
         ${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join(" ")}</div>` : ""}
     </main>${footer()}`;
   }
@@ -955,11 +1055,11 @@
       return `${topbar("prompts")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Prompts com IA</div>
       <div class="page-head"><h1>Prompts prontos com IA gratuita</h1>
-      <p>${(D.prompts || []).length} prompts do Pack reunidos: os da seção 9 de cada planejamento e os 2 cadernos de prompts. Copie, cole no Gemini gratuito e receba o material pronto — sem pagar nada.</p></div>
+      <p>${(D.prompts || []).length} prompts do Pack de Planejamentos reunidos: os da seção 9 de cada planejamento e os 2 cadernos de prompts. Copie, cole no Gemini gratuito e receba o material pronto — sem pagar nada.</p></div>
 
       <section class="gen-box">
         <h2>Gerador de prompt</h2>
-        <p>Escolha ano, matéria, tema e tipo de conteúdo. O site monta o prompt completo — <b>copie e cole no Gemini gratuito</b>, que devolve o material pronto.</p>
+        <p>Escolha ano, matéria, tema e tipo de conteúdo. O app monta o prompt completo — <b>copie e cole no Gemini gratuito</b>, que devolve o material pronto.</p>
         <form id="gen-form" class="gen-form">
           <label>Ano / série
             <select id="gen-ano"><option value="">Não especificar</option>${anoOpts}</select></label>
@@ -1360,8 +1460,25 @@
     const voltar = destino !== ultimoHash && scrollPos[destino] != null;
     ultimoHash = destino;
     await renderOriginal();
+    const { parts } = parseHash();
     const h1 = app.querySelector("h1");
-    document.title = (h1 ? h1.textContent.trim().slice(0, 60) + " · " : "") + "Pack Professor Cansado";
+    const h1txt = h1 ? h1.textContent.trim().replace(/\s+/g, " ").slice(0, 60) : "";
+    const TITULOS = {
+      "": "App Professor Cansado — Hoje na sua sala",
+      dinamicas: "Dinâmicas · App Professor Cansado",
+      biblioteca: "Biblioteca Viva · App Professor Cansado",
+      ferramentas: "Ferramentas da Sala · App Professor Cansado",
+      materias: "Pack de Planejamentos · App Professor Cansado",
+      prompts: "Prompts com IA · App Professor Cansado",
+      extras: "Materiais extras · App Professor Cansado",
+      enem: "ENEM · App Professor Cansado",
+      busca: "Buscar · App Professor Cansado",
+      login: "Entrar · App Professor Cansado"
+    };
+    document.title = app.querySelector(".login-screen") ? "Entrar · App Professor Cansado"
+      : TITULOS[parts[0] || ""] ||
+      (h1txt ? h1txt + " · App Professor Cansado" : "App Professor Cansado");
+    app.classList.remove("tela-entra"); void app.offsetWidth; app.classList.add("tela-entra");
     if (voltar) requestAnimationFrame(() => window.scrollTo(0, scrollPos[destino]));
   };
   window.addEventListener("hashchange", render);

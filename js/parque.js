@@ -1,4 +1,4 @@
-// Parque do Professor Cansado — Fase 1
+// App Professor Cansado — o parque dentro do app
 // Home "Hoje na sua sala", Terra das Dinâmicas, Biblioteca Viva (textos A4)
 // e Ferramentas da Sala. Módulo isolado: não toca em auth, dados nem busca;
 // só usa as rotas existentes (#/busca, #/materias, #/enem...).
@@ -122,8 +122,10 @@
         document.querySelectorAll(`[data-pq-fav="${tipo}:${id}"]`).forEach(x=>{
           x.classList.toggle("pq-fav-on",on); x.setAttribute("aria-pressed",on);
           x.textContent=on?"♥ Salvo":"♡ Salvar";
+          x.classList.remove("pop"); void x.offsetWidth; x.classList.add("pop");
         });
-        toast(on?"Salvo nos seus favoritos do parque. ♥":"Removido dos favoritos.");
+        if(window.AppPC) AppPC.vibrar(10);
+        toast(on?"Salvo nos seus favoritos. ♥":"Removido dos favoritos.");
       });
     });
   }
@@ -201,13 +203,26 @@
         <a class="pq-btn pq-btn-sm pq-btn-azul" href="#/busca?q=${encodeURIComponent(d.busca)}">Planejamento relacionado</a>
         <button class="pq-btn pq-btn-sm" data-pq-copy="${esc(completa)}" data-pq-msg="Dinâmica copiada! ✓">Copiar dinâmica</button>
         <button class="pq-btn pq-btn-sm pq-btn-amarelo" data-pq-copy="${esc(d.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar diário</button>
+        <button class="pq-btn pq-btn-sm btn-projetor" data-pq-projetor="${esc(d.id)}">⛶ Projetor</button>
         ${btnFav("dinamica",d.id)}
       </div>
       ${(()=>{const r=textoParaDinamica(d);return r&&r.pts>=5?`<p class="pq-combina">Combina com o texto <a href="#/texto/${esc(r.t.id)}">“${esc(r.t.titulo)}”</a> (${esc(r.t.materia)}, 1 página).</p>`:"";})()}
     </article>`;
   }
+  function projetarDinamica(d){
+    if(!d||!window.AppPC) return;
+    registraRecente("dinamica",d.id);
+    const slides=[{titulo:d.titulo,texto:d.resumo+"\n\nMateriais: "+d.materiais+" · "+d.tempoMin+" min"}]
+      .concat(d.passos.map((passo,i)=>({titulo:"Passo "+(i+1)+" de "+d.passos.length,texto:passo})))
+      .concat([{titulo:"Variação",texto:d.variacao}]);
+    AppPC.abrirProjetor({kicker:"Dinâmica · "+d.tempoMin+" min",titulo:d.titulo,slides});
+  }
   function bindCopias(raiz) {
     bindFavs(raiz);
+    (raiz || document).querySelectorAll("[data-pq-projetor]").forEach(b => {
+      if (b._pqProj) return; b._pqProj = true;
+      b.addEventListener("click", () => projetarDinamica(dinamicaPorId(b.getAttribute("data-pq-projetor"))));
+    });
     (raiz || document).querySelectorAll("[data-pq-copy]").forEach(b => {
       if (b._pqBound) return; b._pqBound = true;
       b.addEventListener("click", () => copyText(b.getAttribute("data-pq-copy"), b.getAttribute("data-pq-msg")));
@@ -230,9 +245,9 @@
     if(!recHTML&&!favHTML) return "";
     return `<section class="pq pq-painel pq-continuar" aria-label="Continue de onde parou">
       <h2>Continue de onde parou</h2>
-      <p class="pq-painel-sub">O parque lembra de você neste aparelho — sem precisar caçar de novo.</p>
+      <p class="pq-painel-sub">O app lembra de você neste aparelho — sem precisar caçar de novo.</p>
       ${recHTML?`<p class="pq-rotulo">Você abriu por último</p><div class="pq-minis">${recHTML}</div>`:""}
-      ${favHTML?`<p class="pq-rotulo" style="margin-top:14px">♥ Seus favoritos do parque</p><div class="pq-minis">${favHTML}</div>`:""}
+      ${favHTML?`<p class="pq-rotulo" style="margin-top:14px">♥ Seus favoritos</p><div class="pq-minis">${favHTML}</div>`:""}
     </section>`;
   }
   function homeHTML() {
@@ -250,7 +265,7 @@
       <form class="pq-busca" id="hero-search" role="search">
         <input type="search" name="q" list="pq-sugestoes" placeholder="Busque tudo: fração, poesia, turma agitada, Camões…" aria-label="Buscar planejamento, dinâmica ou texto" autocomplete="off">
         <datalist id="pq-sugestoes">${sugestoesBusca().map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
-        <button type="submit">Buscar no parque</button>
+        <button type="submit">Buscar no app</button>
       </form>
       <p class="pq-rotulo">Qual é a situação agora?</p>
       <div class="pq-situacoes">
@@ -259,10 +274,10 @@
       </div>
     </section>
 
-    <div class="pq pq-mundos" aria-label="Mundos do parque">
+    <div class="pq pq-mundos" aria-label="Áreas do app">
       <a class="pq-mundo pq-m-azul" href="#/materias"><span class="pq-mundo-num" aria-hidden="true">1</span>
-        <span class="pq-mundo-tag">3.560 aulas BNCC</span><h3>Terra do Planejamento</h3>
-        <p>Busque, copie a aula e o texto do diário.</p></a>
+        <span class="pq-mundo-tag">Pack de Planejamentos</span><h3>Terra do Planejamento</h3>
+        <p>Os 142 volumes e 3.560 aulas BNCC do Pack, dentro do app.</p></a>
       <a class="pq-mundo pq-m-vermelho" href="#/dinamicas"><span class="pq-mundo-num" aria-hidden="true">2</span>
         <span class="pq-mundo-tag">${P.dinamicas.length} dinâmicas</span><h3>Terra das Dinâmicas</h3>
         <p>Atividade lúdica para qualquer situação e tempo.</p></a>
@@ -353,7 +368,7 @@
     }
     try { localStorage.setItem(LS_PQ_PACOTE, JSON.stringify({din: din.id, tex: tex ? tex.id : null})); } catch(e) {}
     const sitRotulo = (SITUACOES.find(x => x[0] === situacao) || [])[1];
-    const porque = aleatorio ? "Combinação surpresa da roleta do parque."
+    const porque = aleatorio ? "Combinação surpresa da roleta do app."
       : `Pensado para “${sitRotulo || situacao}”, ${ETAPA[etapa]}, em até ${tempo} min de dinâmica.`;
     return `
       <p class="pq-pacote-porque">${esc(porque)}${relaxou ? " " + esc(relaxou) : ""}</p>
@@ -366,7 +381,7 @@
         <a class="pq-btn pq-btn-sm pq-btn-amarelo" href="#/texto/${esc(tex.id)}">Ver e imprimir</a>
         ${btnFav("texto", tex.id)}</div>` : ""}
       <div class="pq-pacote-item"><span class="pq-passo">3 · Planejamento BNCC relacionado</span>
-        <b>Buscar “${esc(din.busca)}” nos 3.560 planejamentos</b>
+        <b>Buscar “${esc(din.busca)}” nos 3.560 planejamentos do Pack</b>
         <p>Aula completa de 50 minutos, com atividade, avaliação e diário.</p>
         <a class="pq-btn pq-btn-sm pq-btn-azul" href="#/busca?q=${encodeURIComponent(din.busca)}">Buscar planejamento</a>
         <button class="pq-btn pq-btn-sm" data-pq-copy="${esc(din.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button></div>
@@ -588,6 +603,7 @@
       <p>${esc(t.chamada)}</p></div>
       <div class="pq-acoes pq-nao-imprime" style="margin-bottom:16px">
         <button class="pq-btn pq-btn-verde" id="pq-imprimir">Imprimir esta página (A4)</button>
+        <button class="pq-btn btn-projetor" id="pq-projetor-texto">⛶ Projetor</button>
         <a class="pq-btn pq-btn-azul" href="#/busca?q=${encodeURIComponent(t.busca)}">Planejamento relacionado</a>
         <button class="pq-btn pq-btn-amarelo" data-pq-copy="${esc(t.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button>
         ${btnFav("texto", t.id)}
@@ -596,7 +612,7 @@
       <div class="pq-folha-wrap">
         <article class="pq-folha" aria-label="Folha imprimível: ${esc(t.titulo)}">
           <div class="pq-folha-topo">
-            <div class="pq-folha-marca">Biblioteca Viva<small>Pack Professor Cansado · ${esc(t.materia)}</small></div>
+            <div class="pq-folha-marca">Biblioteca Viva<small>App Professor Cansado · ${esc(t.materia)}</small></div>
             <span class="pq-folha-selo" style="background:${esc(t.cor || "#FFC400")};color:${(t.cor === "#FFC400" || t.cor === "#FF8FA3") ? "#17203A" : "#fff"}">${esc(TIPO[t.tipo] || t.tipo)}</span>
           </div>
           <div class="pq-folha-nome"><span>Nome:</span><span>Turma:</span><span>Data:</span></div>
@@ -608,7 +624,7 @@
             <h2>Agora é com você</h2>
             <ol>${t.atividade.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
           </div>
-          <div class="pq-folha-rodape"><span>${esc(t.fonte)}</span><span>Pack Professor Cansado · Biblioteca Viva</span></div>
+          <div class="pq-folha-rodape"><span>${esc(t.fonte)}</span><span>App Professor Cansado · Biblioteca Viva</span></div>
         </article>
       </div>
       ${(()=>{const r=dinamicaParaTexto(t); const irmaos=P.textos.filter(x=>x.materia===t.materia&&x.id!==t.id).slice(0,3);
@@ -625,6 +641,16 @@
   }
   function bindTexto(id) {
     if (id) registraRecente("texto", id);
+    const bproj = document.getElementById("pq-projetor-texto");
+    if (bproj) bproj.addEventListener("click", () => {
+      const t = textoPorId(id);
+      if (!t || !window.AppPC) return;
+      const blocos = String(t.corpo || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+      const slides = [{ titulo: t.titulo, texto: t.autor + " · " + t.materia + "\n\n" + t.chamada }]
+        .concat(blocos.map((bloco, i) => ({ titulo: blocos.length > 1 ? "Parte " + (i + 1) + " de " + blocos.length : t.titulo, texto: bloco })))
+        .concat([{ titulo: "Agora é com você", texto: t.atividade.map((a, i) => (i + 1) + ". " + a).join("\n\n") }]);
+      AppPC.abrirProjetor({ kicker: "Biblioteca Viva · " + t.materia, titulo: t.titulo, slides });
+    });
     const b = document.getElementById("pq-imprimir");
     if (b) b.addEventListener("click", () => {
       document.body.classList.add("pq-imprimindo");
@@ -653,6 +679,7 @@
             <button class="pq-btn pq-btn-verde" id="pq-timer-toggle">Começar</button>
             <button class="pq-btn" id="pq-timer-mais">+1 min</button>
             <button class="pq-btn" id="pq-timer-reset">Zerar</button>
+            <button class="pq-btn btn-projetor" id="pq-projetor-timer">⛶ Projetor</button>
           </div>
         </section>
 
@@ -678,6 +705,7 @@
           <p class="pq-db-comp" id="pq-db-comp" aria-live="polite">Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?</p>
           <div class="pq-acoes" style="justify-content:center">
             <button class="pq-btn pq-btn-azul" id="pq-db-toggle">Medir com o microfone</button>
+            <button class="pq-btn btn-projetor" id="pq-projetor-db">⛶ Projetor</button>
           </div>
           <p class="pq-painel-sub" id="pq-db-nota" style="text-align:center;margin-top:8px">Medição <b>aproximada</b>, feita neste aparelho: nada é gravado nem enviado, e não é instrumento calibrado. Para comparar: ~40 dB biblioteca · ~60 dB conversa normal · ~70 dB aspirador de pó · ~80–85 dB trânsito pesado. A escala é logarítmica: +10 dB ≈ o dobro do barulho percebido. Valores típicos em dBA (CDC/NIOSH e OMS) — <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">fonte</a>.</p>
         </section>
@@ -891,6 +919,34 @@
         dbAnim = requestAnimationFrame(mede);
       };
       mede();
+    });
+
+    // modo projetor ao vivo: cronômetro e semáforo/medidor gigantes
+    const projTimer = document.getElementById("pq-projetor-timer");
+    if (projTimer) projTimer.addEventListener("click", () => {
+      if (!window.AppPC) return;
+      AppPC.abrirProjetor({ kicker: "Cronômetro", titulo: "Cronômetro", aoVivo: () => {
+        const n = document.getElementById("pq-timer-num");
+        const txt = n ? n.textContent : "--:--";
+        return { grande: txt, legenda: txt === "00:00" ? "Tempo esgotado! ⏰" : "Tempo da atividade" };
+      }});
+    });
+    const projDb = document.getElementById("pq-projetor-db");
+    if (projDb) projDb.addEventListener("click", () => {
+      if (!window.AppPC) return;
+      const cores = { verde: "#159A6C", amarela: "#FFC400", vermelha: "#E63B2E" };
+      AppPC.abrirProjetor({ kicker: "Semáforo de barulho", titulo: "Semáforo de barulho", aoVivo: () => {
+        const acesa = document.querySelector("[data-pq-luz].acesa");
+        const cor = acesa ? acesa.getAttribute("data-pq-luz") : "verde";
+        const msg = document.getElementById("pq-semaforo-msg");
+        const db = document.getElementById("pq-db-num");
+        const medindo = db && !db.hidden;
+        return {
+          cor: cores[cor] || cores.verde,
+          grande: medindo ? db.textContent : "",
+          legenda: (msg ? msg.textContent : "") + (medindo ? "" : " — ligue o medidor para ver os decibéis aqui")
+        };
+      }});
     });
 
     // grupos
