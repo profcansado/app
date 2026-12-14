@@ -8,6 +8,18 @@
   const P = window.PACK_PARQUE;
   P.dinamicas = P.dinamicas || [];
   P.textos = P.textos || [];
+  // Ampliação de conteúdo (2026-12-14): metadados de matéria/BNCC das
+  // dinâmicas e gabarito/adaptação/anos/tema dos textos antigos vivem
+  // em arquivos conteudo-*.js e são fundidos aqui, sem mudar o visual.
+  const C = window.PACK_CONTEUDO || {};
+  if (C.dinamicasMeta) P.dinamicas.forEach(d => {
+    const m = C.dinamicasMeta[d.id];
+    if (m) { d.materias = d.materias || m.materias; d.bncc = d.bncc || m.bncc; d.anos = d.anos || m.anos; }
+  });
+  if (C.textosExtra) P.textos.forEach(t => {
+    const x = C.textosExtra[t.id];
+    if (x) { t.anos = t.anos || x.anos; t.tema = t.tema || x.tema; t.gabarito = t.gabarito || x.gabarito; t.adaptacao = t.adaptacao || x.adaptacao; }
+  });
 
   const SITUACOES = [
     ["agitada", "Turma agitada"],
@@ -134,24 +146,35 @@
     let pts=0;
     for(const w of termos){
       let achou=false;
-      campos.forEach(([txt,peso])=>{ if(raiz(norm(txt)).indexOf(w)!==-1){pts+=peso;achou=true;} });
+      // termo curto (sigla de estado, ex. RS/MG) só casa palavra inteira
+      const casa=txt=>w.length<=3
+        ? new RegExp("(^|[^a-z0-9])"+w+"([^a-z0-9]|$)").test(norm(txt))
+        : raiz(norm(txt)).indexOf(w)!==-1;
+      campos.forEach(([txt,peso])=>{ if(casa(txt)){pts+=peso;achou=true;} });
       if(!achou) return -1;
     }
     return pts;
   }
-  function raiz(w){return w.replace(/oes$/,"ao").replace(/es$/,"").replace(/s$/,"");}
+  function raiz(w){return w.length<=3?w:w.replace(/oes$/,"ao").replace(/es$/,"").replace(/s$/,"");}
   function buscarParque(q){
     const termos=norm(q).split(/\s+/).filter(w=>w.length>=2).map(raiz);
-    if(!termos.length) return {dinamicas:[],textos:[]};
+    if(!termos.length) return {dinamicas:[],textos:[],sequencias:[],gestao:[]};
     const sitRotulo=id=>(SITUACOES.find(x=>x[0]===id)||[])[1]||"";
     const dinamicas=P.dinamicas.map(d=>({d,pts:pontua(termos,[
       [d.titulo,10],[d.busca,6],[OBJETIVO[d.objetivo]||"",5],
-      [(d.situacoes||[]).map(sitRotulo).join(" "),5],[d.resumo,3],[d.materiais,2]
+      [(d.situacoes||[]).map(sitRotulo).join(" "),5],[(d.materias||[]).join(" "),6],[(d.bncc||[]).join(" "),8],[d.resumo,3],[d.materiais,2]
     ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts||a.d.tempoMin-b.d.tempoMin).map(x=>x.d);
     const textos=P.textos.map(t=>({t,pts:pontua(termos,[
-      [t.titulo,10],[t.autor,7],[t.materia,6],[t.busca,6],[TIPO[t.tipo]||"",4],[t.chamada,3]
+      [t.titulo,10],[t.autor,7],[t.materia,6],[t.busca,6],[t.tema||"",5],[TIPO[t.tipo]||"",4],[t.chamada,3],
+      [t.estado||"",6],[t.regiao||"",6],[t.cidade||"",7],[(t.interdisciplinar||[]).join(" "),5]
     ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts).map(x=>x.t);
-    return {dinamicas,textos};
+    const sequencias=(C.sequencias||[]).map(s=>({s,pts:pontua(termos,[
+      [s.titulo,10],[s.materia,6],[s.chamada||"",3],[s.objetivo||"",3]
+    ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts).map(x=>x.s);
+    const gestao=(C.gestao||[]).map(g=>({g,pts:pontua(termos,[
+      [g.titulo,10],[g.situacao||"",6],[g.resumo||"",3]
+    ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts).map(x=>x.g);
+    return {dinamicas,textos,sequencias,gestao};
   }
   function sugestoesBusca(){
     const base=["fotossíntese","fração","cordel","poesia","turma agitada","ditado","Camões","revisão","sem material","ENEM"];
@@ -183,6 +206,8 @@
       <span class="pq-tag pq-tag-amarelo">${d.tempoMin} min</span>
       <span class="pq-tag">${esc(ENERGIA[d.energia] || d.energia)}</span>
       <span class="pq-tag pq-tag-rosa">${d.etapas.map(e => ETAPA[e]).join(" · ")}</span>
+      ${(d.materias||[]).map(m=>`<span class="pq-tag">${esc(m)}</span>`).join("")}
+      ${(d.bncc||[]).slice(0,2).map(c=>`<span class="pq-tag pq-tag-azul">${esc(c)}</span>`).join("")}
     </div>`;
   }
   function cardDinamica(d) {
@@ -283,14 +308,26 @@
         <p>Atividade lúdica para qualquer situação e tempo.</p></a>
       <a class="pq-mundo pq-m-amarelo" href="#/biblioteca"><span class="pq-mundo-num" aria-hidden="true">3</span>
         <span class="pq-mundo-tag">${P.textos.length} textos A4</span><h3>Biblioteca Viva</h3>
-        <p>Poesia e texto curto de 1 página, pronto para imprimir.</p></a>
+        <p>Poesia, texto de 1 página e leituras ilustradas de arte e patrimônio regional.</p></a>
       <a class="pq-mundo pq-m-verde" href="#/ferramentas"><span class="pq-mundo-num" aria-hidden="true">4</span>
         <span class="pq-mundo-tag">Usar na hora</span><h3>Ferramentas da Sala</h3>
         <p>Cronômetro, sorteador, semáforo de barulho e grupos.</p></a>
       <a class="pq-mundo pq-m-rosa" href="#/enem"><span class="pq-mundo-num" aria-hidden="true">5</span>
         <span class="pq-mundo-tag">Reta final</span><h3>Terra do ENEM</h3>
         <p>Temas, simulado e redações nota 1000.</p></a>
-      <a class="pq-mundo pq-m-creme" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener"><span class="pq-mundo-num" aria-hidden="true">6</span>
+      <a class="pq-mundo pq-m-azul" href="#/sequencias"><span class="pq-mundo-num" aria-hidden="true">6</span>
+        <span class="pq-mundo-tag">${(C.sequencias||[]).length} sequências</span><h3>Minha Semana Resolvida</h3>
+        <p>Aulas encadeadas por tema: abertura, dinâmica, texto e fechamento.</p></a>
+      <a class="pq-mundo pq-m-verde" href="#/avaliacao"><span class="pq-mundo-num" aria-hidden="true">7</span>
+        <span class="pq-mundo-tag">${((C.avaliacao||{}).questoes||[]).length} questões</span><h3>Avaliação sem Sofrimento</h3>
+        <p>Questões por habilidade, rubricas, recuperação e frases prontas.</p></a>
+      <a class="pq-mundo pq-m-vermelho" href="#/gestao"><span class="pq-mundo-num" aria-hidden="true">8</span>
+        <span class="pq-mundo-tag">${(C.gestao||[]).length} roteiros</span><h3>Gestão de Turma</h3>
+        <p>O que dizer e fazer: conflito, celular, indisciplina e pais.</p></a>
+      <a class="pq-mundo pq-m-amarelo" href="#/turmas"><span class="pq-mundo-num" aria-hidden="true">9</span>
+        <span class="pq-mundo-tag">Do seu jeito</span><h3>Minhas Turmas</h3>
+        <p>Turmas salvas, coleções próprias e aula exportável em PDF.</p></a>
+      <a class="pq-mundo pq-m-creme" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener"><span class="pq-mundo-num" aria-hidden="true">10</span>
         <span class="pq-mundo-tag">Conteúdo novo</span><h3>Sala do Professor ↗</h3>
         <p>Blog: dinâmicas, jogos e notícias da educação explicadas.</p></a>
     </div>
@@ -305,7 +342,7 @@
           <a class="pq-btn pq-btn-sm pq-btn-vermelho" href="#/dinamicas?destaque=${esc(din.id)}">Ver a dinâmica</a></div>` : ""}
         ${tex ? `<div class="pq-ideia"><b class="pq-ideia-titulo">${esc(tex.titulo)}</b>
           <p>${esc(tex.chamada)} — ${esc(tex.autor)} · ${esc(tex.materia)}</p>
-          <a class="pq-btn pq-btn-sm pq-btn-amarelo" href="#/texto/${esc(tex.id)}">Imprimir em 1 página</a></div>` : ""}
+          <a class="pq-btn pq-btn-sm pq-btn-amarelo" href="#/texto/${esc(tex.id)}">${tex.secoes ? "Abrir leitura ilustrada" : "Imprimir em 1 página"}</a></div>` : ""}
       </section>
 
       <section class="pq-painel" aria-label="Montar minha aula">
@@ -425,16 +462,20 @@
       (!f.energia || d.energia === f.energia) &&
       (!f.etapa || d.etapas.includes(f.etapa)) &&
       (!f.material || (f.material === "nenhum" ? d.materiais === "nenhum" : d.materiais !== "nenhum")) &&
-      (!f.objetivo || d.objetivo === f.objetivo));
+      (!f.objetivo || d.objetivo === f.objetivo) &&
+      (!f.materia || (d.materias || []).includes(f.materia)) &&
+      (!f.bncc || (d.bncc || []).some(c => norm(c).indexOf(norm(f.bncc)) === 0)));
   }
   function viewDinamicas(query) {
     const f = {
       situacao: query.get("situacao") || "", tempo: query.get("tempo") || "",
       energia: query.get("energia") || "", etapa: query.get("etapa") || "",
       objetivo: query.get("objetivo") || "", colecao: query.get("colecao") || "",
-      material: query.get("material") || ""
+      material: query.get("material") || "", materia: query.get("materia") || "",
+      bncc: query.get("bncc") || ""
     };
-    const algumFiltro = f.situacao || f.tempo || f.energia || f.etapa || f.objetivo || f.colecao || f.material;
+    const algumFiltro = f.situacao || f.tempo || f.energia || f.etapa || f.objetivo || f.colecao || f.material || f.materia || f.bncc;
+    const materiasDin = [...new Set(P.dinamicas.flatMap(d => d.materias || []))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     const ordemEnergia = { baixa: 0, media: 1, alta: 2 };
     const lista = filtrarDinamicas(f).slice().sort((a,b)=>
       (f.situacao === "agitada" || f.situacao === "pos-recreio"
@@ -460,8 +501,14 @@
       </div>
       ${grupo("Situação", "situacao", SITUACOES)}
       ${grupo("Etapa", "etapa", [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
-      <details class="pq-mais-filtros" ${(f.tempo || f.energia || f.objetivo || f.material) ? "open" : ""}>
-        <summary>Mais filtros — tempo, energia, material e objetivo</summary>
+      <details class="pq-mais-filtros" ${(f.tempo || f.energia || f.objetivo || f.material || f.materia || f.bncc) ? "open" : ""}>
+        <summary>Mais filtros — matéria, BNCC, tempo, energia, material e objetivo</summary>
+        ${grupo("Matéria", "materia", materiasDin.map(m => [m, m]))}
+        <form class="pq-filtros" id="pq-filtro-bncc"><span class="pq-rotulo">Habilidade BNCC</span>
+          <input class="pq-busca" type="search" name="bncc" value="${esc(f.bncc)}" placeholder="Ex.: EF06MA, EM13LP…" aria-label="Filtrar por código de habilidade BNCC" style="max-width:220px">
+          <button class="pq-btn pq-btn-sm" type="submit">Filtrar</button>
+          ${f.bncc ? `<a class="pq-btn pq-btn-sm" href="#/dinamicas">Limpar BNCC</a>` : ""}
+        </form>
         ${grupo("Tempo", "tempo", [[10, "Até 10 min"], [20, "Até 20 min"], [50, "Aula inteira"]])}
         ${grupo("Energia", "energia", [["baixa", "Baixa"], ["media", "Média"], ["alta", "Alta"]])}
         ${grupo("Material", "material", [["nenhum", "Nenhum"], ["simples", "Material simples da sala"]])}
@@ -478,7 +525,7 @@
   }
   function bindDinamicas(query) {
     const atual = {};
-    ["situacao", "tempo", "energia", "etapa", "objetivo", "colecao", "material"].forEach(k => {
+    ["situacao", "tempo", "energia", "etapa", "objetivo", "colecao", "material", "materia", "bncc"].forEach(k => {
       const v = query.get(k); if (v) atual[k] = v;
     });
     document.querySelectorAll("[data-pq-filtro]").forEach(b => b.addEventListener("click", () => {
@@ -487,6 +534,14 @@
       const qs = new URLSearchParams(atual).toString();
       location.hash = "#/dinamicas" + (qs ? "?" + qs : "");
     }));
+    const formBncc = document.getElementById("pq-filtro-bncc");
+    if (formBncc) formBncc.addEventListener("submit", e => {
+      e.preventDefault();
+      const v = formBncc.bncc.value.trim().toUpperCase();
+      if (v) atual.bncc = v; else delete atual.bncc;
+      const qs = new URLSearchParams(atual).toString();
+      location.hash = "#/dinamicas" + (qs ? "?" + qs : "");
+    });
     const roleta = document.getElementById("pq-roleta");
     if (roleta) roleta.addEventListener("click", () => {
       if (roletaTimer) return;
@@ -539,38 +594,77 @@
   }
 
   // ---------- Biblioteca Viva ----------
+  // Leituras ilustradas (campo opcional secoes/capa): mesma folha A4 e
+  // mesma estética; textos antigos sem secoes seguem no corpo puro.
+  function figuraHtml(img) {
+    if (!img || !img.src) return "";
+    return `<figure class="pq-folha-figura"><img src="${esc(img.src)}" alt="${esc(img.alt || "")}" loading="lazy">` +
+      (img.legenda ? `<figcaption>${esc(img.legenda)}</figcaption>` : "") + `</figure>`;
+  }
+  function secoesHtml(t) {
+    return `<div class="pq-folha-secoes">` + t.secoes.map(s => `
+      <section class="pq-folha-secao">
+        ${s.titulo ? `<h2><span class="pq-marcado">${esc(s.titulo)}</span></h2>` : ""}
+        ${(s.paragrafos || []).map(p => `<p>${esc(p)}</p>`).join("")}
+        ${(s.lista && s.lista.length) ? `<ul>${s.lista.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
+        ${figuraHtml(s.imagem)}
+      </section>`).join("") + `</div>`;
+  }
   function viewBiblioteca(query) {
     const materia = query.get("materia") || "";
     const etapa = query.get("etapa") || "";
     const tipo = query.get("tipo") || "";
+    const ano = query.get("ano") || "";
+    const tema = query.get("tema") || "";
+    const regiao = query.get("regiao") || "";
+    const estado = query.get("estado") || "";
     const materias = [...new Set(P.textos.map(t => t.materia))].sort((a, b) => a.localeCompare(b, "pt-BR"));
-    const lista = P.textos.filter(t =>
-      (!materia || t.materia === materia) &&
-      (!etapa || t.etapas.includes(etapa)) &&
-      (!tipo || t.tipo === tipo))
+    const anos = [...new Set(P.textos.flatMap(t => t.anos || []))];
+    const temas = [...new Set(P.textos.map(t => t.tema).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const ordemRegiao = ["Sul", "Sudeste", "Centro-Oeste", "Nordeste", "Norte"];
+    const regioes = [...new Set(P.textos.map(t => t.regiao).filter(Boolean))]
+      .sort((a, b) => ordemRegiao.indexOf(a) - ordemRegiao.indexOf(b));
+    const estados = [...new Set(P.textos.map(t => t.estado).filter(Boolean))].sort();
+    const combina = (t, f) =>
+      (!f.materia || t.materia === f.materia) &&
+      (!f.etapa || t.etapas.includes(f.etapa)) &&
+      (!f.tipo || t.tipo === f.tipo) &&
+      (!f.ano || (t.anos || []).includes(f.ano)) &&
+      (!f.tema || t.tema === f.tema) &&
+      (!f.regiao || t.regiao === f.regiao) &&
+      (!f.estado || t.estado === f.estado);
+    const lista = P.textos.filter(t => combina(t, { materia, etapa, tipo, ano, tema, regiao, estado }))
       .slice().sort((a,b)=>a.materia.localeCompare(b.materia,"pt-BR")||a.titulo.localeCompare(b.titulo,"pt-BR"));
     const grupo = (rotulo, campo, valorAtual, opcoes) => `
       <div class="pq-filtros"><span class="pq-rotulo">${rotulo}</span>
         <button class="pq-chip" data-pq-bfiltro="${campo}:" aria-pressed="${!valorAtual}">Todas</button>
         ${opcoes.map(([v, r]) => {
-          const teste = { materia, etapa, tipo }; teste[campo] = v;
-          const n = P.textos.filter(t => (!teste.materia||t.materia===teste.materia)&&(!teste.etapa||t.etapas.includes(teste.etapa))&&(!teste.tipo||t.tipo===teste.tipo)).length;
+          const teste = { materia, etapa, tipo, ano, tema, regiao, estado }; teste[campo] = v;
+          const n = P.textos.filter(t => combina(t, teste)).length;
           return `<button class="pq-chip" data-pq-bfiltro="${campo}:${esc(v)}" aria-pressed="${valorAtual === v}" ${n===0&&valorAtual!==v?'disabled title="Sem resultado com os outros filtros"':""}>${esc(r)} <small>(${n})</small></button>`;
         }).join("")}
       </div>`;
     return `<div class="pq">
       <div class="pq-cab"><h1>Biblioteca <span class="pq-marcado">Viva</span></h1>
-      <p>${P.textos.length} textos curtos de 1 página A4 — poesia clássica e texto de todas as matérias, com atividade pronta. Abra, imprima, aplique.</p></div>
+      <p>${P.textos.length} textos para imprimir — poesia clássica e texto de 1 página A4 de todas as matérias, e leituras ilustradas de arte e patrimônio regional, com atividade pronta. Abra, imprima, aplique.</p></div>
       ${grupo("Matéria", "materia", materia, materias.map(m => [m, m]))}
       ${grupo("Etapa", "etapa", etapa, [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
       ${grupo("Tipo", "tipo", tipo, [...new Set(P.textos.map(t=>t.tipo))].map(v=>[v, TIPO[v]||v]))}
-      <p class="pq-contagem">${lista.length} de ${P.textos.length} texto(s)${(materia||etapa||tipo)?` para esse filtro <a class="pq-btn pq-btn-sm" href="#/biblioteca" style="margin-left:6px">Limpar filtros</a>`:" — ordenados por matéria"}</p>
+      ${regioes.length ? grupo("Região", "regiao", regiao, regioes.map(r => [r, r])) : ""}
+      <details class="pq-mais-filtros" ${(ano || tema || estado) ? "open" : ""}>
+        <summary>Mais filtros — ano/série, tema e estado</summary>
+        ${grupo("Ano/série", "ano", ano, anos.map(a => [a, a]))}
+        ${grupo("Tema", "tema", tema, temas.map(t => [t, t]))}
+        ${estados.length ? grupo("Estado", "estado", estado, estados.map(e => [e, e])) : ""}
+      </details>
+      <p class="pq-contagem">${lista.length} de ${P.textos.length} texto(s)${(materia||etapa||tipo||ano||tema||regiao||estado)?` para esse filtro <a class="pq-btn pq-btn-sm" href="#/biblioteca" style="margin-left:6px">Limpar filtros</a>`:" — ordenados por matéria"}</p>
       ${lista.length ? `<div class="pq-grade">${lista.map(t => `
         <a class="pq-card pq-texto-card" href="#/texto/${esc(t.id)}">
-          <span class="pq-texto-capa" style="background:${esc(t.cor || "#1649C8")}"></span>
+          ${t.capa && t.capa.src ? `<img class="pq-texto-capa-img" src="${esc(t.capa.src)}" alt="${esc(t.capa.alt || "")}" loading="lazy">` : `<span class="pq-texto-capa" style="background:${esc(t.cor || "#1649C8")}"></span>`}
           <div class="pq-tags"><span class="pq-tag pq-tag-azul">${esc(t.materia)}</span>
           <span class="pq-tag pq-tag-amarelo">${esc(TIPO[t.tipo] || t.tipo)}</span>
-          <span class="pq-tag pq-tag-rosa">${t.etapas.map(e => ETAPA[e]).join(" · ")}</span></div>
+          <span class="pq-tag pq-tag-rosa">${t.etapas.map(e => ETAPA[e]).join(" · ")}</span>
+          ${t.estado ? `<span class="pq-tag pq-tag-verde">${esc(t.cidade ? t.cidade + " · " : "")}${esc(t.estado)}${t.regiao ? " · " + esc(t.regiao) : ""}</span>` : ""}</div>
           <h3>${esc(t.titulo)}</h3>
           <p class="pq-autor">${esc(t.autor)}</p>
           <p>${esc(t.chamada)}</p>
@@ -581,7 +675,7 @@
   }
   function bindBiblioteca(query) {
     const atual = {};
-    ["materia", "etapa", "tipo"].forEach(k => { const v = query.get(k); if (v) atual[k] = v; });
+    ["materia", "etapa", "tipo", "ano", "tema", "regiao", "estado"].forEach(k => { const v = query.get(k); if (v) atual[k] = v; });
     document.querySelectorAll("[data-pq-bfiltro]").forEach(b => b.addEventListener("click", () => {
       const bruto = b.getAttribute("data-pq-bfiltro");
       const i = bruto.indexOf(":");
@@ -602,7 +696,7 @@
       <div class="pq-cab pq-nao-imprime"><h1>${esc(t.titulo)}</h1>
       <p>${esc(t.chamada)}</p></div>
       <div class="pq-acoes pq-nao-imprime" style="margin-bottom:16px">
-        <button class="pq-btn pq-btn-verde" id="pq-imprimir">Imprimir esta página (A4)</button>
+        <button class="pq-btn pq-btn-verde" id="pq-imprimir">${t.secoes ? "Imprimir leitura ilustrada (A4)" : "Imprimir esta página (A4)"}</button>
         <button class="pq-btn btn-projetor" id="pq-projetor-texto">⛶ Projetor</button>
         <a class="pq-btn pq-btn-azul" href="#/busca?q=${encodeURIComponent(t.busca)}">Planejamento relacionado</a>
         <button class="pq-btn pq-btn-amarelo" data-pq-copy="${esc(t.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button>
@@ -610,7 +704,7 @@
         <a class="pq-btn" href="#/biblioteca">Voltar à biblioteca</a>
       </div>
       <div class="pq-folha-wrap">
-        <article class="pq-folha" aria-label="Folha imprimível: ${esc(t.titulo)}">
+        <article class="pq-folha${t.secoes ? " pq-folha-longa" : ""}" aria-label="Folha imprimível: ${esc(t.titulo)}">
           <div class="pq-folha-topo">
             <div class="pq-folha-marca">Biblioteca Viva<small>App Professor Cansado · ${esc(t.materia)}</small></div>
             <span class="pq-folha-selo" style="background:${esc(t.cor || "#FFC400")};color:${(t.cor === "#FFC400" || t.cor === "#FF8FA3") ? "#17203A" : "#fff"}">${esc(TIPO[t.tipo] || t.tipo)}</span>
@@ -618,7 +712,8 @@
           <div class="pq-folha-nome"><span>Nome:</span><span>Turma:</span><span>Data:</span></div>
           <h1>${esc(t.titulo)}</h1>
           <p class="pq-folha-autor">${esc(t.autor)}</p>
-          <div class="pq-folha-corpo${prosa ? " pq-prosa" : ""}">${esc(t.corpo)}</div>
+          ${figuraHtml(t.capa)}
+          ${t.secoes ? secoesHtml(t) : `<div class="pq-folha-corpo${prosa ? " pq-prosa" : ""}">${esc(t.corpo)}</div>`}
           <div class="pq-folha-pauta"><h2>Suas anotações e respostas</h2><div class="pq-linhas"></div></div>
           <div class="pq-folha-atividade">
             <h2>Agora é com você</h2>
@@ -627,6 +722,13 @@
           <div class="pq-folha-rodape"><span>${esc(t.fonte)}</span><span>App Professor Cansado · Biblioteca Viva</span></div>
         </article>
       </div>
+      ${(t.gabarito || t.adaptacao) ? `<section class="pq-painel pq-nao-imprime" style="margin-bottom:20px" aria-label="Para o professor: gabarito e adaptação">
+          <h2>Para o professor</h2>
+          ${(t.anos || t.tema) ? `<p class="pq-painel-sub">${esc([t.tema, (t.anos||[]).join(" · ")].filter(Boolean).join(" — "))}</p>` : ""}
+          ${(t.estado || t.interdisciplinar) ? `<p class="pq-painel-sub">${esc([[t.cidade, t.estado, t.regiao].filter(Boolean).join(" · "), (t.interdisciplinar||[]).length ? "Interdisciplinar: " + t.interdisciplinar.join(" + ") : ""].filter(Boolean).join(" — "))}</p>` : ""}
+          ${t.gabarito ? `<p><b>Gabarito comentado</b></p><ol>${t.gabarito.map(g => `<li>${esc(g)}</li>`).join("")}</ol>` : ""}
+          ${t.adaptacao ? `<p><b>Adaptação para quem tem dificuldade:</b> ${esc(t.adaptacao)}</p>` : ""}
+        </section>` : ""}
       ${(()=>{const r=dinamicaParaTexto(t); const irmaos=P.textos.filter(x=>x.materia===t.materia&&x.id!==t.id).slice(0,3);
         return `<section class="pq-painel pq-nao-imprime" style="margin-bottom:20px" aria-label="Combina com">
           <h2>Combina com</h2>
@@ -645,9 +747,13 @@
     if (bproj) bproj.addEventListener("click", () => {
       const t = textoPorId(id);
       if (!t || !window.AppPC) return;
-      const blocos = String(t.corpo || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+      const blocos = t.secoes
+        ? t.secoes.map(s => ({ titulo: s.titulo || t.titulo,
+            texto: (s.paragrafos || []).concat((s.lista || []).map(i => "• " + i)).join("\n\n") })).filter(s => s.texto)
+        : String(t.corpo || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)
+            .map((bloco, i, arr) => ({ titulo: arr.length > 1 ? "Parte " + (i + 1) + " de " + arr.length : t.titulo, texto: bloco }));
       const slides = [{ titulo: t.titulo, texto: t.autor + " · " + t.materia + "\n\n" + t.chamada }]
-        .concat(blocos.map((bloco, i) => ({ titulo: blocos.length > 1 ? "Parte " + (i + 1) + " de " + blocos.length : t.titulo, texto: bloco })))
+        .concat(blocos)
         .concat([{ titulo: "Agora é com você", texto: t.atividade.map((a, i) => (i + 1) + ". " + a).join("\n\n") }]);
       AppPC.abrirProjetor({ kicker: "Biblioteca Viva · " + t.materia, titulo: t.titulo, slides });
     });

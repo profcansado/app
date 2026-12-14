@@ -134,7 +134,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
     passos: ["Escolha um animal do conteúdo e avise: 'Vou dar três pistas. Só pode chutar depois da terceira.'", "Dê pistas do geral para o específico: habitat, alimentação e uma característica do corpo.", "Duplas conversam e levantam a mão juntas quando tiverem um palpite com justificativa.", "Revele e peça que completem: 'Ele é mamífero porque...' ou a classificação trabalhada."],
     variacao: "Crianças que terminaram antes preparam as pistas do próximo animal para você ler.",
     situacoes: ["sobrou-tempo", "sexta-ultima", "sem-material"],
-    busca: "animais ciências",
+    busca: "animais",
     diario: "Revisão de características dos animais por meio de pistas sobre habitat, alimentação e corpo."
   },
   {
@@ -299,7 +299,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
     passos: ["Forme grupos de três ou quatro e entregue uma folha por grupo, com dois livros como margens do rio.", "Desafio: 'A ponte precisa segurar um lápis deitado sem cair. Vale dobrar, enrolar e amassar, não vale rasgar.'", "Dê cinco minutos para testar e melhorar; circule perguntando o que já tentaram.", "Cada grupo mostra a ponte e conta qual dobra fez ela ficar mais forte."],
     variacao: "No 5º ano, aumente a distância entre os livros ou peça que segure dois lápis.",
     situacoes: ["sexta-ultima", "turma-quieta"],
-    busca: "ciências materiais",
+    busca: "materiais",
     diario: "Desafio de construção de ponte de papel em grupo, com testes e discussão sobre resistência dos materiais."
   },
   {
@@ -419,7 +419,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
     passos: ["Desenhe dois círculos grandes no quadro e nomeie os grupos, como 'ser vivo' e 'não vivo'.", "Fale um item por vez e a turma aponta para o círculo certo, todos ao mesmo tempo.", "Nos itens polêmicos, peça defesa: 'Por que a semente entra aqui?' e ouça os dois lados.", "Feche registrando a regra que a turma usou para separar."],
     variacao: "Troque os grupos conforme a matéria: par e ímpar, cidade e campo, passado e presente.",
     situacoes: ["terminou-antes", "turma-quieta"],
-    busca: "classificação ciências",
+    busca: "classificação",
     diario: "Avaliação por classificação coletiva de itens em dois grupos, com justificativa das escolhas."
   },
   {

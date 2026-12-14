@@ -224,7 +224,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
     passos: ["Mostre a estrutura: fato, prejuízo causado, pedido concreto e prazo razoável.", "Cada aluno escolhe um problema real e escreve a reclamação em até dez linhas.", "Em duplas, revisam se o texto tem os quatro elementos e se o tom ajuda ou atrapalha.", "Leia dois exemplos voluntários e comente o que torna um pedido mais difícil de ignorar."],
     variacao: "Transforme o texto em e-mail formal com assunto, saudação e assinatura adequados.",
     situacoes: ["sexta-ultima"],
-    busca: "carta formal gêneros",
+    busca: "carta",
     diario: "Escrita de reclamação formal com fato, prejuízo e pedido para treinar gêneros da vida cidadã."
   },
   {

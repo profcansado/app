@@ -231,7 +231,7 @@
       <a href="#/dinamicas" class="${on("dinamicas")}"${cur("dinamicas")}>${NAV_ICONS.dinamicas}<span>Dinâmicas</span></a>
       <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <button type="button" id="btn-mais" class="${["materias","prompts","extras","enem","ferramentas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+      <button type="button" id="btn-mais" class="${["materias","prompts","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
     </nav>
     <div class="mais-fundo" id="mais-fundo" hidden></div>
     <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
@@ -243,6 +243,10 @@
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos</small></a>
         <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Temas, treino e simulado</small></a>
         <a class="mais-item m-azul" href="#/prompts">${NAV_ICONS.prompts}<b>Prompts com IA</b><small>Gemini gratuito, copiar e colar</small></a>
+        <a class="mais-item m-azul" href="#/sequencias">${NAV_ICONS.dinamicas}<b>Minha Semana Resolvida</b><small>Sequências de aulas por tema</small></a>
+        <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
+        <a class="mais-item m-rosa" href="#/gestao">${NAV_ICONS.home}<b>Gestão de Turma</b><small>Roteiros do que dizer e fazer</small></a>
+        <a class="mais-item m-amarelo" href="#/turmas">${NAV_ICONS.biblioteca}<b>Minhas Turmas</b><small>Turmas, coleções e exportar</small></a>
         <a class="mais-item m-creme" href="#/extras">${NAV_ICONS.extras}<b>Materiais extras</b><small>PDFs e cadernos do Pack</small></a>
         <a class="mais-item m-creme" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">${NAV_ICONS.blog}<b>Blog ↗</b><small>Dinâmicas e notícias da educação</small></a>
         <button type="button" class="mais-item m-verde" id="mais-instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><b>Instalar o app</b><small>Ícone na tela inicial</small></button>
@@ -324,7 +328,7 @@
       <p>Entre com o e-mail da sua compra para abrir o app inteiro: o Pack de Planejamentos completo — e muito mais: dinâmicas, textos para imprimir, ferramentas de sala e ENEM.</p>
       <ul class="login-facts">
         <li><b>O Pack de Planejamentos completo: ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC</b> prontas de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
-        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 160} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 26} textos de 1 página</b> prontos para imprimir</li>
+        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 208} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 94} textos para imprimir</b>, incluindo leituras ilustradas de arte e patrimônio regional</li>
         <li>Busque por tema, matéria, código BNCC — ou conte a situação da turma e receba a ideia</li>
       </ul>
       <div class="login-tabs" role="tablist" aria-label="Como você quer entrar">
@@ -930,8 +934,8 @@
     const results = words.length ? idx.map(it => ({it, pts: score(it)})).filter(x => x.pts >= 0)
       .sort((a,b) => b.pts - a.pts).map(x => x.it) : [];
     const shown = results.slice(0, 60);
-    const parque = (window.PackParque && q.trim()) ? PackParque.buscarParque(q) : {dinamicas:[], textos:[]};
-    const total = results.length + parque.dinamicas.length + parque.textos.length;
+    const parque = (window.PackParque && q.trim()) ? PackParque.buscarParque(q) : {dinamicas:[], textos:[], sequencias:[], gestao:[]};
+    const total = results.length + parque.dinamicas.length + parque.textos.length + (parque.sequencias||[]).length + (parque.gestao||[]).length;
     const sugestoes = (window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8);
     if (!q.trim()) {
       const recentesB = getRecentes(), favoritosB = loadList(LS_FAV);
@@ -957,16 +961,22 @@
     return `${topbar("busca")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Busca</div>
       <div class="page-head"><h1>Resultados para “${esc(q)}”</h1>
-      <p>Uma busca só para o app inteiro: planejamentos do Pack, dinâmicas e textos de 1 página.</p></div>
+      <p>Uma busca só para o app inteiro: planejamentos do Pack, dinâmicas e textos da Biblioteca Viva — busque também por estado e região.</p></div>
       <form class="search-big" id="busca-form" style="box-shadow:none;border:1.5px solid var(--line)" role="search">
         <input type="search" name="q" value="${esc(q)}" list="pq-sugestoes-busca" aria-label="Buscar no app inteiro" autocomplete="off">
         <datalist id="pq-sugestoes-busca">${sugestoes.map(x=>`<option value="${esc(x)}"></option>`).join("")}</datalist>
         <button type="submit">Buscar</button></form>
-      <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s)${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
+      <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s) · ${(parque.sequencias||[]).length} sequência(s) · ${(parque.gestao||[]).length} roteiro(s) de gestão${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
+      ${(parque.sequencias||[]).length ? `<h2 class="section-title">Sequências prontas</h2><div class="lesson-list">${parque.sequencias.slice(0,8).map(s=>`
+        <a class="lesson-item" href="#/sequencia/${esc(s.id)}"><span class="lesson-num">${(s.aulas||[]).length} aulas</span>
+        <span><h3>${esc(s.titulo)}</h3><p>${esc(s.materia)} — ${esc(s.chamada||"")}</p></span></a>`).join("")}</div>` : ""}
+      ${(parque.gestao||[]).length ? `<h2 class="section-title">Gestão de turma</h2><div class="lesson-list">${parque.gestao.slice(0,8).map(g=>`
+        <a class="lesson-item" href="#/gestao?situacao=${esc(g.situacao||"")}"><span class="lesson-num">Roteiro</span>
+        <span><h3>${esc(g.titulo)}</h3><p>${esc(g.resumo||"")}</p></span></a>`).join("")}</div>` : ""}
       ${parque.dinamicas.length ? `<h2 class="section-title">Dinâmicas</h2><div class="lesson-list">${parque.dinamicas.slice(0,8).map(d=>`
         <a class="lesson-item" href="#/dinamicas?destaque=${esc(d.id)}"><span class="lesson-num">${d.tempoMin}m</span>
         <span><h3>${esc(d.titulo)}</h3><p>${esc(d.resumo)}</p></span></a>`).join("")}</div>` : ""}
-      ${parque.textos.length ? `<h2 class="section-title">Biblioteca Viva — textos de 1 página</h2><div class="lesson-list">${parque.textos.slice(0,8).map(t=>`
+      ${parque.textos.length ? `<h2 class="section-title">Biblioteca Viva — textos para imprimir</h2><div class="lesson-list">${parque.textos.slice(0,8).map(t=>`
         <a class="lesson-item" href="#/texto/${esc(t.id)}"><span class="lesson-num">A4</span>
         <span><h3>${esc(t.titulo)}</h3><p>${esc(t.autor)} · ${esc(t.materia)} — ${esc(t.chamada)}</p></span></a>`).join("")}</div>` : ""}
       ${shown.length ? `<h2 class="section-title">Planejamentos BNCC</h2>` + shown.map(r => `
@@ -1261,6 +1271,8 @@
       </div>
       <p style="margin-top:14px">Quer treinar com provas de verdade? <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">Baixe as provas e gabaritos oficiais do Inep →</a></p>
 
+      ${window.PACK_VIEWS && PACK_VIEWS.enemTreino ? PACK_VIEWS.enemTreino.view(new URLSearchParams()) : ""}
+
       <h2 class="section-title" id="o-que-mais-cai">O que mais cai</h2>
       <p class="section-sub">O assunto mais frequente de cada disciplina, segundo o levantamento Raio-X Enem do SAS Educação, com as provas de 2009 a 2025. O Inep não divulga ranking oficial — os percentuais são calculados dentro de cada disciplina, por isso não servem para comparar uma com a outra.</p>
       <div class="enem-table-wrap"><table class="enem-table">
@@ -1282,6 +1294,7 @@
     </main>${footer()}`;
   }
   function bindEnem() {
+    if (window.PACK_VIEWS && PACK_VIEWS.enemTreino) PACK_VIEWS.enemTreino.bind(new URLSearchParams());
     document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
       const el = document.getElementById(b.dataset.scroll);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1442,6 +1455,15 @@
       else window.scrollTo(0, 0);
       return;
     }
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas")) {
+      const nome = r === "sequencia" ? "sequencias" : r;
+      const mod = PACK_VIEWS[nome];
+      if (mod) {
+        app.innerHTML = topbar(nome) + '<main class="wrap">' + mod.view(query, r === "sequencia" ? a : undefined) + "</main>" + footer();
+        mod.bind(query, r === "sequencia" ? a : undefined);
+        bindChrome(); window.scrollTo(0, 0); return;
+      }
+    }
     if (window.PackParque && (r === "dinamicas" || r === "biblioteca" || r === "texto" || r === "ferramentas")) {
       if (r === "dinamicas") { app.innerHTML = topbar("dinamicas") + '<main class="wrap">' + PackParque.viewDinamicas(query) + "</main>" + footer(); PackParque.bindDinamicas(query); }
       else if (r === "biblioteca") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewBiblioteca(query) + "</main>" + footer(); PackParque.bindBiblioteca(query); }
@@ -1472,6 +1494,11 @@
       prompts: "Prompts com IA · App Professor Cansado",
       extras: "Materiais extras · App Professor Cansado",
       enem: "ENEM · App Professor Cansado",
+      sequencias: "Minha Semana Resolvida · App Professor Cansado",
+      sequencia: "Sequência pronta · App Professor Cansado",
+      avaliacao: "Avaliação sem Sofrimento · App Professor Cansado",
+      gestao: "Gestão de Turma · App Professor Cansado",
+      turmas: "Minhas Turmas · App Professor Cansado",
       busca: "Buscar · App Professor Cansado",
       login: "Entrar · App Professor Cansado"
     };

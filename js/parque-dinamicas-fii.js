@@ -177,7 +177,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
       "comeco-aula",
       "turma-quieta"
     ],
-    "busca": "mapas legenda geografia",
+    "busca": "legenda",
     "diario": "Revisão de leitura cartográfica com reconstrução coletiva da legenda de um mapa."
   },
   {
@@ -330,7 +330,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
       "sobrou-tempo",
       "sem-material"
     ],
-    "busca": "estimativa medidas matemática",
+    "busca": "medidas",
     "diario": "Desafio de estimativa de grandezas do cotidiano com defesa das estratégias usadas."
   },
   {
@@ -356,7 +356,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
       "pos-recreio",
       "sem-material"
     ],
-    "busca": "lugares mapas geografia",
+    "busca": "lugares",
     "diario": "Abertura com adivinhação de lugar por pistas progressivas ligadas ao conteúdo."
   },
   {
@@ -559,7 +559,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
       "comeco-aula",
       "terminou-antes"
     ],
-    "busca": "erro resolução problemas",
+    "busca": "problemas",
     "diario": "Avaliação formativa com localização e correção de erro em resolução apresentada."
   },
   {
@@ -862,7 +862,7 @@ window.PACK_PARQUE.dinamicas = (window.PACK_PARQUE.dinamicas || []).concat([
       "sexta-ultima",
       "turma-quieta"
     ],
-    "busca": "território fronteiras geografia",
+    "busca": "território",
     "diario": "Atividade de leitura territorial com mapeamento de fronteiras sociais e culturais."
   },
   {
