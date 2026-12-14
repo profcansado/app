@@ -229,7 +229,7 @@
       <a href="#/ferramentas" class="${on("ferramentas") || on("dinamicas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
       <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas","imprimiveis","plano-bimestre"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
     </nav>
     <div class="mais-fundo" id="mais-fundo" hidden></div>
     <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
@@ -239,6 +239,8 @@
       <div class="mais-grade">
         <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>142 volumes · 3.560 aulas BNCC</small></a>
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
+        <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
+        <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
         <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Temas, treino e simulado</small></a>
         <a class="mais-item m-azul" href="#/sequencias">${NAV_ICONS.dinamicas}<b>Minha Semana Resolvida</b><small>Sequências de aulas por tema</small></a>
         <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
@@ -262,6 +264,7 @@
     <a href="#/" id="footer-tour">Como funciona o app</a> · Precisa de ajuda? <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">Instagram @profcansado</a></footer>`;
   }
   function bindChrome() {
+    if (window.PackAdaptar) PackAdaptar.bindBotoes(document);
     const f = document.getElementById("top-search");
     if (f) f.addEventListener("submit", e => {
       e.preventDefault();
@@ -806,6 +809,7 @@
               </span>
               <button class="btn btn-outline btn-sm btn-projetor" id="btn-projetor-aula">⛶ Projetor</button>
               <button class="btn btn-outline btn-sm" id="btn-print">🖨 Imprimir aula</button>
+              ${window.PackAdaptar ? PackAdaptar.botaoHTML({ titulo: lesson.title, materia: v.subject, ano: v.yearLabel, tipo: "aula", bncc: (lesson.bncc || []).join(" · "), objetivo: co.eu || "", texto: PackMD.toPlain(co.md) }) : ""}
             </div>
           </div>
           <img class="hero-img" src="${subjectImg(slug)}" alt="Ilustração de ${esc(v.subject)}" onerror="this.style.display='none';var a=this.nextElementSibling;if(a)a.style.display='block';">
@@ -1549,11 +1553,11 @@
       else window.scrollTo(0, 0);
       return;
     }
-    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas")) {
-      const nome = r === "sequencia" ? "sequencias" : r;
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "imprimiveis" || r === "plano-bimestre")) {
+      const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r;
       const mod = PACK_VIEWS[nome];
       if (mod) {
-        app.innerHTML = topbar(nome) + '<main class="wrap">' + mod.view(query, r === "sequencia" ? a : undefined) + "</main>" + footer();
+        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : nome) + '<main class="wrap">' + mod.view(query, r === "sequencia" ? a : undefined) + "</main>" + footer();
         mod.bind(query, r === "sequencia" ? a : undefined);
         bindChrome(); window.scrollTo(0, 0); return;
       }

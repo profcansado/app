@@ -756,6 +756,7 @@
       <p>${esc(t.chamada)}</p></div>
       <div class="pq-acoes pq-nao-imprime" style="margin-bottom:16px">
         <button class="pq-btn pq-btn-verde" id="pq-imprimir">${t.secoes ? "Imprimir leitura ilustrada (A4)" : "Imprimir esta página (A4)"}</button>
+        ${window.PackAdaptar ? PackAdaptar.botaoHTML({ titulo: t.titulo, materia: t.materia, ano: (t.anos || []).join(" · "), tipo: "texto", texto: t.corpo || "", secoes: t.secoes ? t.secoes.map(s => ({ titulo: s.titulo, texto: (s.paragrafos || []).join("\n\n") })) : undefined, itens: t.atividade, adaptacaoExistente: t.adaptacao }) : ""}
         <button class="pq-btn btn-projetor" id="pq-projetor-texto">⛶ Projetor</button>
         <a class="pq-btn pq-btn-azul" href="#/busca?q=${encodeURIComponent(t.busca)}">Planejamento relacionado</a>
         <button class="pq-btn pq-btn-amarelo" data-pq-copy="${esc(t.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button>
@@ -842,6 +843,32 @@
             <a class="pq-chip" href="#/dinamicas?situacao=agitada">Turma agitada</a>
             <a class="pq-chip" href="#/dinamicas?situacao=sobrou-tempo">Sobraram 10 minutos</a>
             <a class="pq-chip" href="#/dinamicas?situacao=sem-material">Sem material</a>
+          </div>
+        </div>
+        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
+      </section>
+      <section class="pq-dinamicas-destaque" aria-label="Imprimíveis e plano do bimestre" style="margin-top:18px">
+        <div class="pq-dd-texto">
+          <span class="pq-dd-selo">Novo · papel na mão do aluno</span>
+          <h2>Imprimíveis <span class="pq-dd-marcado">da revisão</span></h2>
+          <p>Cole as palavras do conteúdo e saia com caça-palavras, palavras cruzadas, bingo ou flashcards prontos para imprimir, com gabarito.</p>
+          <div class="pq-dd-acoes">
+            <a class="pq-btn pq-btn-vermelho" href="#/imprimiveis">Criar imprimível</a>
+            <a class="pq-chip" href="#/imprimiveis?tipo=caca">Caça-palavras</a>
+            <a class="pq-chip" href="#/imprimiveis?tipo=cruzadas">Cruzadas</a>
+            <a class="pq-chip" href="#/imprimiveis?tipo=bingo">Bingo</a>
+            <a class="pq-chip" href="#/imprimiveis?tipo=flash">Flashcards</a>
+          </div>
+        </div>
+        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
+      </section>
+      <section class="pq-dinamicas-destaque" aria-label="Plano do bimestre" style="margin-top:18px">
+        <div class="pq-dd-texto">
+          <span class="pq-dd-selo">Novo · semana a semana</span>
+          <h2>Plano do <span class="pq-dd-marcado">Bimestre</span></h2>
+          <p>Escolha matéria e ano e o app monta o bimestre com aulas reais do acervo — você troca, remove, reordena, salva e imprime a tabela.</p>
+          <div class="pq-dd-acoes">
+            <a class="pq-btn pq-btn-azul" href="#/plano-bimestre">Montar meu plano</a>
           </div>
         </div>
         <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
