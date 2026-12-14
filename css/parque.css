@@ -533,3 +533,26 @@ input,select,textarea{font-size:16px}
   .pq-folha-secoes{font-size:14.5px;line-height:1.6}
   .pq-folha-atividade{break-inside:avoid;page-break-inside:avoid}
 }
+
+/* Busca funcional da home/busca: campo grande + matéria e ano (2026-12-14).
+   Feedback de professores: bonita, mas tinha botão demais e não era busca. */
+.pq-busca-form{position:relative;max-width:640px}
+.pq-busca-form .pq-busca{max-width:none;margin:0 0 12px}
+.pq-busca-filtros{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.pq-busca-filtros label{display:flex;flex-direction:column;gap:5px;flex:1 1 180px;
+  font-family:'Archivo',Arial,sans-serif;font-weight:800;font-size:12px;
+  letter-spacing:1px;text-transform:uppercase;color:var(--pq-tinta)}
+.pq-busca-filtros .pq-select{width:100%;min-height:50px;font-size:16px;background:#fff;
+  box-shadow:4px 4px 0 var(--pq-tinta)}
+.pq-busca-dica{position:relative;margin:12px 0 0;font-weight:600;font-size:14.5px;color:#3D4666}
+.pq-filtros-principais{margin:0 0 14px;max-width:760px}
+@media(max-width:560px){
+  .pq-busca-filtros label{flex:1 1 140px}
+  .pq-busca-form .pq-busca button{padding:0 16px}
+}
+.pq-agora{display:grid;gap:10px}
+.pq-agora-item{display:block;text-decoration:none;color:var(--pq-tinta);border:var(--pq-borda);
+  border-radius:14px;padding:12px 14px;background:var(--pq-creme);box-shadow:4px 4px 0 var(--pq-tinta)}
+.pq-agora-item b{display:block;font-size:16px}
+.pq-agora-item small{font-weight:600;color:#5A6484}
+.pq-agora-item:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pq-tinta)}
