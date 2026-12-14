@@ -1,0 +1,160 @@
+/* App Professor Cansado — Adaptação prática (Frente 5).
+   Painel modal + folha adaptada imprimível. Mesma família visual do
+   parque.css (creme/tinta/cores puras, borda 2.5px, sombra dura,
+   Archivo+Inter); classes prefixadas .adp- para não colidir.
+   Carregar DEPOIS de css/parque.css. */
+
+/* botão "Adaptar" nas telas (aula, texto, atividade, dinâmica) */
+.pq-btn-adaptar{background:var(--pq-rosa,#FF8FA3);color:var(--pq-tinta,#17203A)}
+
+/* ---------- painel modal ---------- */
+body.adp-aberto{overflow:hidden}
+.adp-overlay{position:fixed;inset:0;z-index:1200;background:rgba(23,32,58,.55);
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  padding:18px 12px 40px;box-sizing:border-box}
+.adp-painel{background:var(--pq-creme,#FFF6E9);color:var(--pq-tinta,#17203A);
+  border:var(--pq-borda,2.5px solid #17203A);border-radius:24px;
+  box-shadow:var(--pq-sombra,6px 6px 0 #17203A);
+  width:100%;max-width:860px;padding:22px;box-sizing:border-box;
+  font-family:'Inter',system-ui,Arial,sans-serif}
+.adp-cab{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.adp-kicker{font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1.2px;
+  color:#5A6484;margin:0 0 4px}
+.adp-cab h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;letter-spacing:-.5px;
+  line-height:1.08;font-size:clamp(22px,4.5vw,32px);margin:0 0 6px}
+.adp-sub{font-weight:600;color:#3D4666;margin:0;max-width:58ch}
+.adp-fechar{flex:0 0 auto;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  background:#fff;color:var(--pq-tinta,#17203A);border:var(--pq-borda,2.5px solid #17203A);
+  font-size:17px;font-weight:900;box-shadow:3px 3px 0 var(--pq-tinta,#17203A)}
+.adp-fechar:hover{background:var(--pq-amarelo,#FFC400)}
+.adp-fechar:focus-visible,.adp-nivel:focus-visible{outline:3px solid var(--pq-azul,#1649C8);outline-offset:2px}
+
+/* escolha de nível */
+.adp-niveis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.adp-nivel{font:inherit;text-align:left;cursor:pointer;background:#fff;color:var(--pq-tinta,#17203A);
+  border:var(--pq-borda,2.5px solid #17203A);border-radius:16px;padding:13px 14px;
+  box-shadow:3px 3px 0 var(--pq-tinta,#17203A);transition:transform .12s,background .12s}
+.adp-nivel b{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:18px;margin-bottom:3px}
+.adp-nivel small{display:block;font-weight:600;font-size:13px;line-height:1.4;color:#3D4666}
+.adp-nivel:hover{transform:translate(-1px,-1px)}
+.adp-nivel.ativo{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pq-tinta,#17203A)}
+.adp-nivel--apoio.ativo{background:var(--pq-rosa,#FF8FA3)}
+.adp-nivel--regular.ativo{background:var(--pq-amarelo,#FFC400)}
+.adp-nivel--desafio.ativo{background:#BFE3FF}
+.adp-nivel.ativo small{color:var(--pq-tinta,#17203A)}
+
+/* adaptação que já existe no acervo (para o professor, não vai na folha) */
+.adp-acervo{background:#fff;border:2px dashed #5A6484;border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.adp-acervo h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;
+  text-transform:uppercase;letter-spacing:.6px;margin:0 0 6px}
+.adp-acervo p{margin:0;font-weight:600;line-height:1.55}
+
+/* prévia + ações */
+.adp-previa{margin-bottom:16px}
+.adp-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.adp-prompt{background:#fff;border:var(--pq-borda,2.5px solid #17203A);border-radius:16px;
+  padding:16px;margin-bottom:12px}
+.adp-prompt h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:18px;margin:0 0 5px}
+.adp-prompt p{margin:0 0 12px;font-weight:600;line-height:1.55;color:#3D4666}
+.adp-prompt .adp-acoes{margin-bottom:0}
+.adp-nota{font-size:13.5px;font-weight:600;line-height:1.55;color:#5A6484;margin:0}
+
+/* toast próprio (mesmo comportamento do toast do app) */
+.adp-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:1300;
+  background:var(--pq-tinta,#17203A);color:var(--pq-creme,#FFF6E9);font-weight:800;font-size:14.5px;
+  border-radius:999px;padding:11px 20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  max-width:calc(100vw - 32px);text-align:center;box-sizing:border-box}
+.adp-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- folha adaptada (prévia na tela e A4 na impressão) ---------- */
+.adp-folha{background:#fff;color:#17203A;border:var(--pq-borda,2.5px solid #17203A);
+  border-radius:18px;box-shadow:var(--pq-sombra,6px 6px 0 #17203A);
+  padding:26px 28px;box-sizing:border-box;font-family:'Inter',system-ui,Arial,sans-serif;
+  max-width:72ch;margin:0 auto}
+.adp-folha--apoio{font-size:19px;line-height:1.9}
+.adp-folha--regular{font-size:16.5px;line-height:1.65}
+.adp-folha--desafio{font-size:15.5px;line-height:1.6}
+.adp-folha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:14px}
+.adp-marca{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;line-height:1.2}
+.adp-marca small{display:block;font-family:'Inter',Arial,sans-serif;font-weight:700;
+  font-size:12px;color:#5A6484;margin-top:2px}
+.adp-selo{flex:0 0 auto;font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:13px;
+  text-transform:uppercase;letter-spacing:.8px;border:2.5px solid #17203A;border-radius:999px;
+  padding:5px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adp-selo--apoio{background:var(--pq-rosa,#FF8FA3)}
+.adp-selo--regular{background:var(--pq-amarelo,#FFC400)}
+.adp-selo--desafio{background:#BFE3FF}
+.adp-nome{display:flex;gap:22px;flex-wrap:wrap;font-weight:700;font-size:14px;
+  border-bottom:2px solid #E4DCC8;padding-bottom:10px;margin-bottom:16px}
+.adp-nome span{flex:1 1 120px;border-bottom:1.5px solid #B9C0D4;padding-bottom:14px}
+.adp-folha h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;letter-spacing:-.5px;
+  line-height:1.1;font-size:1.7em;margin:0 0 8px}
+.adp-bncc{font-weight:700;font-size:.82em;color:#5A6484;margin:0 0 12px}
+.adp-folha h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:1.05em;margin:0 0 8px}
+.adp-objetivo{background:var(--pq-creme,#FFF6E9);border:2.5px solid #17203A;border-radius:14px;
+  padding:13px 16px;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adp-objetivo b{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;font-size:.78em;letter-spacing:1px;margin-bottom:3px}
+.adp-objetivo p{margin:0;font-weight:600}
+.adp-instrucoes{margin-bottom:16px}
+.adp-instrucoes ol,.adp-itens ol{margin:0;padding-left:1.5em}
+.adp-instrucoes li{margin-bottom:.35em;font-weight:600}
+.adp-texto p,.adp-secao p{margin:0 0 .9em;max-width:62ch}
+.adp-secao{margin-bottom:14px}
+.adp-banco{border:2.5px dashed #17203A;border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.adp-banco-sub{margin:0 0 10px;font-size:.85em;font-weight:600;color:#3D4666}
+.adp-banco ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.adp-banco li{font-weight:800;border:2px solid #17203A;border-radius:999px;padding:4px 14px;
+  background:var(--pq-creme,#FFF6E9);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adp-itens{margin-bottom:8px}
+.adp-itens-sub{font-weight:600;color:#3D4666;margin:0 0 10px}
+.adp-itens li{margin-bottom:1.1em}
+.adp-itens li p{margin:0 0 .4em;font-weight:600}
+.adp-passos{display:block}
+.adp-passo{display:block;margin-bottom:.25em}
+.adp-linhas{margin:.3em 0 .2em}
+.adp-linha{display:block;border-bottom:1.5px solid #B9C0D4;height:1.7em}
+.adp-extra{background:#EFF6FF;border:2.5px solid #17203A;border-radius:14px;
+  padding:14px 16px;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adp-extra p{margin:0 0 .5em;font-weight:600}
+.adp-lembrar{background:#EAF7F0;border:2.5px solid #17203A;border-radius:14px;
+  padding:14px 16px;margin-bottom:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.adp-lembrar ul{list-style:none;margin:0;padding:0}
+.adp-lembrar li{font-weight:600;margin-bottom:.3em}
+.adp-rodape{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:2px solid #E4DCC8;padding-top:10px;margin-top:18px;
+  font-size:12.5px;font-weight:700;color:#5A6484}
+
+/* contêiner só de impressão (padrão do mapa da sala) */
+#pq-adaptar-impressao{display:none}
+
+@media (max-width:560px){
+  .adp-overlay{padding:10px 8px 32px}
+  .adp-painel{padding:16px 14px;border-radius:20px}
+  .adp-niveis{grid-template-columns:1fr}
+  .adp-nivel{min-height:44px}
+  .adp-folha{padding:20px 16px;border-radius:14px}
+  .adp-acoes .pq-btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .adp-nivel,.adp-toast{transition:none}
+}
+
+/* ---------- impressão: só a folha adaptada, A4 ---------- */
+@media print{
+  body.pq-imprimindo-adaptar{background:#fff;background-image:none}
+  body.pq-imprimindo-adaptar *{visibility:hidden}
+  body.pq-imprimindo-adaptar #pq-adaptar-impressao{display:block;position:absolute;inset:0}
+  body.pq-imprimindo-adaptar #pq-adaptar-impressao .adp-folha,
+  body.pq-imprimindo-adaptar #pq-adaptar-impressao .adp-folha *{visibility:visible}
+  #pq-adaptar-impressao .adp-folha{page:adaptar-folha;border:0;box-shadow:none;border-radius:0;
+    width:100%;max-width:none;padding:2mm;box-sizing:border-box}
+  #pq-adaptar-impressao .adp-folha--apoio{font-size:14pt;line-height:1.85}
+  #pq-adaptar-impressao .adp-folha--regular{font-size:12pt;line-height:1.6}
+  #pq-adaptar-impressao .adp-folha--desafio{font-size:11.5pt;line-height:1.55}
+  #pq-adaptar-impressao .adp-itens li,
+  #pq-adaptar-impressao .adp-extra,
+  #pq-adaptar-impressao .adp-banco,
+  #pq-adaptar-impressao .adp-lembrar{break-inside:avoid;page-break-inside:avoid}
+  @page adaptar-folha{size:A4;margin:12mm}
+}

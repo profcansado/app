@@ -1,0 +1,164 @@
+/* Geradores imprimíveis — classes imp-* sobre a paleta pq-* do parque.
+   Prévia na tela = folha A4; impressão pelo padrão body.pq-imprimindo
+   (css/parque.css esconde topo/rodapé/.pq-nao-imprime). */
+.imp{color:var(--pq-tinta);max-width:100%}
+.imp *{box-sizing:border-box}
+
+/* ---------- formulário ---------- */
+.imp-form{margin-bottom:26px}
+.imp-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.imp-aba{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;min-height:52px;
+  border:var(--pq-borda);border-radius:16px;background:#fff;color:var(--pq-tinta);cursor:pointer;
+  box-shadow:4px 4px 0 var(--pq-tinta);padding:8px 10px;transition:transform .12s}
+.imp-aba:hover{transform:translate(-2px,-2px)}
+.imp-aba[aria-selected="true"]{transform:rotate(-.6deg)}
+.imp-aba-azul[aria-selected="true"]{background:var(--pq-azul);color:#fff}
+.imp-aba-vermelho[aria-selected="true"]{background:var(--pq-vermelho);color:#fff}
+.imp-aba-verde[aria-selected="true"]{background:var(--pq-verde);color:#fff}
+.imp-aba-amarelo[aria-selected="true"]{background:var(--pq-amarelo)}
+.imp-form-grade{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:14px}
+.imp-campo{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+  display:flex;flex-direction:column;gap:5px;min-width:0}
+.imp-campo .pq-select{width:100%;min-height:50px;background:var(--pq-creme)}
+.imp-textarea{width:100%;min-height:190px;font-size:16px;line-height:1.55}
+.imp-formato{font-weight:600;font-size:14px;color:#3D4666;margin:10px 0 0;max-width:68ch}
+.imp-formato code{background:var(--pq-amarelo);border:2px solid var(--pq-tinta);border-radius:7px;
+  padding:0 6px;font-weight:800;white-space:nowrap}
+.imp-opcoes{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-top:16px}
+.imp-opcao-bingo,.imp-opcao-flash{display:none;flex:0 1 260px}
+.imp-mostrando-bingo .imp-opcao-bingo{display:flex}
+.imp-mostrando-flash .imp-opcao-flash{display:flex}
+.imp-check{display:flex;align-items:center;gap:9px;font-weight:800;min-height:50px;cursor:pointer}
+.imp-check input{width:24px;height:24px;accent-color:var(--pq-verde);flex:0 0 auto}
+.imp-acoes{margin-top:16px}
+.imp-acoes .pq-btn{min-height:52px}
+#imp-imprimir{margin-left:auto}
+.imp-mensagens{margin-top:14px;display:grid;gap:8px}
+.imp-mensagens:empty{display:none}
+.imp-msg{margin:0;font-weight:700;font-size:14.5px;line-height:1.5;border:var(--pq-borda);
+  border-radius:14px;padding:11px 14px}
+.imp-msg-erro{background:#FFE0DC}
+.imp-msg-aviso{background:#FFF3C4}
+.imp-salvo{font-weight:600;color:#5A6484;font-size:13.5px;margin:12px 0 0}
+.imp-previa-titulo{font-size:clamp(22px,3.6vw,30px);text-transform:uppercase;margin:0 0 14px}
+.imp-vazio{margin-bottom:34px}
+
+/* ---------- folha A4 (prévia e impressão) ---------- */
+.imp-previa{display:flex;flex-direction:column;align-items:center;gap:26px;margin-bottom:40px}
+.imp-folha{background:#fff;color:var(--pq-tinta);width:min(210mm,100%);min-height:297mm;
+  border:var(--pq-borda);border-radius:6px;box-shadow:10px 10px 0 var(--pq-tinta);
+  padding:14mm 13mm 11mm;display:flex;flex-direction:column;container-type:inline-size}
+.imp-folha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;
+  border-bottom:3px solid var(--pq-tinta);padding-bottom:10px;margin-bottom:12px}
+.imp-folha-topo>div{flex:1 1 auto;min-width:0}
+.imp-folha-topo .imp-selo{flex:0 1 auto}
+.imp-kicker{font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:11px;
+  color:var(--pq-azul);margin:0 0 3px}
+.imp-folha-titulo{font-size:clamp(22px,5.2cqw,32px);margin:0;line-height:1.05;overflow-wrap:anywhere}
+.imp-selo{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:11.5px;text-transform:uppercase;
+  letter-spacing:.5px;border:2.5px solid var(--pq-tinta);border-radius:999px;padding:5px 13px;
+  transform:rotate(2deg);white-space:nowrap;background:var(--pq-creme);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-selo-azul{background:var(--pq-azul);color:#fff}
+.imp-selo-vermelho{background:var(--pq-vermelho);color:#fff}
+.imp-selo-verde{background:var(--pq-verde);color:#fff}
+.imp-selo-amarelo{background:var(--pq-amarelo)}
+.imp-selo-rosa{background:var(--pq-rosa)}
+.imp-nome{display:flex;gap:20px;font-size:13.5px;font-weight:700;margin-bottom:16px;color:#5A6484}
+.imp-nome span{border-bottom:2px dotted #9AA3C2;padding-bottom:3px;flex:1;min-width:0;overflow-wrap:anywhere}
+.imp-nome .imp-nome-longo{flex:2}
+.imp-nome span:last-child{flex:0 0 auto;white-space:nowrap}
+.imp-folha-meta{font-weight:700;color:#5A6484;margin:0 0 14px;font-size:13.5px}
+.imp-subtitulo{font-size:16px;text-transform:uppercase;margin:18px 0 9px}
+.imp-instrucao{font-weight:600;font-size:14.5px;line-height:1.55;margin:14px 0 0}
+.imp-fora{font-weight:600;font-size:14px;line-height:1.55;background:#FFF3C4;border:2px dashed var(--pq-tinta);
+  border-radius:12px;padding:10px 13px;margin:16px 0 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-folha-rodape{margin-top:auto;padding-top:14px;font-size:11.5px;color:#5A6484;font-weight:600;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* grades (caça-palavras, cruzadas, bingo) */
+.imp-grade{display:grid;grid-template-columns:repeat(var(--imp-cols,10),minmax(0,1fr));
+  width:100%;margin:0 auto}
+.imp-celula{display:flex;align-items:center;justify-content:center;min-width:0;
+  font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase}
+.imp-grade-caca{border:2.5px solid var(--pq-tinta);border-radius:10px;overflow:hidden;max-width:155mm}
+.imp-grade-caca .imp-celula{aspect-ratio:1;border:1px solid #D8DEEE;
+  font-size:min(21px,calc(58cqw / var(--imp-cols)))}
+.imp-grade-caca .imp-marca{background:var(--pq-amarelo);border-radius:50%;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-grade-cruzada{max-width:min(165mm,calc(148mm * var(--imp-cols) / var(--imp-rows,10)));gap:0}
+.imp-celula-cruzada{position:relative;aspect-ratio:1;border:1.8px solid var(--pq-tinta);
+  margin:-0.9px;background:#fff;font-size:min(22px,calc(56cqw / var(--imp-cols)))}
+.imp-celula-vazia{aspect-ratio:1}
+.imp-num{position:absolute;top:1px;left:3px;font-size:8.5px;font-weight:800;color:var(--pq-vermelho);
+  font-family:'Inter',Arial,sans-serif;line-height:1}
+.imp-palavras{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.imp-palavras li{font-weight:800;font-size:15px;border:2px solid var(--pq-tinta);border-radius:999px;
+  padding:4px 13px;background:var(--pq-creme);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-dicas-grade{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.imp-dicas{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.imp-dicas li{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.imp-letras{color:#5A6484;font-weight:700;font-size:13px;white-space:nowrap}
+
+/* bingo */
+.imp-grade-bingo{max-width:175mm;border:3px solid var(--pq-tinta);border-radius:14px;overflow:hidden}
+.imp-bingo-casa{aspect-ratio:1;border:1.8px solid var(--pq-tinta);padding:6px;text-align:center;
+  font-size:clamp(10.5px,2.3cqw,18px);line-height:1.18;overflow-wrap:anywhere;hyphens:auto;text-transform:none;
+  font-family:'Inter',Arial,sans-serif;font-weight:800}
+.imp-grade-bingo[style*="--imp-cols:2"] .imp-bingo-casa{font-size:clamp(15px,4.4cqw,26px)}
+.imp-grade-bingo[style*="--imp-cols:3"] .imp-bingo-casa{font-size:clamp(13px,3.4cqw,22px)}
+.imp-bingo-livre{background:var(--pq-amarelo);font-family:'Archivo',Arial,sans-serif;letter-spacing:1px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.imp-chamada{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 26px}
+.imp-chamada li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.imp-quadradinho{flex:0 0 auto;width:17px;height:17px;border:2.2px solid var(--pq-tinta);
+  border-radius:5px;margin-top:2px}
+.imp-chamada-termo{color:var(--pq-vermelho)}
+
+/* flashcards / memória */
+.imp-cartoes{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.imp-cartao{border:2px dashed #9AA3C2;min-height:52mm;padding:14px 16px;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.imp-cartao small{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:10.5px;color:#5A6484}
+.imp-cartao p{margin:0;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.imp-cartao-termo p{font-family:'Archivo',Arial,sans-serif;font-size:clamp(19px,4.6cqw,30px)}
+.imp-cartao-termo{box-shadow:inset 0 8px 0 var(--pq-azul)}
+.imp-cartao-dica p{font-size:clamp(15px,3.4cqw,20px)}
+.imp-cartao-dica{box-shadow:inset 0 8px 0 var(--pq-rosa)}
+.imp-recorte{color:#5A6484;font-size:13px}
+
+/* ---------- celular (390px sem rolagem horizontal) ---------- */
+@media(max-width:640px){
+  .imp-abas{grid-template-columns:1fr 1fr}
+  .imp-form-grade{grid-template-columns:1fr}
+  .imp-opcao-bingo,.imp-opcao-flash{flex:1 1 100%}
+  #imp-imprimir{margin-left:0}
+  .imp-acoes .pq-btn{flex:1 1 100%}
+  .imp-folha{padding:9mm 6mm 8mm;min-height:auto;box-shadow:6px 6px 0 var(--pq-tinta)}
+  .imp-kicker{font-size:9.5px;letter-spacing:.8px}
+  .imp-selo{font-size:10px;padding:4px 10px;white-space:normal;text-align:center}
+  .imp-nome{gap:12px;font-size:12px}
+  .imp-dicas-grade,.imp-chamada{grid-template-columns:1fr}
+  .imp-cartao{min-height:38mm;padding:10px}
+  .imp-palavras li{font-size:13.5px}
+}
+
+/* ---------- impressão A4 ---------- */
+@media print{
+  body.pq-imprimindo{background:#fff;background-image:none}
+  body.pq-imprimindo .imp-previa{display:block;margin:0}
+  body.pq-imprimindo .imp-folha{border:0;box-shadow:none;border-radius:0;width:100%;
+    min-height:auto;padding:2mm 1mm;break-after:page;page-break-after:always}
+  body.pq-imprimindo .imp-folha:last-child{break-after:auto;page-break-after:auto}
+  /* Ctrl+P direto também imprime só as folhas (parque.css já esconde o resto) */
+  .imp-previa{display:block;margin:0}
+  .imp-folha{border:0;box-shadow:none;border-radius:0;width:100%;min-height:auto;
+    padding:2mm 1mm;break-after:page;page-break-after:always}
+  .imp-folha:last-child{break-after:auto;page-break-after:auto}
+  .imp-cartao{min-height:55mm}
+  @page{size:A4;margin:10mm}
+}
+@media(prefers-reduced-motion:reduce){
+  .imp-aba{transition:none}
+  .imp-aba:hover{transform:none}
+}

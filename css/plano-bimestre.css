@@ -1,0 +1,106 @@
+/* Plano do Bimestre — classes pb-* sobre a identidade pq-* (parque.css).
+   Tela: formulário, semanas editáveis e planos salvos.
+   Impressão: folha A4 com tabela semana a semana (body.pq-imprimindo). */
+
+.pb{color:var(--pq-tinta)}
+.pb .pb-select{width:100%;min-width:0;box-sizing:border-box}
+.pb .pb-select:focus-visible,.pb button:focus-visible,.pb a:focus-visible{
+  outline:3px solid var(--pq-azul);outline-offset:2px}
+
+.pb-aviso{background:#FFF1D6;border:var(--pq-borda);border-radius:14px;
+  box-shadow:4px 4px 0 var(--pq-tinta);padding:12px 16px;font-weight:700;margin:0 0 18px}
+.pb-nota{font-weight:600;color:#3D476B;margin:10px 0 0}
+.pb-form-painel{margin-bottom:22px}
+.pb-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:6px}
+.pb-form label{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+  display:flex;flex-direction:column;gap:5px;min-width:0}
+.pb-montar-linha{margin:16px 0 2px}
+.pb-vazio-inicial{margin-top:4px}
+
+/* planos salvos */
+.pb-salvos{margin-bottom:22px}
+.pb-salvos-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pb-salvo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  border:var(--pq-borda);border-radius:14px;background:var(--pq-creme);padding:12px 14px}
+.pb-salvo b{display:block;font-family:'Archivo',Arial,sans-serif;font-size:16px}
+.pb-salvo span{font-weight:600;color:#5A6484;font-size:13.5px}
+.pb-salvo-acoes{display:flex;gap:8px;flex-wrap:wrap}
+
+/* plano semana a semana */
+.pb-plano-cab{margin:8px 0 18px}
+.pb-plano-cab h2{font-size:clamp(24px,4vw,34px);text-transform:uppercase;margin:0 0 4px}
+.pb-acoes-plano{margin-top:14px}
+.pb-semana{border:var(--pq-borda);border-radius:20px;background:var(--pq-branco);
+  box-shadow:var(--pq-sombra);padding:16px 18px;margin:0 0 18px}
+.pb-semana-titulo{display:flex;align-items:center;gap:10px;font-size:20px;
+  text-transform:uppercase;margin:0 0 12px}
+.pb-semana-num{display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;flex:0 0 auto;border:var(--pq-borda);border-radius:50%;
+  background:var(--pq-amarelo);font-size:17px;box-shadow:3px 3px 0 var(--pq-tinta)}
+.pb-semana:nth-of-type(4n+2) .pb-semana-num{background:var(--pq-rosa)}
+.pb-semana:nth-of-type(4n+3) .pb-semana-num{background:#9FD8C0}
+.pb-semana:nth-of-type(4n) .pb-semana-num{background:#A9C2F5}
+.pb-semana-vazia{font-weight:700;color:#5A6484;margin:0 0 10px}
+.pb-itens{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:10px}
+.pb-item{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;
+  border:2.5px solid var(--pq-tinta);border-radius:14px;background:var(--pq-creme);padding:12px 14px}
+.pb-item-corpo{flex:1 1 220px;min-width:0}
+.pb-item-titulo{display:block;margin-top:7px;font-family:'Archivo',Arial,sans-serif;
+  font-weight:800;font-size:16.5px;line-height:1.25;color:var(--pq-tinta);
+  text-decoration:none;overflow-wrap:anywhere}
+.pb-item-titulo:hover{text-decoration:underline;text-decoration-thickness:3px;
+  text-decoration-color:var(--pq-vermelho)}
+.pb-item-acoes{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.pb-btn-icone{min-width:42px;padding-left:10px;padding-right:10px;text-align:center}
+.pb-trocar{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:9px;align-items:center;
+  border-top:2px dashed #C9CFE4;padding-top:12px;margin-top:2px}
+.pb-trocar label{flex:1 1 100%;font-weight:800;font-size:13px;
+  text-transform:uppercase;letter-spacing:.6px}
+.pb-trocar .pb-select{flex:1 1 220px;width:auto}
+.pb-adicionar{margin-top:2px}
+
+/* folha A4: só existe na impressão (na tela quem manda é a lista editável) */
+.pb-folha{display:none}
+
+@media(max-width:560px){
+  .pb-form{grid-template-columns:1fr 1fr}
+  .pb-form label:first-child{grid-column:1/-1}
+  .pb-semana{padding:14px 12px;border-radius:16px}
+  .pb-item{padding:11px 12px}
+  .pb-item-acoes{flex:1 1 100%}
+  .pb-salvo{align-items:flex-start;flex-direction:column}
+  .pb-montar-linha .pq-btn{width:100%;text-align:center}
+}
+
+@media print{
+  body.pq-imprimindo{background:#fff;background-image:none}
+  body.pq-imprimindo .pb-folha,.pb-folha{display:block}
+  .pb-folha{font-family:'Inter',Arial,sans-serif;color:#17203A;background:#fff;
+    width:100%;box-sizing:border-box}
+  .pb-folha-cab{display:flex;justify-content:space-between;align-items:flex-start;
+    gap:16px;border-bottom:3px solid #17203A;padding-bottom:10px;margin-bottom:14px}
+  .pb-folha-kicker{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+    text-transform:uppercase;font-size:11px;letter-spacing:1px;margin:0 0 4px;color:#5A6484}
+  .pb-folha h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+    font-size:26px;margin:0 0 4px}
+  .pb-folha-sub{margin:0;font-weight:700;color:#3D476B}
+  .pb-folha-turma{font-weight:800;white-space:nowrap;margin:6px 0 0}
+  .pb-folha-turma span{border-bottom:2px dotted #9AA3C2;padding:0 6px 2px}
+  .pb-folha-tabela{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+  .pb-folha-tabela th:nth-child(1){width:13%}
+  .pb-folha-tabela th:nth-child(3){width:15%}
+  .pb-folha-tabela th:nth-child(4){width:19%}
+  .pb-folha-tabela th:nth-child(5){width:46px}
+  .pb-folha-tabela td{overflow-wrap:anywhere}
+  .pb-folha-tabela th{font-family:'Archivo',Arial,sans-serif;text-transform:uppercase;
+    font-size:11px;letter-spacing:.8px;text-align:left;background:#FFF6E9;
+    border:2px solid #17203A;padding:7px 9px}
+  .pb-folha-tabela td{border:1.5px solid #17203A;padding:7px 9px;vertical-align:top}
+  .pb-folha-tabela tr{break-inside:avoid;page-break-inside:avoid}
+  .pb-folha-semana{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+    white-space:nowrap;background:#FFF6E9}
+  .pb-folha-feito{text-align:center;font-size:16px;width:44px}
+  .pb-folha-vazia{color:#5A6484}
+  .pb-folha-rodape{margin-top:12px;font-size:11px;color:#5A6484;font-weight:600}
+  @page{size:A4;margin:12mm}
+}
