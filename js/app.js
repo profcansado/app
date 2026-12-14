@@ -524,10 +524,60 @@
     if (ok) ok.addEventListener("click", fechar);
   }
 
+  // Fechamento da home: o cantinho pessoal do professor. Fica no
+  // final, junto do "Continue de onde parou" — a entrada da home é
+  // busca e áreas do app, não uma parede de números nem card vazio.
+  function minhasAulasHTML(favoritos, aplicadas) {
+    const cores = ["azul", "vermelho", "amarelo", "verde", "rosa"];
+    const card = (r, tipo, i) => {
+      const v = volById(r.vol);
+      const fav = tipo === "fav";
+      return `<article class="minha-aula-card minha-aula-${cores[i % cores.length]}">
+        <a class="minha-aula-link" href="#/aula/${r.vol}/${r.n}">
+          <span class="minha-aula-num" aria-hidden="true">${r.n}</span>
+          <span class="minha-aula-texto">
+            <span class="minha-aula-selo">${fav ? "♥ Favorita" : "✓ Já apliquei"}</span>
+            <b>${esc(r.title)}</b>
+            <small>${v ? esc(v.yearLabel + " · " + v.subject) : "Aula do Pack"}</small>
+          </span>
+          <span class="minha-aula-seta" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="minha-aula-remover" ${fav ? "data-unfav" : "data-unapl"}="${esc(r.vol)}:${r.n}"
+          title="${fav ? "Remover dos favoritos" : "Desmarcar como aplicada"}"
+          aria-label="${fav ? "Remover dos favoritos" : "Desmarcar como aplicada"}: ${esc(r.title)}">✕</button>
+      </article>`;
+    };
+    const total = favoritos.length + aplicadas.length;
+    return `<section class="minhas-aulas" aria-label="Minhas aulas">
+      <div class="minhas-aulas-cab">
+        <div>
+          <span class="minhas-aulas-tag">♥ Seu cantinho</span>
+          <h2>Minhas aulas</h2>
+          <p>As favoritas e as que você já aplicou, salvas neste aparelho para reencontrar rapidinho.</p>
+        </div>
+        ${total ? `<div class="minhas-aulas-contas" aria-label="Resumo das suas aulas">
+          ${favoritos.length ? `<span><b>${favoritos.length}</b> favorita${favoritos.length > 1 ? "s" : ""}</span>` : ""}
+          ${aplicadas.length ? `<span><b>${aplicadas.length}</b> aplicada${aplicadas.length > 1 ? "s" : ""}</span>` : ""}
+        </div>` : ""}
+      </div>
+      ${total ? `
+        ${favoritos.length ? `<h3 class="minhas-aulas-grupo">♥ Favoritas</h3>
+        <div class="minhas-aulas-grade">${favoritos.map((r, i) => card(r, "fav", i)).join("")}</div>` : ""}
+        ${aplicadas.length ? `<h3 class="minhas-aulas-grupo">✓ Já apliquei</h3>
+        <div class="minhas-aulas-grade">${aplicadas.map((r, i) => card(r, "apl", i)).join("")}</div>` : ""}`
+      : `<div class="minhas-aulas-vazia">
+          <span class="minhas-aulas-coracao" aria-hidden="true">♡</span>
+          <div>
+            <b>Ainda nenhuma por aqui — e tudo bem.</b>
+            <p>Dentro de uma aula, toque em <strong>♡ Favoritar</strong> ou <strong>✓ Já apliquei</strong>. Ela aparece neste cantinho, sem você precisar caçar de novo.</p>
+          </div>
+          <a class="btn btn-green btn-sm" href="#/materias">Explorar as matérias →</a>
+        </div>`}
+    </section>`;
+  }
+
   function viewHome() {
     const vols = (D.manifest && D.manifest.volumes) || [];
-    const lessons = vols.reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
-    const extras = (D.extras || []).length;
     const recentes = getRecentes();
     const favoritos = loadList(LS_FAV);
     const aplicadas = loadList(LS_APL);
@@ -537,36 +587,6 @@
       ${onboardingHTML()}
       <div id="instalar-dica"></div>
       ${window.PackParque ? PackParque.homeHTML(subjects().map(x => x.name)) : ""}
-      <div class="hero-stats pq-stats">
-          <div><b>${vols.length || 142}</b>volumes</div>
-          <div><b>${(lessons || 3560).toLocaleString('pt-BR')}</b>planejamentos</div>
-          <div><b>${extras || 16}</b>materiais extras</div>
-          <div><b>50 min</b>por aula</div>
-        </div>
-
-      ${(favoritos.length || aplicadas.length) ? `<h2 class="section-title">Minhas aulas</h2>
-      <p class="section-sub">Suas aulas favoritas e as que você já aplicou — salvas neste aparelho.</p>
-      ${favoritos.length ? `<h3 class="mini-title">♥ Favoritas</h3>
-      <div class="lesson-list">${favoritos.map(r => {
-        const v = volById(r.vol);
-        return `<div class="lesson-item"><a class="lesson-link" href="#/aula/${r.vol}/${r.n}">
-          <span class="lesson-num">${r.n}</span>
-          <span><h3>${esc(r.title)}</h3>
-          <p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>
-          <button class="btn-remove" data-unfav="${esc(r.vol)}:${r.n}" title="Remover dos favoritos" aria-label="Remover dos favoritos">✕</button></div>`;
-      }).join("")}</div>` : ""}
-      ${aplicadas.length ? `<h3 class="mini-title">✓ Já apliquei</h3>
-      <div class="lesson-list">${aplicadas.map(r => {
-        const v = volById(r.vol);
-        return `<div class="lesson-item"><a class="lesson-link" href="#/aula/${r.vol}/${r.n}">
-          <span class="lesson-num">${r.n}</span>
-          <span><h3>${esc(r.title)}</h3>
-          <p>${v ? esc(v.yearLabel + " · " + v.subject) : ""}</p></span></a>
-          <button class="btn-remove" data-unapl="${esc(r.vol)}:${r.n}" title="Desmarcar como aplicada" aria-label="Desmarcar como aplicada">✕</button></div>`;
-      }).join("")}</div>` : ""}` : `<h2 class="section-title">Minhas aulas</h2>
-      <p class="section-sub">Suas aulas favoritas e as que você já aplicou ficam aqui, salvas neste aparelho.</p>
-      <div class="empty">Você ainda não favoritou nada — explore as matérias abaixo.<br><br>Dentro de uma aula, toque em <b>♡ Favoritar</b> ou <b>✓ Já apliquei</b> para encontrá-la aqui rapidinho.<br><br><a class="btn btn-green btn-sm" href="#/materias">Explorar as matérias →</a></div>`}
-
       <section class="pack-area" aria-label="Pack de Planejamentos, dentro do app">
         <div class="pack-area-texto">
           <span class="pq-mundo-tag">Dentro do app</span>
@@ -621,6 +641,7 @@
       }).join("")}</div>` : ""}
 
       ${window.PackParque ? PackParque.painelContinuar() : ""}
+      ${minhasAulasHTML(favoritos, aplicadas)}
     </main>${footer()}`;
   }
   function bindHome() {

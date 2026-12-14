@@ -54,17 +54,35 @@
   }
   if ("serviceWorker" in navigator &&
       (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+    // Se já havia um SW controlando e um NOVO assume (atualização
+    // publicada), recarrega uma vez para a tela aberta virar a versão
+    // nova — sem depender de fechar/abrir o app. Na 1ª instalação
+    // (sem controlador anterior) não recarrega.
+    const tinhaControlador = !!navigator.serviceWorker.controller;
+    let recarregando = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!tinhaControlador || recarregando) return;
+      try {
+        const ultima = +sessionStorage.getItem("app-sw-reload") || 0;
+        if (Date.now() - ultima < 60000) return; // trava anti-loop
+        sessionStorage.setItem("app-sw-reload", String(Date.now()));
+      } catch (e) {}
+      recarregando = true;
+      toast("App atualizado! Recarregando… ✨");
+      setTimeout(() => location.reload(), 350);
+    });
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("sw.js", { scope: "./" }).then((reg) => {
-        reg.addEventListener("updatefound", () => {
-          const novo = reg.installing;
-          if (!novo) return;
-          novo.addEventListener("statechange", () => {
-            if (novo.state === "installed" && navigator.serviceWorker.controller) {
-              toast("O app foi atualizado — feche e abra de novo para ver o novo. ✨");
-            }
-          });
+      // updateViaCache:"none" — o sw.js nunca vem do cache HTTP,
+      // então uma versão nova é detectada na hora.
+      navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then((reg) => {
+        const checar = () => { reg.update().catch(() => {}); };
+        checar();
+        // PWA retomado da tela inicial não recarrega a página:
+        // checa atualização ao voltar para o app e ao reconectar.
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") checar();
         });
+        window.addEventListener("online", checar);
       }).catch(() => { /* sem SW o app continua funcionando igual */ });
     });
   }

@@ -846,6 +846,7 @@
         </div>
         <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
       </section>
+      ${mapaSalaHTML()}
       <div class="pq-ferramentas">
         <section class="pq-painel pq-ferramenta" aria-label="Cronômetro">
           <h2>Cronômetro</h2><p class="pq-painel-sub">Tempo da atividade, visível para a turma toda.</p>
@@ -1149,6 +1150,385 @@
       copiar.disabled = false;
     });
     if (copiar) copiar.addEventListener("click", () => copyText(gruposTexto, "Grupos copiados! ✓"));
+    bindMapaSala();
+  }
+
+  // ---------- Mapa da sala (arrastável + PDF) ----------
+  const LS_MAPAS = "pq-mapas-sala", LS_MAPA_ULTIMO = "pq-mapa-ultimo";
+  function mapaHoje() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function mapaDataBR(iso) {
+    const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? m[3] + "/" + m[2] + "/" + m[1] : "";
+  }
+  function mapaPadrao() {
+    return { titulo: "", data: mapaHoje(), fileiras: 5, colunas: 6, formato: "individual",
+             lugares: Array(30).fill(""), extras: [], lista: "" };
+  }
+  function mapaNormaliza(m) {
+    const d = mapaPadrao();
+    if (!m || typeof m !== "object") return d;
+    const fileiras = Math.min(10, Math.max(2, Number(m.fileiras) || 5));
+    const colunas = Math.min(10, Math.max(2, Number(m.colunas) || 6));
+    const total = fileiras * colunas;
+    const lugares = Array.isArray(m.lugares) ? m.lugares.slice(0, total).map(x => String(x || "")) : [];
+    while (lugares.length < total) lugares.push("");
+    return { titulo: String(m.titulo || ""), data: String(m.data || d.data),
+             fileiras, colunas, formato: m.formato === "duplas" ? "duplas" : "individual",
+             lugares, extras: Array.isArray(m.extras) ? m.extras.map(String).filter(Boolean) : [],
+             lista: String(m.lista || "") };
+  }
+  function mapasSalvos() {
+    try { const v = JSON.parse(localStorage.getItem(LS_MAPAS) || "{}"); return v && typeof v === "object" ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function turmasSalvasMapa() {
+    try { const v = JSON.parse(localStorage.getItem("pq-turmas") || "[]");
+      return Array.isArray(v) ? v.filter(t => t && t.nome) : []; } catch (e) { return []; }
+  }
+  function mapaSalaHTML() {
+    const turmas = turmasSalvasMapa();
+    const salvos = Object.keys(mapasSalvos()).sort((a, b) => a.localeCompare(b, "pt-BR"));
+    const opts = n => Array.from({ length: 9 }, (_, i) => i + 2)
+      .map(v => `<option value="${v}"${v === n ? " selected" : ""}>${v}</option>`).join("");
+    return `<section class="pq-mapa-sala" id="pq-mapa-sala" aria-label="Mapa da sala">
+      <div class="pq-mapa-cab">
+        <span class="pq-mapa-selo">Novo · imprime em PDF</span>
+        <h2>Mapa da <span class="pq-dd-marcado">Sala</span></h2>
+        <p>Cole a lista da turma, arraste cada aluno para a carteira dele e baixe o mapa em PDF para imprimir ou afixar na parede. Fica salvo neste aparelho, por turma.</p>
+      </div>
+      <div class="pq-mapa-form">
+        <label>Turma
+          <input class="pq-select" id="pq-mapa-titulo" type="text" maxlength="60" placeholder="Ex.: 7º B da manhã" list="pq-mapa-turmas-lista">
+          <datalist id="pq-mapa-turmas-lista">${turmas.map(t => `<option value="${esc(t.nome)}"></option>`).join("")}</datalist>
+        </label>
+        <label>Data
+          <input class="pq-select" id="pq-mapa-data" type="date">
+        </label>
+        <label>Fileiras
+          <select class="pq-select" id="pq-mapa-fileiras">${opts(5)}</select>
+        </label>
+        <label>Colunas
+          <select class="pq-select" id="pq-mapa-colunas">${opts(6)}</select>
+        </label>
+        <label>Carteiras
+          <select class="pq-select" id="pq-mapa-formato">
+            <option value="individual">Individuais</option>
+            <option value="duplas">Em duplas</option>
+          </select>
+        </label>
+      </div>
+      ${salvos.length ? `<div class="pq-mapa-salvos" aria-label="Mapas salvos neste aparelho">
+        <span class="pq-rotulo" style="margin:0">Mapas salvos:</span>
+        ${salvos.map(t => `<button type="button" class="pq-chip" data-mapa-abrir="${esc(t)}">${esc(t)}</button>`).join("")}
+      </div>` : ""}
+      <label class="pq-rotulo" for="pq-mapa-lista">Lista de alunos — um por linha</label>
+      <textarea class="pq-textarea" id="pq-mapa-lista" rows="4" placeholder="Ana Beatriz&#10;Bruno Carvalho&#10;Carla Dias&#10;…"></textarea>
+      <div class="pq-acoes pq-mapa-acoes">
+        <button type="button" class="pq-btn pq-btn-vermelho" id="pq-mapa-montar">Montar mapa</button>
+        <button type="button" class="pq-btn pq-btn-amarelo" id="pq-mapa-embaralhar">Embaralhar</button>
+        <button type="button" class="pq-btn pq-btn-azul" id="pq-mapa-ordem">Ordem alfabética</button>
+        <button type="button" class="pq-btn" id="pq-mapa-desfazer" disabled>Desfazer</button>
+        <button type="button" class="pq-btn" id="pq-mapa-limpar">Limpar lugares</button>
+      </div>
+      <p class="pq-mapa-dica" id="pq-mapa-dica">Arraste um aluno para outra carteira para trocar de lugar — ou toque em um aluno e depois na carteira de destino. <span id="pq-mapa-contagem" aria-live="polite"></span></p>
+      <div class="pq-mapa-quadro" id="pq-mapa-quadro">
+        <div class="pq-mapa-lousa" aria-hidden="true"><span>Lousa</span><small>mesa do professor</small></div>
+        <div class="pq-mapa-grade" id="pq-mapa-grade" role="group" aria-label="Carteiras da sala"></div>
+        <div class="pq-mapa-extras" id="pq-mapa-extras" hidden>
+          <span class="pq-rotulo" style="margin:0">Sem lugar ainda — arraste para uma carteira:</span>
+          <div class="pq-mapa-extras-lista" id="pq-mapa-extras-lista"></div>
+        </div>
+      </div>
+      <div class="pq-acoes pq-mapa-acoes" style="margin-top:16px">
+        <button type="button" class="pq-btn pq-btn-verde" id="pq-mapa-pdf">Baixar / imprimir PDF</button>
+        <label style="font-weight:700;align-self:center"><input type="checkbox" id="pq-mapa-afixar" checked> incluir folha grande para afixar</label>
+        <span class="pq-mapa-salvo" id="pq-mapa-salvo" aria-live="polite"></span>
+      </div>
+      <div id="pq-mapa-impressao" aria-hidden="true"></div>
+    </section>`;
+  }
+  function bindMapaSala() {
+    const raiz = document.getElementById("pq-mapa-sala");
+    if (!raiz) return;
+    const $id = id => document.getElementById(id);
+    const tituloEl = $id("pq-mapa-titulo"), dataEl = $id("pq-mapa-data"),
+          fileirasEl = $id("pq-mapa-fileiras"), colunasEl = $id("pq-mapa-colunas"),
+          formatoEl = $id("pq-mapa-formato"), listaEl = $id("pq-mapa-lista"),
+          gradeEl = $id("pq-mapa-grade"), extrasEl = $id("pq-mapa-extras"),
+          extrasListaEl = $id("pq-mapa-extras-lista"), contagemEl = $id("pq-mapa-contagem"),
+          salvoEl = $id("pq-mapa-salvo"), desfazerEl = $id("pq-mapa-desfazer");
+    let estado;
+    try { estado = mapaNormaliza(JSON.parse(localStorage.getItem(LS_MAPA_ULTIMO) || "null")); }
+    catch (e) { estado = mapaPadrao(); }
+    const historico = [];
+    let selecionado = null; // {tipo:"lugar"|"extra", indice}
+    const CORES = ["#1649C8", "#E63B2E", "#FFC400", "#159A6C", "#FF8FA3"];
+
+    function snapshot() { return JSON.parse(JSON.stringify(estado)); }
+    function empilha() { historico.push(snapshot()); if (historico.length > 40) historico.shift(); }
+    function salvar() {
+      estado.titulo = tituloEl.value.trim();
+      estado.data = dataEl.value || mapaHoje();
+      estado.lista = listaEl.value;
+      try {
+        localStorage.setItem(LS_MAPA_ULTIMO, JSON.stringify(estado));
+        if (estado.titulo) {
+          const todos = mapasSalvos();
+          todos[estado.titulo] = estado;
+          localStorage.setItem(LS_MAPAS, JSON.stringify(todos));
+          salvoEl.textContent = "Salvo neste aparelho · " + estado.titulo;
+        } else salvoEl.textContent = "Dê um nome à turma para salvar o mapa.";
+      } catch (e) { salvoEl.textContent = "Não consegui salvar neste aparelho."; }
+    }
+    function nomeDe(sel) {
+      return sel.tipo === "lugar" ? estado.lugares[sel.indice] : estado.extras[sel.indice];
+    }
+    function poeNome(sel, nome) {
+      if (sel.tipo === "lugar") estado.lugares[sel.indice] = nome;
+      else if (nome) estado.extras[sel.indice] = nome;
+      else estado.extras.splice(sel.indice, 1);
+    }
+    function troca(a, b) {
+      if (!a || !b || (a.tipo === b.tipo && a.indice === b.indice)) return;
+      const na = nomeDe(a), nb = nomeDe(b);
+      if (!na && !nb) return;
+      empilha();
+      // extra -> lugar vazio: remove do extra depois de pôr no lugar
+      if (a.tipo === "extra" && b.tipo === "lugar") { estado.lugares[b.indice] = na; estado.extras.splice(a.indice, 1); if (nb) estado.extras.push(nb); }
+      else if (a.tipo === "lugar" && b.tipo === "extra") { estado.lugares[a.indice] = nb; estado.extras.splice(b.indice, 1); if (na) estado.extras.push(na); }
+      else { poeNome(a, nb); poeNome(b, na); }
+      selecionado = null;
+      render(); salvar();
+    }
+    function render() {
+      tituloEl.value = estado.titulo;
+      dataEl.value = estado.data;
+      fileirasEl.value = String(estado.fileiras);
+      colunasEl.value = String(estado.colunas);
+      formatoEl.value = estado.formato;
+      if (document.activeElement !== listaEl) listaEl.value = estado.lista;
+      const linhas = [];
+      for (let f = 0; f < estado.fileiras; f++) {
+        const celulas = [];
+        for (let c = 0; c < estado.colunas; c++) {
+          const i = f * estado.colunas + c;
+          const nome = estado.lugares[i];
+          const sel = selecionado && selecionado.tipo === "lugar" && selecionado.indice === i;
+          celulas.push(`<button type="button" class="pq-carteira${nome ? " ocupada" : ""}${sel ? " selecionada" : ""}"
+            data-mapa-lugar="${i}" style="--cor:${CORES[f % CORES.length]}"
+            aria-label="Fileira ${f + 1}, coluna ${c + 1}: ${nome ? esc(nome) : "carteira vazia"}${nome ? ". Toque para selecionar e trocar de lugar." : ""}"
+            aria-pressed="${!!sel}"><small>${f + 1}·${c + 1}</small><span>${nome ? esc(nome) : "vazia"}</span></button>`);
+          if (estado.formato === "duplas" && c % 2 === 1 && c < estado.colunas - 1)
+            celulas.push('<span class="pq-mapa-corredor" aria-hidden="true"></span>');
+        }
+        linhas.push(`<div class="pq-mapa-linha">${celulas.join("")}</div>`);
+      }
+      gradeEl.innerHTML = linhas.join("");
+      extrasEl.hidden = !estado.extras.length;
+      extrasListaEl.innerHTML = estado.extras.map((nome, i) => {
+        const sel = selecionado && selecionado.tipo === "extra" && selecionado.indice === i;
+        return `<button type="button" class="pq-mapa-extra${sel ? " selecionada" : ""}" data-mapa-extra="${i}"
+          aria-label="Sem lugar: ${esc(nome)}. Toque para selecionar." aria-pressed="${!!sel}">${esc(nome)}</button>`;
+      }).join("");
+      const ocupadas = estado.lugares.filter(Boolean).length;
+      contagemEl.textContent = ocupadas + " aluno(s) em " + estado.lugares.length + " carteiras" +
+        (estado.extras.length ? " · " + estado.extras.length + " sem lugar" : "") + ".";
+      desfazerEl.disabled = !historico.length;
+    }
+    function redimensiona() {
+      empilha();
+      const nomes = estado.lugares.filter(Boolean).concat(estado.extras);
+      estado.fileiras = Number(fileirasEl.value);
+      estado.colunas = Number(colunasEl.value);
+      estado.formato = formatoEl.value;
+      const total = estado.fileiras * estado.colunas;
+      // preserva posições quando cabe; o que sobra vai para "sem lugar"
+      const antigos = estado.lugares.slice();
+      estado.lugares = Array(total).fill("");
+      const sobra = [];
+      antigos.forEach((nome, i) => {
+        if (!nome) return;
+        const f = Math.floor(i / (antigos.length / estado.fileiras || 1));
+        if (i < total) estado.lugares[i] = nome; else sobra.push(nome);
+      });
+      estado.extras = sobra.concat(estado.extras.filter(n => !estado.lugares.includes(n)));
+      selecionado = null;
+      render(); salvar();
+      void nomes;
+    }
+    [fileirasEl, colunasEl, formatoEl].forEach(el => el.addEventListener("change", redimensiona));
+    tituloEl.addEventListener("change", () => {
+      const nome = tituloEl.value.trim();
+      const salvo = nome && mapasSalvos()[nome];
+      if (salvo) { estado = mapaNormaliza(salvo); historico.length = 0; selecionado = null; render(); toast("Mapa de " + nome + " aberto."); }
+      salvar();
+    });
+    dataEl.addEventListener("change", salvar);
+    listaEl.addEventListener("change", salvar);
+    raiz.querySelectorAll("[data-mapa-abrir]").forEach(b => b.addEventListener("click", () => {
+      const salvo = mapasSalvos()[b.getAttribute("data-mapa-abrir")];
+      if (salvo) { estado = mapaNormaliza(salvo); historico.length = 0; selecionado = null; render(); salvar(); }
+    }));
+    $id("pq-mapa-montar").addEventListener("click", () => {
+      const nomes = nomesDe(listaEl.value);
+      if (!nomes.length) { toast("Cole a lista de alunos primeiro (um por linha)."); listaEl.focus(); return; }
+      empilha();
+      estado.lugares = Array(estado.fileiras * estado.colunas).fill("");
+      nomes.slice(0, estado.lugares.length).forEach((n, i) => { estado.lugares[i] = n; });
+      estado.extras = nomes.slice(estado.lugares.length);
+      selecionado = null;
+      render(); salvar();
+      toast(estado.extras.length
+        ? estado.extras.length + " aluno(s) ficaram sem lugar — aumente fileiras/colunas."
+        : "Mapa montado! Arraste para ajustar os lugares.");
+    });
+    $id("pq-mapa-embaralhar").addEventListener("click", () => {
+      const nomes = estado.lugares.filter(Boolean).concat(estado.extras);
+      if (nomes.length < 2) { toast("Monte o mapa primeiro."); return; }
+      empilha();
+      const mistura = embaralha(nomes);
+      estado.lugares = Array(estado.fileiras * estado.colunas).fill("");
+      mistura.slice(0, estado.lugares.length).forEach((n, i) => { estado.lugares[i] = n; });
+      estado.extras = mistura.slice(estado.lugares.length);
+      selecionado = null; render(); salvar();
+    });
+    $id("pq-mapa-ordem").addEventListener("click", () => {
+      const nomes = estado.lugares.filter(Boolean).concat(estado.extras)
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+      if (!nomes.length) { toast("Monte o mapa primeiro."); return; }
+      empilha();
+      estado.lugares = Array(estado.fileiras * estado.colunas).fill("");
+      nomes.slice(0, estado.lugares.length).forEach((n, i) => { estado.lugares[i] = n; });
+      estado.extras = nomes.slice(estado.lugares.length);
+      selecionado = null; render(); salvar();
+    });
+    desfazerEl.addEventListener("click", () => {
+      const anterior = historico.pop();
+      if (!anterior) return;
+      estado = mapaNormaliza(anterior);
+      selecionado = null; render(); salvar();
+    });
+    $id("pq-mapa-limpar").addEventListener("click", () => {
+      if (!estado.lugares.some(Boolean)) return;
+      empilha();
+      estado.extras = estado.lugares.filter(Boolean).concat(estado.extras);
+      estado.lugares = estado.lugares.map(() => "");
+      selecionado = null; render(); salvar();
+      toast("Lugares limpos — os alunos estão em “sem lugar”. Desfazer volta tudo.");
+    });
+
+    // toque-toque (acessível) + arrastar com mouse/toque
+    function selDe(el) {
+      if (!el) return null;
+      if (el.hasAttribute("data-mapa-lugar")) return { tipo: "lugar", indice: Number(el.getAttribute("data-mapa-lugar")) };
+      if (el.hasAttribute("data-mapa-extra")) return { tipo: "extra", indice: Number(el.getAttribute("data-mapa-extra")) };
+      return null;
+    }
+    let arrasto = null, suprimeClique = false;
+    raiz.addEventListener("click", e => {
+      if (suprimeClique) { suprimeClique = false; return; }
+      const el = e.target.closest("[data-mapa-lugar],[data-mapa-extra]");
+      if (!el) return;
+      const sel = selDe(el);
+      if (!selecionado) {
+        if (!nomeDe(sel)) { toast("Carteira vazia — toque primeiro em um aluno."); return; }
+        selecionado = sel; render();
+        toast(nomeDe(sel) + " selecionado(a). Toque na carteira de destino.");
+      } else if (selecionado.tipo === sel.tipo && selecionado.indice === sel.indice) {
+        selecionado = null; render();
+      } else troca(selecionado, sel);
+    });
+    raiz.addEventListener("pointerdown", e => {
+      const el = e.target.closest("[data-mapa-lugar],[data-mapa-extra]");
+      if (!el) return;
+      const sel = selDe(el);
+      if (!nomeDe(sel)) return;
+      arrasto = { sel, el, x0: e.clientX, y0: e.clientY, ativo: false, fantasma: null, alvo: null };
+    });
+    raiz.addEventListener("pointermove", e => {
+      if (!arrasto) return;
+      const dx = e.clientX - arrasto.x0, dy = e.clientY - arrasto.y0;
+      if (!arrasto.ativo && Math.hypot(dx, dy) > 9) {
+        arrasto.ativo = true;
+        const g = document.createElement("div");
+        g.className = "pq-mapa-fantasma";
+        g.textContent = nomeDe(arrasto.sel);
+        document.body.appendChild(g);
+        arrasto.fantasma = g;
+        arrasto.el.classList.add("arrastando");
+      }
+      if (arrasto.ativo) {
+        e.preventDefault();
+        arrasto.fantasma.style.left = e.clientX + "px";
+        arrasto.fantasma.style.top = e.clientY + "px";
+        const sob = document.elementFromPoint(e.clientX, e.clientY);
+        const alvoEl = sob && sob.closest ? sob.closest("[data-mapa-lugar],[data-mapa-extra]") : null;
+        if (arrasto.alvoEl !== alvoEl) {
+          if (arrasto.alvoEl) arrasto.alvoEl.classList.remove("alvo");
+          arrasto.alvoEl = alvoEl;
+          if (alvoEl && alvoEl !== arrasto.el) alvoEl.classList.add("alvo");
+        }
+      }
+    }, { passive: false });
+    function fimArrasto(e) {
+      if (!arrasto) return;
+      const a = arrasto; arrasto = null;
+      if (a.fantasma) a.fantasma.remove();
+      a.el.classList.remove("arrastando");
+      if (a.alvoEl) a.alvoEl.classList.remove("alvo");
+      if (!a.ativo) return;
+      suprimeClique = true;
+      setTimeout(() => { suprimeClique = false; }, 350);
+      const alvo = selDe(a.alvoEl);
+      if (alvo) troca(a.sel, alvo);
+      void e;
+    }
+    raiz.addEventListener("pointerup", fimArrasto);
+    raiz.addEventListener("pointercancel", fimArrasto);
+
+    // PDF: folha A4 paisagem (professor) + folha grande para afixar
+    function folhaHTML(afixar) {
+      const linhas = [];
+      for (let f = 0; f < estado.fileiras; f++) {
+        const celulas = [];
+        for (let c = 0; c < estado.colunas; c++) {
+          const nome = estado.lugares[f * estado.colunas + c];
+          celulas.push(`<div class="pq-folha-carteira${nome ? "" : " vazia"}" style="border-top:4mm solid ${CORES[f % CORES.length]}">
+            <small>${f + 1}·${c + 1}</small><span>${nome ? esc(nome) : "—"}</span></div>`);
+          if (estado.formato === "duplas" && c % 2 === 1 && c < estado.colunas - 1)
+            celulas.push('<div class="pq-folha-corredor"></div>');
+        }
+        linhas.push(`<div class="pq-folha-linha">${celulas.join("")}</div>`);
+      }
+      const titulo = estado.titulo || "Minha turma";
+      return `<article class="pq-mapa-folha${afixar ? " pq-mapa-folha-afixar" : ""}">
+        <header>
+          <div><p class="pq-folha-kicker">App Professor Cansado · Mapa da sala</p>
+          <h1>${afixar ? "Onde eu sento? · " : ""}${esc(titulo)}</h1></div>
+          <p class="pq-folha-data">${esc(mapaDataBR(estado.data))}<br>${estado.lugares.filter(Boolean).length} alunos · ${estado.fileiras} fileiras × ${estado.colunas} colunas${estado.formato === "duplas" ? " · duplas" : ""}</p>
+        </header>
+        <div class="pq-folha-lousa">Lousa · mesa do professor</div>
+        ${linhas.join("")}
+        ${estado.extras.length ? `<p class="pq-folha-extras"><b>Sem lugar neste mapa:</b> ${estado.extras.map(esc).join(", ")}</p>` : ""}
+        ${afixar ? "" : `<div class="pq-folha-obs"><b>Observações</b><span></span><span></span></div>`}
+        <footer>Gerado no App Professor Cansado — mapa salvo neste aparelho, sem enviar a lista para servidor nenhum.</footer>
+      </article>`;
+    }
+    $id("pq-mapa-pdf").addEventListener("click", () => {
+      if (!estado.lugares.some(Boolean)) { toast("Monte o mapa primeiro — cole a lista e toque em “Montar mapa”."); listaEl.focus(); return; }
+      salvar();
+      const alvo = $id("pq-mapa-impressao");
+      alvo.innerHTML = folhaHTML(false) + ($id("pq-mapa-afixar").checked ? folhaHTML(true) : "");
+      document.body.classList.add("pq-imprimindo-mapa");
+      const limpa = () => { document.body.classList.remove("pq-imprimindo-mapa"); window.removeEventListener("afterprint", limpa); };
+      window.addEventListener("afterprint", limpa);
+      window.print();
+      setTimeout(limpa, 60000);
+    });
+    render();
   }
 
   window.PackParque = {
