@@ -630,3 +630,94 @@ input,select,textarea{font-size:16px}
 @media(max-width:760px){
   .bottomnav a,.bottomnav button{font-size:10.5px;letter-spacing:-.2px}
 }
+
+/* ---------- Mapa da sala (arrastável + PDF) ---------- */
+.pq-mapa-sala{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:26px 24px;margin:0 0 20px;color:var(--pq-tinta)}
+.pq-mapa-selo{display:inline-block;background:var(--pq-azul);color:#fff;font-weight:900;font-size:12.5px;
+  letter-spacing:1.2px;text-transform:uppercase;border:var(--pq-borda);border-radius:999px;
+  padding:5px 14px;box-shadow:3px 3px 0 var(--pq-tinta);transform:rotate(-1.2deg);margin-bottom:12px}
+.pq-mapa-cab h2{font-size:clamp(28px,4.5vw,40px);text-transform:uppercase;margin:0 0 8px}
+.pq-mapa-cab p{font-size:16px;font-weight:600;margin:0 0 18px;max-width:62ch}
+.pq-mapa-form{display:grid;grid-template-columns:2fr 1fr .7fr .7fr 1fr;gap:12px;margin-bottom:14px}
+.pq-mapa-form label{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.6px;
+  display:flex;flex-direction:column;gap:5px;min-width:0}
+.pq-mapa-form .pq-select{width:100%;min-height:50px;font-size:16px;background:var(--pq-creme);box-sizing:border-box}
+.pq-mapa-salvos{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pq-mapa-sala .pq-textarea{width:100%;box-sizing:border-box;min-height:96px}
+.pq-mapa-acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pq-mapa-dica{font-weight:600;color:#5A6484;margin:14px 0 10px}
+.pq-mapa-quadro{background:var(--pq-creme);border:var(--pq-borda);border-radius:20px;padding:16px;overflow-x:auto}
+.pq-mapa-lousa{background:var(--pq-tinta);color:var(--pq-creme);border-radius:12px;text-align:center;
+  padding:10px;margin-bottom:16px;font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:2px;min-width:520px}
+.pq-mapa-lousa small{display:block;font-family:'Inter',Arial,sans-serif;font-weight:600;
+  text-transform:none;letter-spacing:0;opacity:.75}
+.pq-mapa-grade{display:grid;gap:10px;min-width:520px}
+.pq-mapa-linha{display:flex;gap:10px}
+.pq-carteira{flex:1 1 0;min-width:0;min-height:64px;background:#fff;color:var(--pq-tinta);
+  border:var(--pq-borda);border-top:8px solid var(--cor,#1649C8);border-radius:14px;
+  box-shadow:3px 3px 0 var(--pq-tinta);padding:6px 6px 8px;cursor:grab;font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  touch-action:none;user-select:none;-webkit-user-select:none}
+.pq-carteira small{font-size:10.5px;font-weight:800;color:#5A6484;letter-spacing:.5px}
+.pq-carteira span{font-weight:800;font-size:13.5px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.pq-carteira:not(.ocupada){background:transparent;border-style:dashed;box-shadow:none;cursor:pointer}
+.pq-carteira:not(.ocupada) span{color:#9AA3BC;font-weight:600}
+.pq-carteira.selecionada{background:var(--pq-amarelo);outline:3px solid var(--pq-tinta);outline-offset:1px}
+.pq-carteira.alvo{background:#D8F2E6;outline:3px dashed var(--pq-verde);outline-offset:1px}
+.pq-carteira.arrastando{opacity:.45}
+.pq-mapa-corredor{flex:0 0 22px}
+.pq-mapa-extras{margin-top:16px;border-top:2.5px dashed #C9BFA3;padding-top:12px;min-width:520px}
+.pq-mapa-extras-lista{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pq-mapa-extra{font:inherit;font-weight:800;background:var(--pq-rosa);color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:999px;padding:8px 16px;box-shadow:3px 3px 0 var(--pq-tinta);
+  cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pq-mapa-extra.selecionada{background:var(--pq-amarelo);outline:3px solid var(--pq-tinta)}
+.pq-mapa-extra.alvo{outline:3px dashed var(--pq-verde)}
+.pq-mapa-fantasma{position:fixed;z-index:999;transform:translate(-50%,-130%) rotate(-2deg);
+  background:var(--pq-amarelo);color:var(--pq-tinta);border:var(--pq-borda);border-radius:999px;
+  padding:9px 18px;font-weight:900;box-shadow:5px 5px 0 var(--pq-tinta);pointer-events:none;white-space:nowrap}
+.pq-mapa-salvo{font-weight:700;color:#5A6484;align-self:center}
+#pq-mapa-impressao{display:none}
+@media(max-width:760px){
+  .pq-mapa-sala{padding:20px 16px}
+  .pq-mapa-form{grid-template-columns:1fr 1fr}
+  .pq-mapa-form label:first-child{grid-column:1/-1}
+  .pq-mapa-acoes .pq-btn{flex:1 1 40%}
+}
+/* folha do mapa: A4 paisagem, só ela na impressão */
+@media print{
+  body.pq-imprimindo-mapa{background:#fff;background-image:none}
+  body.pq-imprimindo-mapa *{visibility:hidden}
+  body.pq-imprimindo-mapa #pq-mapa-impressao{display:block;position:absolute;inset:0}
+  body.pq-imprimindo-mapa .pq-mapa-folha,body.pq-imprimindo-mapa .pq-mapa-folha *{visibility:visible}
+  .pq-mapa-folha{page:mapa-sala;font-family:'Inter',Arial,sans-serif;color:#17203A;
+    padding:2mm;box-sizing:border-box}
+  .pq-mapa-folha-afixar{break-before:page;page-break-before:always}
+  .pq-mapa-folha header{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin-bottom:4mm}
+  .pq-folha-kicker{font-weight:800;text-transform:uppercase;letter-spacing:1.2px;font-size:9pt;color:#1649C8;margin:0 0 1mm}
+  .pq-mapa-folha h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+    font-size:26pt;margin:0;line-height:1}
+  .pq-mapa-folha-afixar h1{font-size:30pt}
+  .pq-folha-data{text-align:right;font-weight:700;font-size:10.5pt;margin:0}
+  .pq-folha-lousa{background:#17203A;color:#FFF6E9;border-radius:3mm;text-align:center;padding:3mm;
+    font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:2px;margin-bottom:5mm;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pq-folha-linha{display:flex;gap:3mm;margin-bottom:3mm}
+  .pq-folha-carteira{flex:1 1 0;min-width:0;border:0.6mm solid #17203A;border-radius:3mm;
+    min-height:16mm;padding:1.5mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pq-mapa-folha-afixar .pq-folha-carteira{min-height:20mm}
+  .pq-folha-carteira small{font-size:7.5pt;font-weight:800;color:#5A6484}
+  .pq-folha-carteira span{font-weight:800;font-size:11pt;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+  .pq-mapa-folha-afixar .pq-folha-carteira span{font-size:13.5pt}
+  .pq-folha-carteira.vazia{border-style:dashed}
+  .pq-folha-carteira.vazia span{color:#B9C0D4}
+  .pq-folha-corredor{flex:0 0 8mm}
+  .pq-folha-extras{font-size:10.5pt;margin:2mm 0}
+  .pq-folha-obs{margin-top:4mm;font-size:10.5pt}
+  .pq-folha-obs span{display:block;border-bottom:0.4mm solid #C9BFA3;height:8mm}
+  .pq-mapa-folha footer{margin-top:4mm;font-size:8.5pt;color:#5A6484;font-weight:600}
+  @page mapa-sala{size:A4 landscape;margin:10mm}
+}

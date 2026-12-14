@@ -253,3 +253,77 @@ form.busca-viva{overflow:visible!important}
 .pq-busca.busca-viva button{border-radius:0 999px 999px 0}
 .topbar-search.busca-viva input{border-radius:999px 0 0 999px}
 .topbar-search.busca-viva button{border-radius:0 999px 999px 0}
+
+/* ---------- Minhas aulas: fechamento bonito da home ---------- */
+.minhas-aulas{position:relative;overflow:hidden;background:#fff;color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:24px;box-shadow:var(--pq-sombra);
+  padding:24px;margin:34px 0 30px}
+.minhas-aulas::before{content:"";position:absolute;right:-44px;top:-44px;width:132px;height:132px;
+  border:var(--pq-borda);border-radius:50%;background:var(--pq-rosa)}
+.minhas-aulas::after{content:"";position:absolute;right:86px;bottom:-34px;width:76px;height:76px;
+  border:var(--pq-borda);border-radius:50%;background:var(--pq-amarelo)}
+.minhas-aulas-cab{position:relative;z-index:1;display:flex;align-items:flex-start;
+  justify-content:space-between;gap:18px;margin-bottom:16px}
+.minhas-aulas-tag{display:inline-block;background:var(--pq-rosa);border:var(--pq-borda);
+  border-radius:999px;box-shadow:3px 3px 0 var(--pq-tinta);padding:4px 13px;
+  font-size:12px;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;transform:rotate(-1.2deg)}
+.minhas-aulas h2{font-size:clamp(27px,4vw,38px);line-height:1;text-transform:uppercase;margin:11px 0 7px}
+.minhas-aulas-cab p{margin:0;color:#5A6484;font-weight:600;max-width:58ch}
+.minhas-aulas-contas{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;padding-top:4px}
+.minhas-aulas-contas span{background:var(--pq-creme);border:var(--pq-borda);border-radius:999px;
+  box-shadow:3px 3px 0 var(--pq-tinta);padding:6px 12px;font-weight:800;white-space:nowrap}
+.minhas-aulas-contas b{font-family:'Archivo',Arial,sans-serif;font-size:17px}
+.minhas-aulas-grupo{position:relative;z-index:1;font-size:15px;text-transform:uppercase;
+  letter-spacing:.8px;margin:18px 0 11px}
+.minhas-aulas-grade{position:relative;z-index:1;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.minha-aula-card{position:relative;background:var(--pq-creme);border:var(--pq-borda);
+  border-radius:18px;box-shadow:4px 4px 0 var(--pq-tinta);overflow:hidden;
+  transition:transform .13s,box-shadow .13s}
+.minha-aula-card::before{content:"";position:absolute;inset:0 auto 0 0;width:10px;
+  background:var(--minha-cor,var(--pq-azul));border-right:2.5px solid var(--pq-tinta)}
+.minha-aula-azul{--minha-cor:var(--pq-azul)} .minha-aula-vermelho{--minha-cor:var(--pq-vermelho)}
+.minha-aula-amarelo{--minha-cor:var(--pq-amarelo)} .minha-aula-verde{--minha-cor:var(--pq-verde)}
+.minha-aula-rosa{--minha-cor:var(--pq-rosa)}
+.minha-aula-card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pq-tinta)}
+.minha-aula-link{display:flex;align-items:center;gap:13px;min-height:92px;
+  padding:15px 48px 15px 24px;color:var(--pq-tinta);text-decoration:none}
+.minha-aula-num{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;
+  background:var(--minha-cor,var(--pq-azul));color:#fff;border:var(--pq-borda);border-radius:14px;
+  box-shadow:3px 3px 0 var(--pq-tinta);font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:19px}
+.minha-aula-amarelo .minha-aula-num,.minha-aula-rosa .minha-aula-num{color:var(--pq-tinta)}
+.minha-aula-texto{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.minha-aula-selo{background:#fff;border:2px solid var(--pq-tinta);border-radius:999px;
+  padding:1px 9px;font-size:10.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase}
+.minha-aula-texto b{font-family:'Archivo',Arial,sans-serif;font-size:16.5px;line-height:1.25;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.minha-aula-texto small{color:#5A6484;font-weight:700}
+.minha-aula-seta{margin-left:auto;font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:21px}
+.minha-aula-remover{position:absolute;right:9px;top:9px;width:34px;height:34px;display:grid;place-items:center;
+  border:2px solid var(--pq-tinta);border-radius:50%;background:#fff;color:var(--pq-tinta);
+  font:inherit;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 var(--pq-tinta)}
+.minha-aula-remover:hover{background:var(--pq-vermelho);color:#fff}
+.minhas-aulas-vazia{position:relative;z-index:1;display:flex;align-items:center;gap:17px;
+  background:var(--pq-creme);border:2.5px dashed var(--pq-tinta);border-radius:18px;padding:18px}
+.minhas-aulas-coracao{flex:0 0 auto;width:62px;height:62px;display:grid;place-items:center;
+  background:var(--pq-rosa);border:var(--pq-borda);border-radius:50%;
+  box-shadow:4px 4px 0 var(--pq-tinta);font-size:34px;line-height:1;transform:rotate(-4deg)}
+.minhas-aulas-vazia b{font-family:'Archivo',Arial,sans-serif;font-size:17px}
+.minhas-aulas-vazia p{margin:4px 0 0;color:#5A6484;font-weight:600;max-width:62ch}
+.minhas-aulas-vazia .btn{flex:0 0 auto;margin-left:auto}
+@media(max-width:760px){
+  .minhas-aulas{padding:20px 16px;border-radius:20px}
+  .minhas-aulas::before{right:-66px;top:-66px}
+  .minhas-aulas-cab{flex-direction:column;gap:12px}
+  .minhas-aulas-contas{justify-content:flex-start}
+  .minhas-aulas-grade{grid-template-columns:1fr}
+  .minha-aula-link{min-height:84px;padding:13px 46px 13px 21px;gap:11px}
+  .minha-aula-num{width:43px;height:43px}
+  .minhas-aulas-vazia{align-items:flex-start;flex-wrap:wrap;padding:16px}
+  .minhas-aulas-coracao{width:52px;height:52px;font-size:29px}
+  .minhas-aulas-vazia .btn{margin-left:69px}
+}
+@media(prefers-reduced-motion:reduce){
+  .minha-aula-card{transition:none}
+  .minha-aula-card:hover{transform:none}
+}
