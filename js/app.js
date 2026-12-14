@@ -681,7 +681,9 @@
     { nome: "Matemática", cor: "#1649C8", slugs: ["matematica"] },
     { nome: "Ciências da Natureza", cor: "#159A6C", slugs: ["ciencias", "biologia", "quimica", "fisica"] },
     { nome: "Ciências Humanas", cor: "#7C3AED", slugs: ["historia", "geografia", "filosofia", "sociologia"] },
-    { nome: "Formação e Cultura", cor: "#D97706", slugs: ["cultura-popular", "projeto-de-vida", "ensino-religioso"] }
+    { nome: "Formação e Cultura", cor: "#D97706", slugs: ["cultura-popular", "projeto-de-vida", "ensino-religioso"],
+      colecoes: ["historia-cultura-afro-brasileira", "cultura-indigena", "educacao-financeira",
+        "educacao-midiatica-ia", "educacao-climatica", "saude-mental-convivencia", "pensamento-computacional"] }
   ];
   const NIVEL_CURTO = { fi: "Fund. I", fii: "Fund. II", em: "Médio" };
   const NIVEL_ORDEM = { fi: 0, fii: 1, em: 2 };
@@ -731,7 +733,16 @@
     "sociologia": ["#EC4899", "#17203A"],
     "cultura-popular": ["#F2542D", "#17203A"],
     "projeto-de-vida": ["#00B37E", "#17203A"],
-    "ensino-religioso": ["#FFC400", "#17203A"]
+    "ensino-religioso": ["#FFC400", "#17203A"],
+    // Coleções especiais (área 05): cor viva própria, vizinhas distinguíveis
+    "historia-cultura-afro-brasileira": ["#6D28D9", "#FFFFFF"],
+    "cultura-indigena": ["#0277BD", "#FFFFFF"],
+    "educacao-financeira": ["#FF922B", "#17203A"],
+    // Fase 2 (Igor, 20:17): referências internacionais + materiais lúdicos
+    "educacao-midiatica-ia": ["#00B8D4", "#17203A"],
+    "educacao-climatica": ["#1FA855", "#17203A"],
+    "saude-mental-convivencia": ["#FFB020", "#17203A"],
+    "pensamento-computacional": ["#3949AB", "#FFFFFF"]
   };
   // Símbolo simples por matéria, mesmo traço (SVG 100x100, stroke 7) ou
   // glifo tipográfico — identificação direta, sem ilustração.
@@ -753,8 +764,43 @@
     "sociologia": _svg(`<circle cx="50" cy="34" r="13"/><path d="M26 86 A24 24 0 0 1 74 86"/><circle cx="18" cy="44" r="9"/><circle cx="82" cy="44" r="9"/>`),
     "cultura-popular": _svg(`<path d="M50 12 L61 39 L90 40 L67 58 L75 87 L50 70 L25 87 L33 58 L10 40 L39 39 Z"/>`),
     "projeto-de-vida": _svg(`<circle cx="20" cy="80" r="6" fill="currentColor" stroke="none"/><path d="M20 80 C44 78 40 34 72 26"/><path d="M58 18 L74 25 L66 41"/>`),
-    "ensino-religioso": _svg(`<path d="M24 78 A26 26 0 0 1 76 78"/><path d="M50 22 V34"/><path d="M24 36 L32 44"/><path d="M76 36 L68 44"/><path d="M12 88 H88"/>`)
+    "ensino-religioso": _svg(`<path d="M24 78 A26 26 0 0 1 76 78"/><path d="M50 22 V34"/><path d="M24 36 L32 44"/><path d="M76 36 L68 44"/><path d="M12 88 H88"/>`),
+    // Coleções: formas geométricas abstratas no mesmo traço, sem caricatura
+    // nem cópia de grafismo sagrado de povo específico.
+    "historia-cultura-afro-brasileira": _svg(`<path d="M50 10 L90 50 L50 90 L10 50 Z"/><path d="M50 30 L70 50 L50 70 L30 50 Z"/><circle cx="50" cy="50" r="5" fill="currentColor" stroke="none"/>`),
+    "cultura-indigena": _svg(`<path d="M14 82 H38 V62 H58 V42 H78 V22"/><path d="M14 62 H30"/><path d="M58 82 H86"/>`),
+    "educacao-financeira": `<span class="gestalt-glifo">%</span>`,
+    // Fase 2: olho (mídia), sol sobre ondas (clima), coração com pulso
+    // (saúde/convivência), código (computacional) — mesmo traço.
+    "educacao-midiatica-ia": _svg(`<path d="M8 50 C24 28 40 18 50 18 C60 18 76 28 92 50 C76 72 60 82 50 82 C40 82 24 72 8 50 Z"/><circle cx="50" cy="50" r="14"/><circle cx="50" cy="50" r="4" fill="currentColor" stroke="none"/>`),
+    "educacao-climatica": _svg(`<path d="M28 58 A22 22 0 0 1 72 58"/><path d="M50 18 V28"/><path d="M22 30 L29 38"/><path d="M78 30 L71 38"/><path d="M10 74 C20 66 30 82 40 74 C50 66 60 82 70 74 C78 68 84 72 90 74"/><path d="M10 88 C20 80 30 96 40 88 C50 80 60 96 70 88 C78 82 84 86 90 88"/>`),
+    "saude-mental-convivencia": _svg(`<path d="M50 84 C20 62 14 44 14 32 A16 16 0 0 1 50 26 A16 16 0 0 1 86 32 C86 44 80 62 50 84 Z"/><path d="M26 50 H42 L48 38 L56 60 L61 50 H74"/>`),
+    "pensamento-computacional": `<span class="gestalt-glifo">&lt;/&gt;</span>`
   };
+
+  function colecoesEspeciais() {
+    return (window.PACK_CONTEUDO && window.PACK_CONTEUDO.colecoes) || [];
+  }
+  function colecaoCard(col) {
+    const [fundo, texto] = GESTALT_CORES[col.id] || ["#2456E6", "#FFFFFF"];
+    const series = ["1ª série", "2ª série", "3ª série"]
+      .filter(sr => col.planos.some(pl => pl.serie === sr));
+    return `<article class="estante-card estante-colecao" data-colecao="${col.id}" data-levels="em" style="--gestalt-fundo:${fundo};--gestalt-texto:${texto}">
+      <span class="gestalt-simbolo" aria-hidden="true">${GESTALT_SIMBOLOS[col.id] || ""}</span>
+      <span class="gestalt-etapa">${esc(col.etiqueta)}</span>
+      <a class="estante-main" href="#/colecao/${col.id}" aria-label="Abrir coleção ${esc(col.nome)}: ${col.planos.length} planos de aula">
+        <span class="estante-nome">${esc(col.nome)}</span>
+        <span class="estante-meta"><b>${col.planos.length}</b> planos de aula · Ensino Médio</span>
+      </a>
+      <div class="estante-anos">
+        <span class="estante-anos-rotulo" id="anos-${col.id}">Ir direto à série</span>
+        <div class="estante-chips" role="group" aria-labelledby="anos-${col.id}">
+          ${series.map(sr => `<a class="estante-chip" data-level="em" href="#/colecao/${col.id}?serie=${encodeURIComponent(sr)}" aria-label="${esc(col.nome)}, ${esc(sr)}">${esc(sr.replace(" série", ""))}</a>`).join("")}
+        </div>
+      </div>
+      <a class="estante-abrir" href="#/colecao/${col.id}">Ver os ${col.planos.length} planos <span aria-hidden="true">→</span></a>
+    </article>`;
+  }
 
   function estanteCard(s, destaque) {
     const vols = volumesDaMateria(s);
@@ -783,10 +829,15 @@
     const lessons = (D.manifest.volumes || []).reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     const porSlug = {};
     subs.forEach(s => { porSlug[s.slug] = s; });
+    const colecoesPorId = {};
+    colecoesEspeciais().forEach(c => { colecoesPorId[c.id] = c; });
     const areas = ESTANTE_AREAS.map(a => ({
       nome: a.nome, cor: a.cor,
-      materias: a.slugs.map(slug => porSlug[slug]).filter(Boolean)
-    })).filter(a => a.materias.length);
+      materias: a.slugs.map(slug => porSlug[slug]).filter(Boolean),
+      colecoes: (a.colecoes || []).map(id => colecoesPorId[id]).filter(Boolean)
+    })).filter(a => a.materias.length || a.colecoes.length);
+    const totalColecoes = areas.reduce((t, a) => t + a.colecoes.length, 0);
+    const totalPlanos = areas.reduce((t, a) => t + a.colecoes.reduce((u, c) => u + c.planos.length, 0), 0);
     const agrupadas = new Set(areas.flatMap(a => a.materias.map(s => s.slug)));
     const resto = subs.filter(s => !agrupadas.has(s.slug));
     if (resto.length) areas.push({ nome: "Outras matérias", cor: "#1649C8", materias: resto });
@@ -802,7 +853,7 @@
       <div class="crumbs"><a href="#/">Início</a> › Matérias</div>
       <header class="estante-topo">
         <h1>Matérias</h1>
-        <p class="estante-contagem" id="estante-contagem" aria-live="polite">${subs.length} matérias · ${lessons.toLocaleString("pt-BR")} aulas BNCC</p>
+        <p class="estante-contagem" id="estante-contagem" aria-live="polite">${subs.length} matérias${totalColecoes ? ` · ${totalColecoes} coleções especiais` : ""} · ${lessons.toLocaleString("pt-BR")} aulas BNCC</p>
         <div class="estante-filtros" role="group" aria-label="Filtrar matérias por etapa">
           ${filtros.map(([v, r]) => `<button type="button" class="pq-chip" data-estante-filtro="${v}" aria-pressed="${v === ""}">${r}</button>`).join("")}
         </div>
@@ -814,11 +865,11 @@
           <span class="estante-num" style="--area-cor:${a.cor}" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           <div class="estante-area-tit">
             <h2>${esc(a.nome)}</h2>
-            <p>${a.materias.length} ${a.materias.length === 1 ? "matéria" : "matérias"} · ${aulas.toLocaleString("pt-BR")} aulas</p>
+            <p>${a.materias.length} ${a.materias.length === 1 ? "matéria" : "matérias"} · ${aulas.toLocaleString("pt-BR")} aulas${a.colecoes.length ? ` + ${a.colecoes.length} coleções · ${a.colecoes.reduce((u, c) => u + c.planos.length, 0)} planos` : ""}</p>
           </div>
           <span class="estante-regua" style="background:${a.cor}" aria-hidden="true"></span>
         </div>
-        <div class="estante-grade">${a.materias.map(s => estanteCard(s, a.materias.length === 1)).join("")}</div>
+        <div class="estante-grade">${a.materias.map(s => estanteCard(s, a.materias.length === 1 && !a.colecoes.length)).join("")}${a.colecoes.map(c => colecaoCard(c)).join("")}</div>
       </section>${i === 0 ? suasHTML : ""}`;
       }).join("")}
     </main>${footer()}`;
@@ -827,6 +878,7 @@
   function bindMaterias() {
     const botoes = document.querySelectorAll("[data-estante-filtro]");
     const contagem = document.getElementById("estante-contagem");
+    if (contagem && !contagem.dataset.original) contagem.dataset.original = contagem.textContent;
     botoes.forEach(b => b.addEventListener("click", () => {
       const etapa = b.getAttribute("data-estante-filtro");
       botoes.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
@@ -843,9 +895,14 @@
         area.hidden = !area.querySelector(".estante-card:not([hidden])");
       });
       if (contagem) {
-        contagem.textContent = etapa
-          ? visiveis + (visiveis === 1 ? " matéria" : " matérias") + " no " + (LEVEL_LABEL[etapa] || etapa)
-          : visiveis + " matérias";
+        if (!etapa) {
+          if (contagem.dataset.original) contagem.textContent = contagem.dataset.original;
+        } else {
+          const colVisiveis = document.querySelectorAll(".estante-colecao:not([hidden])").length;
+          contagem.textContent = (visiveis - colVisiveis) + " matérias" +
+            (colVisiveis ? " + " + colVisiveis + " coleções" : "") +
+            " no " + (LEVEL_LABEL[etapa] || etapa);
+        }
       }
     }));
   }
@@ -1163,11 +1220,11 @@
     const shown = results.slice(0, 60);
     let parque = window.PackParque
       ? (q.trim() ? PackParque.buscarParque(q) : PackParque.todosParque())
-      : {dinamicas:[], textos:[], sequencias:[], gestao:[]};
+      : {dinamicas:[], textos:[], sequencias:[], gestao:[], colecoes:[]};
     if (window.PackParque && temFiltro)
       parque = PackParque.filtrarBusca(parque, materia, ano && ano.level, ano && ano.label);
     if (temFiltro && !q.trim()) parque.gestao = [];
-    const total = results.length + parque.dinamicas.length + parque.textos.length + (parque.sequencias||[]).length + (parque.gestao||[]).length;
+    const total = results.length + parque.dinamicas.length + parque.textos.length + (parque.sequencias||[]).length + (parque.gestao||[]).length + (parque.colecoes||[]).length;
     const sugestoes = (window.PackParque ? PackParque.sugestoesBusca() : []).slice(0, 8);
     if (!q.trim() && !temFiltro) {
       const recentesB = getRecentes(), favoritosB = loadList(LS_FAV);
@@ -1196,10 +1253,13 @@
       <p>Planejamentos do Pack, dinâmicas e textos da Biblioteca Viva para essa combinação. Troque a matéria ou o ano e o resultado muda na hora.</p></div>
       ${buscaFormHTML(q, materia, ano ? ano.valor : "")}
       ${temFiltro ? `<p style="margin:10px 0 0"><a class="pq-btn pq-btn-sm" href="#/busca${q.trim() ? "?q=" + encodeURIComponent(q.trim()) : ""}">Limpar matéria e ano</a></p>` : ""}
-      <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s) · ${(parque.sequencias||[]).length} sequência(s) · ${(parque.gestao||[]).length} roteiro(s) de gestão${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
+      <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s) · ${(parque.sequencias||[]).length} sequência(s) · ${(parque.gestao||[]).length} roteiro(s) de gestão · ${(parque.colecoes||[]).length} plano(s) de coleção${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
       ${(parque.sequencias||[]).length ? `<h2 class="section-title">Sequências prontas</h2><div class="lesson-list">${parque.sequencias.slice(0,8).map(s=>`
         <a class="lesson-item" href="#/sequencia/${esc(s.id)}"><span class="lesson-num">${(s.aulas||[]).length} aulas</span>
         <span><h3>${esc(s.titulo)}</h3><p>${esc(s.materia)} — ${esc(s.chamada||"")}</p></span></a>`).join("")}</div>` : ""}
+      ${(parque.colecoes||[]).length ? `<h2 class="section-title">Coleções especiais — planos de aula</h2><div class="lesson-list">${parque.colecoes.slice(0,8).map(x=>`
+        <a class="lesson-item" href="#/colecao/${esc(x.colecaoId)}/${esc(x.id)}"><span class="lesson-num">${esc(x.serie)}</span>
+        <span><h3>${esc(x.titulo)}</h3><p>${esc(x.colecaoNome)} — ${esc(x.pergunta||"")}</p></span></a>`).join("")}</div>` : ""}
       ${(parque.gestao||[]).length ? `<h2 class="section-title">Gestão de turma</h2><div class="lesson-list">${parque.gestao.slice(0,8).map(g=>`
         <a class="lesson-item" href="#/gestao?situacao=${esc(g.situacao||"")}"><span class="lesson-num">Roteiro</span>
         <span><h3>${esc(g.titulo)}</h3><p>${esc(g.resumo||"")}</p></span></a>`).join("")}</div>` : ""}
@@ -1713,12 +1773,12 @@
       else window.scrollTo(0, 0);
       return;
     }
-    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "imprimiveis" || r === "plano-bimestre")) {
-      const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r;
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao")) {
+      const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r === "colecao" ? "colecoes" : r;
       const mod = PACK_VIEWS[nome];
       if (mod) {
-        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : nome) + '<main class="wrap">' + mod.view(query, r === "sequencia" ? a : undefined) + "</main>" + footer();
-        mod.bind(query, r === "sequencia" ? a : undefined);
+        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : r === "colecao" ? "materias" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
+        mod.bind(query, (r === "sequencia" || r === "colecao") ? a : undefined);
         bindChrome(); window.scrollTo(0, 0); return;
       }
     }
@@ -1762,6 +1822,7 @@
       enem: "ENEM · App Professor Cansado",
       sequencias: "Minha Semana Resolvida · App Professor Cansado",
       sequencia: "Sequência pronta · App Professor Cansado",
+      colecao: "Coleção especial · App Professor Cansado",
       avaliacao: "Avaliação sem Sofrimento · App Professor Cansado",
       gestao: "Gestão de Turma · App Professor Cansado",
       turmas: "Minhas Turmas · App Professor Cansado",

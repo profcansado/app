@@ -158,7 +158,7 @@
   function raiz(w){return w.length<=3?w:w.replace(/oes$/,"ao").replace(/es$/,"").replace(/s$/,"");}
   function buscarParque(q){
     const termos=norm(q).split(/\s+/).filter(w=>w.length>=2).map(raiz);
-    if(!termos.length) return {dinamicas:[],textos:[],sequencias:[],gestao:[]};
+    if(!termos.length) return {dinamicas:[],textos:[],sequencias:[],gestao:[],colecoes:[]};
     const sitRotulo=id=>(SITUACOES.find(x=>x[0]===id)||[])[1]||"";
     const dinamicas=P.dinamicas.map(d=>({d,pts:pontua(termos,[
       [d.titulo,10],[d.busca,6],[OBJETIVO[d.objetivo]||"",5],
@@ -174,7 +174,13 @@
     const gestao=(C.gestao||[]).map(g=>({g,pts:pontua(termos,[
       [g.titulo,10],[g.situacao||"",6],[g.resumo||"",3]
     ])})).filter(x=>x.pts>=0).sort((a,b)=>b.pts-a.pts).map(x=>x.g);
-    return {dinamicas,textos,sequencias,gestao};
+    const colecoes=(C.colecoes||[]).flatMap(col=>(col.planos||[]).map(pl=>({
+      id:pl.id,titulo:pl.titulo,serie:pl.serie,pergunta:pl.pergunta,
+      colecaoId:col.id,colecaoNome:col.nome,
+      _pts:pontua(termos,[[pl.titulo,10],[col.nome,7],[pl.pergunta||"",5],
+        [(pl.objetivos||[]).join(" "),3],[pl.transversalidade||"",4],[pl.bncc||"",3]])
+    }))).filter(x=>x._pts>=0).sort((a,b)=>b._pts-a._pts);
+    return {dinamicas,textos,sequencias,gestao,colecoes};
   }
   // Filtro matéria + ano sobre o resultado da busca (e sobre o acervo
   // inteiro quando não há texto): é o que a busca da home promete.
@@ -191,12 +197,18 @@
       dinamicas:(res.dinamicas||[]).filter(d=>matOk(d.materias)&&anoCombina(d.anos,d.etapas,etapa,anoLabel)),
       textos:(res.textos||[]).filter(t=>(!materia||t.materia===materia)&&anoCombina(t.anos,t.etapas,etapa,anoLabel)),
       sequencias:(res.sequencias||[]).filter(x=>!materia||x.materia===materia),
-      gestao:res.gestao||[]
+      gestao:res.gestao||[],
+      // planos das coleções são do Ensino Médio e transversais:
+      // somem com filtro de matéria ou de etapa diferente de Médio
+      colecoes:(res.colecoes||[]).filter(x=>!materia&&(!etapa||etapa==="em"))
     };
   }
   function todosParque(){
     return {dinamicas:P.dinamicas.slice(),textos:P.textos.slice(),
-      sequencias:(C.sequencias||[]).slice(),gestao:(C.gestao||[]).slice()};
+      sequencias:(C.sequencias||[]).slice(),gestao:(C.gestao||[]).slice(),
+      colecoes:(C.colecoes||[]).flatMap(col=>(col.planos||[]).map(pl=>({
+        id:pl.id,titulo:pl.titulo,serie:pl.serie,pergunta:pl.pergunta,
+        colecaoId:col.id,colecaoNome:col.nome})))};
   }
   function sugestoesBusca(){
     const base=["fotossíntese","fração","cordel","poesia","turma agitada","ditado","Camões","revisão","sem material","ENEM"];
