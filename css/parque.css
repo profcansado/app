@@ -735,3 +735,105 @@ input,select,textarea{font-size:16px}
   .pq-mapa-folha footer{margin-top:4mm;font-size:8.5pt;color:#5A6484;font-weight:600}
   @page mapa-sala{size:A4 landscape;margin:10mm}
 }
+
+
+/* ---------- Matérias: Gestalt por área (cor viva + símbolo + tipografia) ---------- */
+/* Topo compacto (sem hero): título pequeno + filtro, direto para os cards */
+.estante-topo{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:2px 0 6px;color:var(--pq-tinta)}
+.estante-topo h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:26px;line-height:1;
+  text-transform:uppercase;margin:0}
+.estante-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.estante-contagem{margin:0;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#5A6484}
+.estante-suas{margin:26px 0 0}
+.estante-suas h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:19px;text-transform:uppercase;margin:0 0 12px}
+.estante-suas-lista{display:flex;flex-wrap:wrap;gap:10px}
+.estante-sua{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--pq-tinta);text-decoration:none;
+  border:var(--pq-borda);border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--pq-tinta);
+  transition:transform .12s,box-shadow .12s}
+.estante-sua:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--pq-tinta)}
+.estante-ponto{width:13px;height:13px;border-radius:50%;background:var(--subj,var(--pq-azul));border:2px solid var(--pq-tinta);flex:0 0 auto}
+.estante-area{margin-top:36px}
+.estante-topo + .estante-area{margin-top:16px}
+.estante-area[hidden]{display:none}
+.estante-area-cab{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.estante-num{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:clamp(44px,7vw,64px);line-height:.9;
+  color:var(--area-cor,var(--pq-azul));-webkit-text-stroke:2px var(--pq-tinta);paint-order:stroke fill;flex:0 0 auto}
+.estante-area-tit h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:clamp(22px,3.6vw,30px);
+  text-transform:uppercase;line-height:1.05;margin:0}
+.estante-area-tit p{margin:3px 0 0;font-weight:700;font-size:14px;color:#5A6484}
+.estante-regua{flex:1;height:5px;border:2px solid var(--pq-tinta);border-radius:99px;min-width:24px}
+.estante-grade{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+/* Card Gestalt: fundo cheio de cor viva, símbolo simples, nome dominante.
+   Estrutura idêntica em todos — identificação por cor + forma + nome. */
+.estante-card{position:relative;background:var(--gestalt-fundo,var(--pq-azul));color:var(--gestalt-texto,#fff);
+  border:var(--pq-borda);border-radius:22px;box-shadow:var(--pq-sombra);overflow:hidden;
+  display:flex;flex-direction:column;padding:18px 20px 20px;min-height:252px;
+  transition:transform .15s,box-shadow .15s}
+.estante-card:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--pq-tinta)}
+.estante-card[hidden]{display:none}
+.gestalt-simbolo{position:absolute;right:-14px;top:-14px;width:128px;height:128px;opacity:.30;
+  color:var(--gestalt-texto,#fff);pointer-events:none}
+.gestalt-simbolo svg{display:block;width:100%;height:100%}
+.gestalt-glifo{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:96px;
+  line-height:1;text-align:center;padding-top:16px}
+.gestalt-etapa{align-self:flex-start;position:relative;z-index:2;background:#fff;color:var(--pq-tinta);
+  border:2px solid var(--pq-tinta);border-radius:999px;padding:3px 11px;font-size:11px;font-weight:800;
+  letter-spacing:.6px;text-transform:uppercase}
+.estante-main{display:block;position:relative;z-index:2;text-decoration:none;color:inherit;margin-top:auto;padding-top:34px}
+.estante-main::after{content:"";position:absolute;inset:-999px 0 0;z-index:1}
+.estante-nome{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  font-size:clamp(25px,3.4vw,34px);line-height:.98;text-transform:uppercase;max-width:88%;
+  min-height:2em}
+.estante-meta{display:block;margin-top:8px;font-size:15px;font-weight:700}
+.estante-meta b{font-family:'Archivo',Arial,sans-serif;font-size:16px}
+.estante-anos{position:relative;z-index:2;margin-top:14px}
+.estante-anos-rotulo{display:block;font-size:11px;font-weight:800;letter-spacing:1.1px;
+  text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.estante-chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 92%,transparent)}
+.estante-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:38px;background:#fff;
+  color:var(--pq-tinta);text-decoration:none;border:2px solid var(--pq-tinta);border-radius:999px;
+  padding:6px 14px;font-weight:800;font-size:14px;box-shadow:2px 2px 0 var(--pq-tinta);
+  transition:transform .12s,background .12s}
+.estante-chip:first-child{background:var(--pq-amarelo)}
+.estante-chip:hover{background:var(--pq-amarelo);transform:translate(-1px,-1px)}
+.estante-chip[hidden]{display:none}
+.estante-abrir{position:relative;z-index:2;align-self:flex-start;margin-top:10px;background:var(--pq-tinta);
+  color:var(--pq-creme);text-decoration:none;font-weight:800;font-size:14px;border:2px solid var(--pq-tinta);
+  border-radius:999px;padding:9px 17px;transition:transform .12s,box-shadow .12s}
+.estante-abrir:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(255,255,255,.85)}
+.estante-card a:focus-visible,.estante-filtros button:focus-visible,.estante-sua:focus-visible{
+  outline:3px solid var(--pq-tinta);outline-offset:3px}
+/* matéria única da área (Matemática): card largo de destaque */
+.estante-destaque{grid-column:1/-1;min-height:220px}
+.estante-destaque .estante-nome{font-size:clamp(32px,4.5vw,44px);min-height:0}
+.estante-destaque .gestalt-simbolo{width:170px;height:170px}
+@media(max-width:640px){
+  .estante-topo{gap:8px 12px}
+  .estante-filtros{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  .estante-filtros .pq-chip{padding:8px 4px;font-size:13.5px;text-align:center}
+  .estante-grade{gap:14px}
+  .estante-area{margin-top:30px}
+  .estante-topo + .estante-area{margin-top:14px}
+  .estante-area-cab{gap:12px}
+  .estante-card{padding:14px 14px 16px;min-height:228px;border-radius:18px}
+  .gestalt-simbolo{width:92px;height:92px;right:-10px;top:-10px}
+  .gestalt-glifo{font-size:68px;padding-top:12px}
+  .gestalt-etapa{font-size:9.5px;padding:2px 8px}
+  .estante-main{padding-top:26px}
+  .estante-nome{font-size:21px;max-width:92%}
+  .estante-meta{font-size:12.5px;margin-top:6px}
+  .estante-meta b{font-size:13.5px}
+  .estante-anos{margin-top:11px}
+  .estante-chip{min-height:34px;padding:5px 11px;font-size:13px}
+  .estante-abrir{margin-top:8px;font-size:12.5px;padding:8px 13px}
+  .estante-destaque{min-height:200px}
+  .estante-destaque .estante-nome{font-size:30px}
+}
+@media(max-width:340px){
+  .estante-grade{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .estante-card,.estante-chip,.estante-abrir,.estante-sua{transition:none}
+  .estante-card:hover,.estante-chip:hover,.estante-abrir:hover,.estante-sua:hover{transform:none}
+}
