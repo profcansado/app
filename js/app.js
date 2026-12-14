@@ -307,7 +307,8 @@
     invalid: "E-mail ou senha incorretos. Se é seu primeiro acesso, você ainda não tem senha: use “Primeiro acesso ou esqueci a senha” logo abaixo.",
     banned: "Este acesso foi bloqueado porque a compra foi reembolsada ou contestada. Se você comprou novamente, fale com o suporte no Instagram @profcansado.",
     network: "Não consegui falar com o servidor de acesso. Confira a conexão e tente de novo.",
-    unconfigured: "O acesso por comprador ainda está em configuração. Tente de novo em instantes."
+    unconfigured: "O acesso por comprador ainda está em configuração. Tente de novo em instantes.",
+    trial_expired: "Este acesso de teste já expirou. Fale com o Igor ou conheça o App completo."
   };
   function showLoginError(id, code) {
     const el = document.getElementById(id);
@@ -337,8 +338,8 @@
       </div>
       ${unconfigured ? `<div class="login-err show">O acesso por comprador ainda está em configuração. Tente de novo em instantes.</div>` : ""}
       <form id="login-form" hidden>
-        <label for="login-email">E-mail da compra</label>
-        <input id="login-email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
+        <label for="login-email">E-mail da compra ou acesso de teste</label>
+        <input id="login-email" type="text" inputmode="email" autocomplete="username" placeholder="voce@exemplo.com" required>
         <label for="login-pass">Senha</label>
         <div class="login-pass-wrap">
           <input id="login-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
