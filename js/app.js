@@ -675,19 +675,179 @@
     }));
   }
 
+  // ---------- Matérias: Gestalt por área (cor viva + símbolo + tipografia) ----------
+  const ESTANTE_AREAS = [
+    { nome: "Linguagens e Artes", cor: "#E63B2E", slugs: ["lingua-portuguesa", "lingua-inglesa", "arte", "historia-da-arte", "educacao-fisica"] },
+    { nome: "Matemática", cor: "#1649C8", slugs: ["matematica"] },
+    { nome: "Ciências da Natureza", cor: "#159A6C", slugs: ["ciencias", "biologia", "quimica", "fisica"] },
+    { nome: "Ciências Humanas", cor: "#7C3AED", slugs: ["historia", "geografia", "filosofia", "sociologia"] },
+    { nome: "Formação e Cultura", cor: "#D97706", slugs: ["cultura-popular", "projeto-de-vida", "ensino-religioso"] }
+  ];
+  const NIVEL_CURTO = { fi: "Fund. I", fii: "Fund. II", em: "Médio" };
+  const NIVEL_ORDEM = { fi: 0, fii: 1, em: 2 };
+
+  function volumesDaMateria(s) {
+    return (D.manifest.volumes || [])
+      .filter(v => v.subject === s.name)
+      .slice()
+      .sort((a, b) => (NIVEL_ORDEM[a.level] - NIVEL_ORDEM[b.level]) ||
+        String(a.year).localeCompare(String(b.year), "pt-BR", { numeric: true }));
+  }
+
+  // "Suas matérias": só com dado real deste aparelho (turmas salvas e
+  // aulas recentes). Sem dado, a faixa simplesmente não existe.
+  function suasMaterias(subs) {
+    const achadas = [];
+    const empurra = nome => {
+      if (!nome) return;
+      const s = subs.find(x => norm(x.name) === norm(nome));
+      if (s && achadas.indexOf(s) < 0) achadas.push(s);
+    };
+    try {
+      const turmas = JSON.parse(localStorage.getItem("pq-turmas") || "[]");
+      if (Array.isArray(turmas)) turmas.forEach(t => empurra(t && t.materia));
+    } catch (e) {}
+    getRecentes().forEach(r => { const v = volById(r.vol); if (v) empurra(v.subject); });
+    return achadas.slice(0, 6);
+  }
+
+  // Paleta VIVA local desta página (Igor, 19:54: "mais colorido alegre,
+  // ta mt sombria") — não altera SUBJ_COLORS/[data-subject] do resto do app.
+  // [fundo, texto] com contraste conferido: cor clara leva tinta, média leva branco.
+  const GESTALT_CORES = {
+    "lingua-portuguesa": ["#00A896", "#17203A"],
+    "lingua-inglesa": ["#38BDF8", "#17203A"],
+    "arte": ["#F4600C", "#17203A"],
+    "historia-da-arte": ["#D81159", "#FFFFFF"],
+    "educacao-fisica": ["#1DB954", "#17203A"],
+    "matematica": ["#2456E6", "#FFFFFF"],
+    "ciencias": ["#00A6C8", "#17203A"],
+    "biologia": ["#6BCB00", "#17203A"],
+    "quimica": ["#A21CAF", "#FFFFFF"],
+    "fisica": ["#2563EB", "#FFFFFF"],
+    "historia": ["#7C3AED", "#FFFFFF"],
+    "geografia": ["#F59E0B", "#17203A"],
+    "filosofia": ["#4A6FA5", "#FFFFFF"],
+    "sociologia": ["#EC4899", "#17203A"],
+    "cultura-popular": ["#F2542D", "#17203A"],
+    "projeto-de-vida": ["#00B37E", "#17203A"],
+    "ensino-religioso": ["#FFC400", "#17203A"]
+  };
+  // Símbolo simples por matéria, mesmo traço (SVG 100x100, stroke 7) ou
+  // glifo tipográfico — identificação direta, sem ilustração.
+  const _svg = inner => `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  const GESTALT_SIMBOLOS = {
+    "lingua-portuguesa": `<span class="gestalt-glifo">Aa</span>`,
+    "lingua-inglesa": `<span class="gestalt-glifo">Hi</span>`,
+    "arte": _svg(`<circle cx="50" cy="50" r="30" fill="currentColor" stroke="none"/>`),
+    "historia-da-arte": _svg(`<path d="M22 86 V48 A28 28 0 0 1 78 48 V86"/><path d="M12 86 H88"/>`),
+    "educacao-fisica": _svg(`<circle cx="50" cy="50" r="30"/><path d="M14 72 A42 42 0 0 0 86 28"/>`),
+    "matematica": `<span class="gestalt-glifo">÷</span>`,
+    "ciencias": _svg(`<path d="M42 14 H58"/><path d="M46 14 V40 L26 78 A8 8 0 0 0 33 88 H67 A8 8 0 0 0 74 78 L54 40 V14"/><circle cx="44" cy="70" r="3" fill="currentColor" stroke="none"/><circle cx="58" cy="60" r="3" fill="currentColor" stroke="none"/>`),
+    "biologia": _svg(`<path d="M78 20 C46 22 24 42 22 76 C56 74 76 52 78 20 Z"/><path d="M26 74 C40 56 56 40 74 26"/>`),
+    "quimica": _svg(`<path d="M50 12 L82 31 V69 L50 88 L18 69 V31 Z"/><circle cx="50" cy="50" r="15"/>`),
+    "fisica": _svg(`<circle cx="50" cy="50" r="7" fill="currentColor" stroke="none"/><ellipse cx="50" cy="50" rx="38" ry="15"/><ellipse cx="50" cy="50" rx="38" ry="15" transform="rotate(60 50 50)"/><ellipse cx="50" cy="50" rx="38" ry="15" transform="rotate(120 50 50)"/>`),
+    "historia": _svg(`<circle cx="50" cy="50" r="36"/><path d="M50 30 V50 L66 60"/>`),
+    "geografia": _svg(`<circle cx="50" cy="50" r="36"/><ellipse cx="50" cy="50" rx="16" ry="36"/><path d="M14 50 H86"/>`),
+    "filosofia": `<span class="gestalt-glifo">?</span>`,
+    "sociologia": _svg(`<circle cx="50" cy="34" r="13"/><path d="M26 86 A24 24 0 0 1 74 86"/><circle cx="18" cy="44" r="9"/><circle cx="82" cy="44" r="9"/>`),
+    "cultura-popular": _svg(`<path d="M50 12 L61 39 L90 40 L67 58 L75 87 L50 70 L25 87 L33 58 L10 40 L39 39 Z"/>`),
+    "projeto-de-vida": _svg(`<circle cx="20" cy="80" r="6" fill="currentColor" stroke="none"/><path d="M20 80 C44 78 40 34 72 26"/><path d="M58 18 L74 25 L66 41"/>`),
+    "ensino-religioso": _svg(`<path d="M24 78 A26 26 0 0 1 76 78"/><path d="M50 22 V34"/><path d="M24 36 L32 44"/><path d="M76 36 L68 44"/><path d="M12 88 H88"/>`)
+  };
+
+  function estanteCard(s, destaque) {
+    const vols = volumesDaMateria(s);
+    const etapas = ["fi", "fii", "em"].filter(l => s.levels.indexOf(l) >= 0);
+    const etapaTxt = etapas.length === 3 ? "Fund. I ao Médio" : etapas.map(l => NIVEL_CURTO[l]).join(" e ");
+    const [fundo, texto] = GESTALT_CORES[s.slug] || ["#2456E6", "#FFFFFF"];
+    return `<article class="estante-card${destaque ? " estante-destaque" : ""}" data-subject="${s.slug}" data-levels="${etapas.join(" ")}" style="--gestalt-fundo:${fundo};--gestalt-texto:${texto}">
+      <span class="gestalt-simbolo" aria-hidden="true">${GESTALT_SIMBOLOS[s.slug] || ""}</span>
+      <span class="gestalt-etapa">${esc(etapaTxt)}</span>
+      <a class="estante-main" href="#/materia/${s.slug}" aria-label="Abrir ${esc(s.name)}: ${s.vols} volumes, ${s.lessons} aulas">
+        <span class="estante-nome">${esc(s.name)}</span>
+        <span class="estante-meta"><b>${s.vols}</b> volumes · <b>${s.lessons}</b> aulas BNCC</span>
+      </a>
+      <div class="estante-anos">
+        <span class="estante-anos-rotulo" id="anos-${s.slug}">Ir direto ao ano</span>
+        <div class="estante-chips" role="group" aria-labelledby="anos-${s.slug}">
+          ${vols.map(v => `<a class="estante-chip" data-level="${v.level}" href="#/volume/${v.id}" aria-label="${esc(s.name)}, ${esc(v.yearLabel)}">${esc(v.yearLabel.replace(" ano", ""))}</a>`).join("")}
+        </div>
+      </div>
+      <a class="estante-abrir" href="#/materia/${s.slug}">Todos os anos <span aria-hidden="true">→</span></a>
+    </article>`;
+  }
+
   function viewMaterias() {
     const subs = subjects();
     const lessons = (D.manifest.volumes || []).reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
-    return `${topbar("materias")}<main class="wrap">
+    const porSlug = {};
+    subs.forEach(s => { porSlug[s.slug] = s; });
+    const areas = ESTANTE_AREAS.map(a => ({
+      nome: a.nome, cor: a.cor,
+      materias: a.slugs.map(slug => porSlug[slug]).filter(Boolean)
+    })).filter(a => a.materias.length);
+    const agrupadas = new Set(areas.flatMap(a => a.materias.map(s => s.slug)));
+    const resto = subs.filter(s => !agrupadas.has(s.slug));
+    if (resto.length) areas.push({ nome: "Outras matérias", cor: "#1649C8", materias: resto });
+    const suas = suasMaterias(subs);
+    const filtros = [["", "Todas"], ["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]];
+    // Sem hero: Igor pediu ir direto para os cards por área. Topo é só
+    // título pequeno + filtro de etapa numa faixa compacta.
+    const suasHTML = suas.length ? `<section class="estante-suas" aria-label="Suas matérias">
+        <h2>Suas matérias</h2>
+        <div class="estante-suas-lista">${suas.map(s => `<a class="estante-sua" data-subject="${s.slug}" href="#/materia/${s.slug}"><span class="estante-ponto" aria-hidden="true"></span>${esc(s.name)}</a>`).join("")}</div>
+      </section>` : "";
+    return `${topbar("materias")}<main class="wrap estante">
       <div class="crumbs"><a href="#/">Início</a> › Matérias</div>
-      <div class="page-head"><h1>Pack de Planejamentos</h1>
-      <p>${subs.length} matérias · ${D.manifest.volumes.length} volumes · ${lessons.toLocaleString('pt-BR')} planejamentos — o acervo completo do Pack, dentro do app. Escolha a matéria e veja todos os anos.</p></div>
-      <div class="grid">${subs.map(s => `<a class="card subject-card" data-subject="${s.slug}" href="#/materia/${s.slug}">
-        <img class="subject-img" src="${subjectImg(s.slug)}" alt="Ilustração de ${esc(s.name)}" loading="lazy">
-        <h3>${esc(s.name)}</h3>
-        <p>${s.levels.map(l => LEVEL_LABEL[l] || l).join(" · ")}</p>
-        <div class="meta"><span><b>${s.vols}</b> volumes</span><span><b>${s.lessons}</b> planejamentos</span></div></a>`).join("")}</div>
+      <header class="estante-topo">
+        <h1>Matérias</h1>
+        <p class="estante-contagem" id="estante-contagem" aria-live="polite">${subs.length} matérias · ${lessons.toLocaleString("pt-BR")} aulas BNCC</p>
+        <div class="estante-filtros" role="group" aria-label="Filtrar matérias por etapa">
+          ${filtros.map(([v, r]) => `<button type="button" class="pq-chip" data-estante-filtro="${v}" aria-pressed="${v === ""}">${r}</button>`).join("")}
+        </div>
+      </header>
+      ${areas.map((a, i) => {
+        const aulas = a.materias.reduce((t, s) => t + s.lessons, 0);
+        return `<section class="estante-area" data-estante-area aria-label="${esc(a.nome)}">
+        <div class="estante-area-cab">
+          <span class="estante-num" style="--area-cor:${a.cor}" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <div class="estante-area-tit">
+            <h2>${esc(a.nome)}</h2>
+            <p>${a.materias.length} ${a.materias.length === 1 ? "matéria" : "matérias"} · ${aulas.toLocaleString("pt-BR")} aulas</p>
+          </div>
+          <span class="estante-regua" style="background:${a.cor}" aria-hidden="true"></span>
+        </div>
+        <div class="estante-grade">${a.materias.map(s => estanteCard(s, a.materias.length === 1)).join("")}</div>
+      </section>${i === 0 ? suasHTML : ""}`;
+      }).join("")}
     </main>${footer()}`;
+  }
+
+  function bindMaterias() {
+    const botoes = document.querySelectorAll("[data-estante-filtro]");
+    const contagem = document.getElementById("estante-contagem");
+    botoes.forEach(b => b.addEventListener("click", () => {
+      const etapa = b.getAttribute("data-estante-filtro");
+      botoes.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      let visiveis = 0;
+      document.querySelectorAll(".estante-card").forEach(card => {
+        const mostra = !etapa || (card.getAttribute("data-levels") || "").split(" ").indexOf(etapa) >= 0;
+        card.hidden = !mostra;
+        if (mostra) visiveis++;
+        card.querySelectorAll(".estante-chip").forEach(chip => {
+          chip.hidden = !!etapa && chip.getAttribute("data-level") !== etapa;
+        });
+      });
+      document.querySelectorAll("[data-estante-area]").forEach(area => {
+        area.hidden = !area.querySelector(".estante-card:not([hidden])");
+      });
+      if (contagem) {
+        contagem.textContent = etapa
+          ? visiveis + (visiveis === 1 ? " matéria" : " matérias") + " no " + (LEVEL_LABEL[etapa] || etapa)
+          : visiveis + " matérias";
+      }
+    }));
   }
 
   function viewMateria(slug) {
@@ -1522,7 +1682,7 @@
     const [r, a, b] = parts;
     if (r === "login") { location.hash = "#/"; return; }
     if (r === "nivel") { app.innerHTML = viewNivel(a); bindChrome(); window.scrollTo(0, 0); return; }
-    if (r === "materias") { app.innerHTML = viewMaterias(); bindChrome(); window.scrollTo(0, 0); return; }
+    if (r === "materias") { app.innerHTML = viewMaterias(); bindMaterias(); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materia") { app.innerHTML = viewMateria(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "prompts") { location.hash = "#/ferramentas?prompt=1"; return; }
     if (r === "ano") { app.innerHTML = viewAno(a, b); bindChrome(); window.scrollTo(0, 0); return; }
