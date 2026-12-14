@@ -240,7 +240,8 @@
     const extras = (D.extras || []).length;
     return `<footer class="footer"><b>Pack Professor Cansado</b> · ${vols.length || 142} volumes · ${(lessons || 3560).toLocaleString('pt-BR')} planejamentos BNCC · ${extras || 16} materiais extras<br>
     Feito para professores — abra, leia, copie e aplique.<br>
-    <a class="footer-blog" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado — dinâmicas, jogos e ferramentas gratuitas ↗</a></footer>`;
+    <a class="footer-blog" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado — dinâmicas, jogos e ferramentas gratuitas ↗</a><br>
+    <a href="#/" id="footer-tour">Como funciona o parque</a> · Precisa de ajuda? <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">Instagram @profcansado</a></footer>`;
   }
   function bindChrome() {
     const f = document.getElementById("top-search");
@@ -249,13 +250,18 @@
       const q = f.q.value.trim();
       if (q) location.hash = "#/busca?q=" + encodeURIComponent(q);
     });
+    const tour = document.getElementById("footer-tour");
+    if (tour) tour.addEventListener("click", function () {
+      try { localStorage.removeItem("pack-onboarding-v1"); } catch (e) {}
+      if ((location.hash || "#/") === "#/") render();
+    });
     const lo = document.getElementById("btn-logout");
     if (lo) lo.addEventListener("click", () => { PackAuth.logout().catch(function () {}).finally(function () { location.hash = "#/login"; render(); }); });
   }
 
   // ---------- telas ----------
   const LOGIN_ERRORS = {
-    invalid: "E-mail ou senha incorretos. Confira e tente de novo.",
+    invalid: "E-mail ou senha incorretos. Se é seu primeiro acesso, você ainda não tem senha: use “Primeiro acesso ou esqueci a senha” logo abaixo.",
     banned: "Este acesso foi bloqueado porque a compra foi reembolsada ou contestada. Se você comprou novamente, fale com o suporte no Instagram @profcansado.",
     network: "Não consegui falar com o servidor de acesso. Confira a conexão e tente de novo.",
     unconfigured: "O acesso por comprador ainda está em configuração. Tente de novo em instantes."
@@ -273,62 +279,115 @@
     return `<div class="login-screen"><div class="login-card">
       <div class="brand-mark">P</div>
       <h1>Pack Professor Cansado</h1>
-      <p>Entre com o e-mail da sua compra para abrir os planejamentos BNCC, os extras e copiar tudo o que precisar.</p>
+      <p>Entre com o e-mail da sua compra para abrir o parque inteiro: planejamentos, dinâmicas, textos para imprimir e ferramentas de sala.</p>
       <ul class="login-facts">
-        <li><b>${(lessons || 3560).toLocaleString('pt-BR')} planejamentos</b> prontos de 50 minutos, do 1º ano ao Ensino Médio</li>
-        <li>Busque por tema, matéria ou código BNCC e abra a aula em segundos</li>
-        <li>Copie a aula completa e o texto pronto para o diário</li>
+        <li><b>${(lessons || 3560).toLocaleString('pt-BR')} planejamentos BNCC</b> prontos de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
+        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 46} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 26} textos de 1 página</b> prontos para imprimir</li>
+        <li>Busque por tema, matéria, código BNCC — ou conte a situação da turma e receba a ideia</li>
       </ul>
+      <div class="login-tabs" role="tablist" aria-label="Como você quer entrar">
+        <button type="button" role="tab" id="tab-primeira" aria-selected="true">Primeira vez aqui</button>
+        <button type="button" role="tab" id="tab-ja" aria-selected="false">Já tenho senha</button>
+      </div>
+      <div class="login-first" id="login-first">
+        <b>Primeira vez aqui?</b> Você ainda não tem senha: informe o <b>mesmo e-mail da compra</b> (Kiwify ou Hotmart) e a gente envia um link para você criar a sua senha. Depois é só entrar.
+      </div>
       ${unconfigured ? `<div class="login-err show">O acesso por comprador ainda está em configuração. Tente de novo em instantes.</div>` : ""}
-      <form id="login-form">
+      <form id="login-form" hidden>
         <label for="login-email">E-mail da compra</label>
         <input id="login-email" type="email" autocomplete="username" placeholder="voce@exemplo.com" required>
         <label for="login-pass">Senha</label>
-        <input id="login-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
-        <div class="login-err" id="login-err">E-mail ou senha incorretos. Confira e tente de novo.</div>
+        <div class="login-pass-wrap">
+          <input id="login-pass" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+          <button type="button" class="login-show" id="login-show" aria-pressed="false" aria-label="Mostrar a senha">Mostrar</button>
+        </div>
+        <div class="login-err" id="login-err" role="alert">E-mail ou senha incorretos. Confira e tente de novo.</div>
         <button class="btn btn-green" type="submit">Entrar na plataforma</button>
       </form>
-      <p class="login-links"><a href="#" id="login-forgot">Primeiro acesso ou esqueci a senha</a></p>
-      <form id="reset-form" class="login-reset" hidden>
+      <form id="reset-form" class="login-reset">
         <label for="reset-email">E-mail da compra</label>
         <input id="reset-email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
-        <div class="login-ok" id="reset-ok">Enviamos um link para criar sua senha. Confira a caixa de entrada (e o spam).</div>
-        <div class="login-err" id="reset-err">Não consegui enviar o link. Confira o e-mail e tente de novo.</div>
-        <button class="btn btn-outline" type="submit">Enviar link para criar a senha</button>
+        <div class="login-ok" id="reset-ok" role="status">Se esse e-mail for o da compra, o link para criar sua senha chega em instantes. Confira a caixa de entrada, o spam e as promoções.</div>
+        <div class="login-err" id="reset-err" role="alert">Não consegui enviar o link. Confira o e-mail e tente de novo.</div>
+        <button class="btn btn-green" type="submit">Enviar link para criar minha senha</button>
       </form>
-      <p class="login-note">Acesso exclusivo para quem adquiriu o Pack. O acesso é pessoal e intransferível.<br>Precisa de ajuda? Fale com o suporte no Instagram @profcansado.</p>
+      <div class="login-help">
+        <b>Comprou e não conseguiu entrar?</b>
+        <ol>
+          <li>Confira se o e-mail é o mesmo da compra na Kiwify ou na Hotmart.</li>
+          <li>Use “Primeiro acesso ou esqueci a senha” e procure o link no spam/promoções.</li>
+          <li>Ainda travado? Chame no Instagram <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">@profcansado</a> contando o e-mail da compra — a gente destrava com você.</li>
+        </ol>
+        <p>Enquanto isso, o <a href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado</a> tem dinâmicas e ferramentas gratuitas. Ainda não comprou? <a href="https://profcansado.github.io/">Conheça o Pack</a>.</p>
+      </div>
+      <p class="login-note">Acesso exclusivo para quem adquiriu o Pack. O acesso é pessoal e intransferível.</p>
     </div></div>`;
   }
   function bindLogin() {
+    const show = document.getElementById("login-show");
+    if (show) show.addEventListener("click", function () {
+      const pass = document.getElementById("login-pass");
+      const mostrar = pass.type === "password";
+      pass.type = mostrar ? "text" : "password";
+      show.textContent = mostrar ? "Ocultar" : "Mostrar";
+      show.setAttribute("aria-pressed", String(mostrar));
+      show.setAttribute("aria-label", mostrar ? "Ocultar a senha" : "Mostrar a senha");
+      pass.focus();
+    });
     const f = document.getElementById("login-form");
     if (f) f.addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = f.querySelector("button[type=submit]");
-      if (btn) btn.disabled = true;
+      const errEl = document.getElementById("login-err");
+      if (errEl) errEl.classList.remove("show");
+      if (btn) { btn.disabled = true; btn.textContent = "Entrando…"; }
       const r = await PackAuth.login(
         document.getElementById("login-email").value,
         document.getElementById("login-pass").value
       );
-      if (btn) btn.disabled = false;
-      if (r.ok) { location.hash = "#/"; render(); }
+      if (btn) { btn.disabled = false; btn.textContent = "Entrar na plataforma"; }
+      if (r.ok) {
+        try { localStorage.setItem("pack-ja-entrou", "1"); } catch (e) {}
+        const destino = sessionStorage.getItem("pack-destino") || "#/";
+        try { sessionStorage.removeItem("pack-destino"); } catch (e) {}
+        location.hash = destino; render();
+      }
       else showLoginError("login-err", r.error);
     });
     const forgot = document.getElementById("login-forgot");
     const resetForm = document.getElementById("reset-form");
-    if (forgot && resetForm) forgot.addEventListener("click", function (e) {
-      e.preventDefault();
-      resetForm.hidden = !resetForm.hidden;
+    const loginForm = document.getElementById("login-form");
+    const tabPrimeira = document.getElementById("tab-primeira");
+    const tabJa = document.getElementById("tab-ja");
+    const firstBox = document.getElementById("login-first");
+    function mostraAba(primeira) {
+      if (resetForm) resetForm.hidden = !primeira;
+      if (loginForm) loginForm.hidden = primeira;
+      if (firstBox) firstBox.hidden = !primeira;
+      if (tabPrimeira) { tabPrimeira.setAttribute("aria-selected", String(primeira)); tabPrimeira.classList.toggle("ativa", primeira); }
+      if (tabJa) { tabJa.setAttribute("aria-selected", String(!primeira)); tabJa.classList.toggle("ativa", !primeira); }
       const email = document.getElementById("login-email");
       const re = document.getElementById("reset-email");
-      if (!resetForm.hidden && email && re && email.value) re.value = email.value;
-      if (!resetForm.hidden && re) re.focus();
+      if (primeira && email && re && email.value && !re.value) re.value = email.value;
+      if (!primeira && email && re && re.value && !email.value) email.value = re.value;
+    }
+    if (tabPrimeira) tabPrimeira.addEventListener("click", function () { mostraAba(true); });
+    if (tabJa) tabJa.addEventListener("click", function () { mostraAba(false); });
+    let jaEntrou = false;
+    try { jaEntrou = localStorage.getItem("pack-ja-entrou") === "1"; } catch (e) {}
+    mostraAba(!jaEntrou);
+    if (forgot) forgot.addEventListener("click", function (e) {
+      e.preventDefault();
+      mostraAba(true);
+      const re = document.getElementById("reset-email");
+      if (re) re.focus();
     });
     if (resetForm) resetForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const btn = resetForm.querySelector("button[type=submit]");
-      if (btn) btn.disabled = true;
+      if (btn) { btn.disabled = true; btn.textContent = "Enviando…"; }
       const r = await PackAuth.requestPasswordReset(document.getElementById("reset-email").value);
-      if (btn) btn.disabled = false;
+      if (btn) { btn.disabled = false; btn.textContent = "Enviar link para criar minha senha"; }
       const okEl = document.getElementById("reset-ok");
       const errEl = document.getElementById("reset-err");
       if (errEl) errEl.classList.remove("show");
@@ -342,7 +401,7 @@
     return `<div class="login-screen"><div class="login-card">
       <div class="brand-mark">P</div>
       <h1>Defina sua nova senha</h1>
-      <p>Você chegou pelo link do e-mail. Crie uma senha só sua para entrar na plataforma.</p>
+      <p>Você chegou pelo link do e-mail. Crie uma senha só sua (mínimo 6 caracteres) para entrar na plataforma.</p>
       <form id="setpass-form">
         <label for="setpass-1">Nova senha</label>
         <input id="setpass-1" type="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required minlength="6">
@@ -352,7 +411,7 @@
         <div class="login-err" id="setpass-mismatch">As senhas não são iguais.</div>
         <button class="btn btn-green" type="submit">Salvar senha e entrar</button>
       </form>
-      <p class="login-note">O acesso é pessoal e intransferível.</p>
+      <p class="login-note">O acesso é pessoal e intransferível.<br>Link expirado ou travou? <a href="#/login">Peça outro link</a> ou chame no Instagram <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">@profcansado</a>.</p>
     </div></div>`;
   }
   function bindSetPassword(tokens) {
@@ -371,9 +430,55 @@
       if (btn) btn.disabled = true;
       const r = await PackAuth.setPasswordWithRecovery(tokens, p1);
       if (btn) btn.disabled = false;
-      if (r.ok) { location.hash = "#/"; render(); }
-      else if (err) err.classList.add("show");
+      if (r.ok) {
+        try { localStorage.setItem("pack-ja-entrou", "1"); } catch (e) {}
+        location.hash = "#/"; render();
+      }
+      else if (err) {
+        err.textContent = r.error === "weak"
+          ? "Essa senha é fraca demais para o servidor — use pelo menos 6 caracteres, misturando letras e números."
+          : r.error === "network"
+            ? "Não consegui falar com o servidor. Confira a conexão e tente de novo — o link continua valendo por alguns minutos."
+            : "Não consegui definir a senha. O link pode ter expirado — peça outro na tela de login.";
+        err.classList.add("show");
+      }
     });
+  }
+
+  // Boas-vindas do primeiro acesso: 3 passos, pulável, some depois
+  // de dispensado (neste aparelho). Reabre pelo rodapé.
+  const LS_ONBOARDING = "pack-onboarding-v1";
+  function onboardingHTML() {
+    let visto = false;
+    try { visto = localStorage.getItem(LS_ONBOARDING) === "visto"; } catch (e) {}
+    if (visto) return "";
+    return `<section class="onboarding" aria-label="Como funciona o parque">
+      <div class="onboarding-head">
+        <h2>Bem-vindo(a) ao parque, professor(a) 🎢</h2>
+        <button type="button" class="onboarding-x" id="onboarding-x" aria-label="Fechar as boas-vindas">✕</button>
+      </div>
+      <p>Você acabou de entrar no Pack. Em menos de 1 minuto dá para sair daqui com a próxima aula pronta:</p>
+      <ol class="onboarding-steps">
+        <li><b>1 · Conte a situação</b><span>Toque num chip logo abaixo — “Turma agitada”, “Sobraram 10 minutos” — e receba uma dinâmica que cabe no seu tempo.</span></li>
+        <li><b>2 · Busque tudo numa caixa só</b><span>Tema, matéria ou código BNCC: a busca encontra planejamento, dinâmica e texto de 1 página juntos.</span></li>
+        <li><b>3 · Copie ou imprima</b><span>Abra a aula, copie o texto pronto do diário, ou imprima um texto da Biblioteca Viva em 1 página A4.</span></li>
+      </ol>
+      <div class="onboarding-actions">
+        <a class="btn btn-green" href="#/dinamicas?situacao=agitada">Começar pela minha situação</a>
+        <button type="button" class="btn btn-outline" id="onboarding-ok">Entendi, explorar o parque</button>
+      </div>
+    </section>`;
+  }
+  function bindOnboarding() {
+    const fechar = function () {
+      try { localStorage.setItem(LS_ONBOARDING, "visto"); } catch (e) {}
+      const el = document.querySelector(".onboarding");
+      if (el) el.remove();
+    };
+    const x = document.getElementById("onboarding-x");
+    const ok = document.getElementById("onboarding-ok");
+    if (x) x.addEventListener("click", fechar);
+    if (ok) ok.addEventListener("click", fechar);
   }
 
   function viewHome() {
@@ -386,6 +491,7 @@
     const subs = subjects();
     const levels = (D.manifest && D.manifest.levels) || [];
     return `${topbar("home")}<main class="wrap">
+      ${onboardingHTML()}
       ${window.PackParque ? PackParque.homeHTML() : ""}
       <div class="hero-stats pq-stats">
           <div><b>${vols.length || 142}</b>volumes</div>
@@ -457,6 +563,7 @@
     </main>${footer()}`;
   }
   function bindHome() {
+    bindOnboarding();
     if (window.PackParque) PackParque.bindHome();
     const f = document.getElementById("hero-search");
     if (f) f.addEventListener("submit", e => {
@@ -959,17 +1066,23 @@
     { area: "Ciências Humanas · Sociologia", q: "Segundo a Constituição Federal de 1988, a educação é:", opts: ["direito de todos e dever do Estado e da família.", "dever exclusivo do Estado, sem participação da família.", "um privilégio de quem tem emprego formal.", "obrigação apenas das famílias.", "um direito restrito às crianças até 12 anos."], answer: 0, why: "É o art. 205 da Constituição: “A educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade”." }
   ];
   function viewEnem() {
-    return `${topbar("enem")}<main class="wrap">
-      <section class="hero">
+    return `${topbar("enem")}<main class="wrap enem-page">
+      <section class="hero enem-hero">
+        <div class="enem-formas" aria-hidden="true">
+          <span class="enem-circ" style="width:130px;height:130px;background:var(--pq-amarelo);right:-36px;top:-48px"></span>
+          <span class="enem-circ" style="width:52px;height:52px;background:var(--pq-azul);right:130px;bottom:-20px"></span>
+          <span class="enem-circ" style="width:28px;height:28px;background:var(--pq-verde);right:72px;top:44px"></span>
+        </div>
         <div class="hero-text">
+        <span class="enem-kicker">Terra do ENEM · reta final</span>
         <h1>ENEM — <em>tudo para o exame</em> num só lugar.</h1>
         <p>Temas de redação, treino, redações nota 1000 de verdade e um simulado interativo para testar o que você já sabe.</p>
-        <div class="quick-chips">
-          <button type="button" class="chip" data-scroll="temas">Temas de redação</button>
-          <button type="button" class="chip" data-scroll="treino">Treino de redação</button>
-          <button type="button" class="chip" data-scroll="nota1000">Redações nota 1000</button>
-          <button type="button" class="chip" data-scroll="simulado">Simulado</button>
-          <button type="button" class="chip" data-scroll="o-que-mais-cai">O que mais cai</button>
+        <div class="quick-chips enem-chips">
+          <button type="button" class="chip enem-chip-azul" data-scroll="temas">Temas de redação</button>
+          <button type="button" class="chip enem-chip-vermelho" data-scroll="treino">Treino de redação</button>
+          <button type="button" class="chip enem-chip-amarelo" data-scroll="nota1000">Redações nota 1000</button>
+          <button type="button" class="chip enem-chip-verde" data-scroll="simulado">Simulado</button>
+          <button type="button" class="chip enem-chip-rosa" data-scroll="o-que-mais-cai">O que mais cai</button>
         </div>
         </div>
       </section>
@@ -1125,8 +1238,8 @@
     return `${topbar()}<main class="wrap"><div class="empty"><h2 style="margin-top:0">Ops, algo falhou</h2>
       <p>${esc(msg)}</p><p><a class="btn btn-green btn-sm" href="#/">Voltar ao início</a></p></div></main>${footer()}`;
   }
-  function viewLoading() {
-    return `${topbar()}<main class="wrap"><div class="empty"><div class="spinner" aria-hidden="true"></div><p>Carregando…</p></div></main>${footer()}`;
+  function viewLoading(msg) {
+    return `${topbar()}<main class="wrap"><div class="empty"><div class="spinner" aria-hidden="true"></div><p>${esc(msg || "Carregando…")}</p></div></main>${footer()}`;
   }
 
   // ---------- roteador ----------
@@ -1141,6 +1254,14 @@
     if (window.PackParque) PackParque.pararFerramentas();
     // Link de recuperação de senha do e-mail: abre a tela de
     // definir nova senha antes de qualquer outra coisa.
+    if (PackAuth.recoveryError && PackAuth.recoveryError()) {
+      try { history.replaceState(null, "", location.pathname + location.search + "#/login"); } catch (e) {}
+      app.innerHTML = viewLogin(); bindLogin();
+      const errEl = document.getElementById("reset-err");
+      if (errEl) { errEl.textContent = "Esse link de acesso expirou ou já foi usado — acontece. Peça outro aqui embaixo com o e-mail da compra e ele chega em instantes."; errEl.classList.add("show"); }
+      const re = document.getElementById("reset-email"); if (re) re.focus();
+      window.scrollTo(0, 0); return;
+    }
     const recovery = PackAuth.recoveryTokens();
     if (recovery) {
       app.innerHTML = viewSetPassword(); bindSetPassword(recovery); window.scrollTo(0, 0); return;
@@ -1148,6 +1269,10 @@
     let logged = PackAuth.isLoggedIn();
     if (!logged) logged = await PackAuth.ensureSession();
     if (!logged) {
+      const pretendido = location.hash || "#/";
+      if (pretendido !== "#/" && pretendido !== "#/login") {
+        try { sessionStorage.setItem("pack-destino", pretendido); } catch (e) {}
+      }
       app.innerHTML = viewLogin(); bindLogin(); window.scrollTo(0, 0); return;
     }
     // Sessão válida no navegador: confere no servidor em segundo
@@ -1203,7 +1328,7 @@
     if (r === "extra") { app.innerHTML = viewExtra(a); bindExtra(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "busca") {
       if (!D.searchIndex) {
-        app.innerHTML = viewLoading(); bindChrome();
+        app.innerHTML = viewLoading("Carregando o índice de busca (3.560 planejamentos) — na primeira vez pode demorar um pouco no 4G. Depois fica rápido."); bindChrome();
         const h0 = location.hash;
         PackData.loadSearch().then(() => { if (location.hash === h0) render(); })
           .catch(() => { if (location.hash === h0) { app.innerHTML = viewError("Não consegui carregar o índice de busca. Confira a conexão e tente de novo."); bindChrome(); } });

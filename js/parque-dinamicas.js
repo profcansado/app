@@ -73,7 +73,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Mapa de uma página com o essencial do conteúdo, feito de memória e conferido depois.",
     passos: ["Tema no centro da folha, de memória, sem consultar o caderno.", "5 minutos para ramificar ideias, exemplos e dúvidas marcadas com '?'.", "Troque com o colega e acrescente o que faltou, com outra cor se tiver.", "Feche recolhendo as dúvidas mais repetidas para a próxima aula."],
     variacao: "Vale como folha de revisão para prova: quem terminou antes faz um segundo mapa de outro tema.",
-    situacoes: ["terminou-antes", "sobrou-tempo", "turma-quieta"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "mapa mental",
     diario: "Elaboração de mapa mental de revisão do conteúdo, com levantamento de dúvidas da turma."
   },
@@ -103,7 +103,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Dois lados defendem posições opostas sobre um tema da matéria, com tempo marcado.",
     passos: ["Divida a turma em defesa, acusação e júri; apresente o caso em 2 minutos.", "8 minutos para cada lado preparar argumentos com base no conteúdo.", "3 minutos de fala por lado, 1 minuto de réplica.", "O júri decide e justifica com argumentos, não com gosto pessoal."],
     variacao: "Quem não quiser falar atua como pesquisador do grupo ou relator do júri.",
-    situacoes: ["sexta-ultima", "sobrou-tempo"],
+    situacoes: ["sexta-ultima"],
     busca: "argumentação",
     diario: "Júri simulado sobre tema do conteúdo, com defesa de posições e decisão justificada."
   },
@@ -118,7 +118,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Você escreve uma resolução com erros plantados e a turma encontra e corrige.",
     passos: ["Escreva no quadro um texto, conta ou esquema com 3 a 5 erros propositais.", "Duplas procuram os erros em 5 minutos, anotando onde estão.", "Corrija coletivamente, um erro por vez, pedindo a justificativa.", "Feche listando os erros que mais aparecem nas provas."],
     variacao: "Alunos que terminarem antes criam uma versão com erros para outra dupla resolver.",
-    situacoes: ["terminou-antes", "sobrou-tempo", "turma-quieta"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "correção",
     diario: "Atividade de identificação e correção de erros em resolução apresentada no quadro."
   },
@@ -193,7 +193,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "A turma ordena acontecimentos ou etapas do conteúdo numa linha desenhada no quadro.",
     passos: ["Desenhe a linha com início e fim marcados.", "Distribua papéis com acontecimentos ou etapas, um por dupla.", "Cada dupla cola ou escreve o seu no ponto que julgar certo.", "Confira a ordem coletivamente e corrija explicando o porquê."],
     variacao: "Sem recorte: dite os itens fora de ordem e a turma numera no caderno antes de montar no quadro.",
-    situacoes: ["sobrou-tempo", "terminou-antes", "sexta-ultima"],
+    situacoes: ["terminou-antes", "sexta-ultima"],
     busca: "linha do tempo",
     diario: "Organização coletiva de acontecimentos do conteúdo em linha do tempo no quadro."
   },
@@ -253,7 +253,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Cada aluno monta a cartela com termos do conteúdo; você sorteia as definições.",
     passos: ["Passe 20 termos no quadro; cada aluno escolhe 9 e monta a cartela 3x3.", "Leia definições ou perguntas, uma por vez, sem dizer o termo.", "Quem tiver o termo marca; linha completa ou cartela cheia avisa.", "Confira as respostas em voz alta antes de validar o bingo."],
     variacao: "Quem terminou a atividade anterior monta as perguntas do bingo para a turma.",
-    situacoes: ["sexta-ultima", "sobrou-tempo", "terminou-antes"],
+    situacoes: ["sexta-ultima", "terminou-antes"],
     busca: "revisão",
     diario: "Bingo de revisão com termos e definições do conteúdo trabalhado."
   },
@@ -268,7 +268,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Forca clássica, mas a palavra é um conceito da matéria e a dica é a definição.",
     passos: ["Escolha um conceito e desenhe os traços no quadro, com a dica da definição.", "Turma sugere letras; acertos entram, erros desenham a forca.", "Ao revelar a palavra, um aluno explica o conceito com as próprias palavras.", "Troque de conceito e, se der, um aluno comanda a próxima rodada."],
     variacao: "Sem desenho de enforcado se preferir: use 6 tentativas marcadas com riscos no canto do quadro.",
-    situacoes: ["sobrou-tempo", "terminou-antes", "sexta-ultima"],
+    situacoes: ["terminou-antes", "sexta-ultima"],
     busca: "conceitos",
     diario: "Jogo de forca com conceitos da matéria e explicação oral dos termos revelados."
   },
@@ -298,7 +298,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "História coletiva em que cada aluno acrescenta uma frase, sem quebrar a anterior.",
     passos: ["Você começa com uma frase ligada ao tema ou a um personagem do conteúdo.", "Na ordem das carteiras, cada um acrescenta uma frase; quem travar passa sem constrangimento.", "Anote as frases-chave no quadro para não perder o fio.", "Feche pedindo um título para a história criada."],
     variacao: "Versão escrita: folha circula pela fileira, cada um escreve uma frase e dobra o papel.",
-    situacoes: ["sobrou-tempo", "sexta-ultima", "turma-quieta", "sem-material"],
+    situacoes: ["sexta-ultima", "turma-quieta", "sem-material"],
     busca: "narrativa",
     diario: "Criação coletiva de história com uma frase por aluno, a partir do tema trabalhado."
   },
@@ -343,7 +343,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Quem já entendeu explica para quem travou, com exemplo próprio e sem dar a resposta pronta.",
     passos: ["Junte duplas misturando quem terminou com quem ainda está na atividade.", "Regra: explicar com um exemplo novo, não ditar a resposta.", "Circule ouvindo as explicações e corrigindo desvios.", "Feche com uma pergunta para quem recebeu a explicação responder sozinho."],
     variacao: "Quem terminou muito antes prepara uma explicação escrita de meia página para usar na revisão da turma.",
-    situacoes: ["turma-quieta", "terminou-antes", "sobrou-tempo"],
+    situacoes: ["turma-quieta", "terminou-antes"],
     busca: "revisão",
     diario: "Explicação entre pares do conteúdo, com acompanhamento e verificação da aprendizagem."
   },
@@ -403,7 +403,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "A turma monta no quadro a sequência de causas e consequências de um fato do conteúdo.",
     passos: ["Escreva o fato central no quadro.", "Pergunte: o que causou isso? Registre as causas à esquerda.", "Pergunte: e isso causou o quê? Registre as consequências à direita.", "Peça que liguem causa e consequência com setas e expliquem uma ligação."],
     variacao: "Duplas montam a cadeia no caderno antes da versão coletiva no quadro.",
-    situacoes: ["sobrou-tempo", "terminou-antes", "turma-quieta"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "causa e efeito",
     diario: "Construção coletiva de cadeia de causas e consequências a partir de fato do conteúdo."
   },
@@ -418,7 +418,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Grupos recebem pontos fictícios e apostam nas ideias ou soluções que defendem.",
     passos: ["Apresente um problema ou tema com várias soluções possíveis.", "Cada grupo recebe 100 pontos fictícios e escolhe onde apostar, justificando.", "Grupos apresentam a aposta em 1 minuto cada.", "Revele a solução mais sustentada pelo conteúdo e discuta as apostas."],
     variacao: "Sem pontos: cada grupo ordena as soluções da melhor para a pior e defende a ordem.",
-    situacoes: ["sexta-ultima", "agitada", "sobrou-tempo"],
+    situacoes: ["sexta-ultima", "agitada"],
     busca: "resolução de problemas",
     diario: "Atividade de escolha e defesa de soluções para problema do conteúdo, em grupos."
   },
@@ -493,7 +493,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Quatro estações com tarefas curtas do conteúdo; os grupos giram a cada 10 minutos.",
     passos: ["Monte 4 estações: questões, esquema, texto curto e problema, uma folha de tarefa em cada.", "Grupos de 4 a 5 giram a cada 10 minutos, levando só o caderno.", "Circule tirando dúvidas sem dar respostas prontas.", "Últimos 10 minutos: correção coletiva do essencial de cada estação."],
     variacao: "Aluno com mobilidade reduzida fica numa estação fixa e os grupos passam por ela; ou as folhas circulam em vez dos alunos.",
-    situacoes: ["sobrou-tempo", "sexta-ultima"],
+    situacoes: ["sexta-ultima"],
     busca: "revisão",
     diario: "Revisão em estações rotativas com tarefas do conteúdo e correção coletiva ao final."
   },
@@ -523,7 +523,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Transformar a explicação da aula em desenho, esquema ou quadrinhos de 3 quadros.",
     passos: ["Peça a ideia central da aula em desenho ou esquema, sem copiar do quadro.", "10 minutos de produção individual.", "Duplas trocam e tentam explicar o desenho do colega.", "Exponha voluntários no quadro ou na parede, sem obrigar ninguém."],
     variacao: "Quem não gosta de desenhar faz esquema com caixas e setas; vale o mesmo.",
-    situacoes: ["terminou-antes", "turma-quieta", "sobrou-tempo"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "esquema",
     diario: "Representação visual do conteúdo da aula em desenho ou esquema, com troca entre duplas."
   },
@@ -553,7 +553,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Explicar um conceito sem usar a palavra principal nem as proibidas do cartão.",
     passos: ["Cartões com um conceito e 3 palavras proibidas ligadas a ele.", "Um aluno explica em até 1 minuto sem usar nenhuma das proibidas.", "A dupla ou a turma adivinha o conceito.", "Quem adivinhar ganha a vez de explicar o próximo cartão."],
     variacao: "Sem cartões prontos: a turma sugere as palavras proibidas na hora, no quadro.",
-    situacoes: ["terminou-antes", "sobrou-tempo", "turma-quieta"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "conceitos",
     diario: "Jogo de explicação de conceitos sem palavras proibidas, em duplas e com a turma."
   },
@@ -568,7 +568,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Grupos recebem começo e fim de uma história ou processo e criam o meio.",
     passos: ["Passe o começo e o fim: de uma história, de um experimento ou de um fato histórico.", "Grupos criam o meio em 10 minutos, por escrito ou em esquema.", "Cada grupo conta sua versão em 2 minutos.", "Compare com o que realmente aconteceu ou com a versão do livro."],
     variacao: "Individual e curto, em 5 linhas, para quem terminou a atividade antes dos outros.",
-    situacoes: ["sobrou-tempo", "terminou-antes", "sexta-ultima"],
+    situacoes: ["terminou-antes", "sexta-ultima"],
     busca: "narrativa",
     diario: "Criação coletiva do trecho intermediário de história ou processo do conteúdo, com comparação final."
   },
@@ -583,7 +583,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Ordenar itens do conteúdo por importância e defender a ordem com critérios.",
     passos: ["Liste 6 a 8 itens do conteúdo no quadro: causas, personagens, invenções, obras.", "Grupos ordenam do mais para o menos importante, definindo o critério antes.", "Cada grupo apresenta a ordem e o critério em 2 minutos.", "Feche mostrando que ranking muda conforme o critério, e isso é o ponto da discussão."],
     variacao: "Individual no caderno, para turma quieta, com socialização só dos primeiros lugares.",
-    situacoes: ["turma-quieta", "sobrou-tempo", "sexta-ultima"],
+    situacoes: ["turma-quieta", "sexta-ultima"],
     busca: "análise",
     diario: "Elaboração de ranking de itens do conteúdo com critérios e justificativas em grupos."
   },
@@ -598,7 +598,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Carta curta para si mesmo sobre o que aprendeu e o que quer lembrar no fim do bimestre.",
     passos: ["Explique que a carta será devolvida no fim do bimestre ou do ano.", "10 minutos de escrita: o que aprendi, onde travei, o que quero melhorar.", "Dobrem, escrevam o nome por fora e entreguem para você guardar.", "Na devolução, cada um lê a própria e escreve 3 linhas sobre o que mudou."],
     variacao: "Sem guardar papéis: carta colada no caderno, para reler na semana de prova.",
-    situacoes: ["sexta-ultima", "sobrou-tempo", "turma-quieta"],
+    situacoes: ["sexta-ultima", "turma-quieta"],
     busca: "escrita",
     diario: "Escrita de carta para si mesmo sobre aprendizagens e metas, para releitura posterior."
   },
@@ -613,7 +613,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Cada aluno monta um caça-palavras com termos da matéria para o colega resolver.",
     passos: ["Passe 8 termos do conteúdo para esconder na grade.", "10 minutos para montar a grade e preencher os espaços vazios com letras.", "Troque com o colega e resolva o caça-palavras recebido.", "Confira juntos os termos que ninguém encontrou."],
     variacao: "Quem terminar rápido monta uma versão maior, com os termos escritos só como definições.",
-    situacoes: ["terminou-antes", "sobrou-tempo", "turma-quieta"],
+    situacoes: ["terminou-antes", "turma-quieta"],
     busca: "vocabulário",
     diario: "Elaboração e resolução de caça-palavras com termos do conteúdo, em troca entre alunos."
   },
@@ -688,7 +688,7 @@ window.PACK_PARQUE.dinamicas = [
     resumo: "Caçar no texto as pistas que respondem a perguntas, sublinhando a evidência.",
     passos: ["Passe 3 perguntas sobre o texto que está sendo trabalhado.", "Alunos procuram e sublinham o trecho que prova cada resposta.", "Confira pedindo a leitura do trecho sublinhado, não só a resposta.", "Feche mostrando como a evidência no texto sustenta a interpretação."],
     variacao: "Sem texto impresso: use o livro didático ou um trecho copiado no quadro.",
-    situacoes: ["turma-quieta", "terminou-antes", "sobrou-tempo"],
+    situacoes: ["turma-quieta", "terminou-antes"],
     busca: "leitura",
     diario: "Leitura orientada com localização de evidências no texto para responder às questões."
   }

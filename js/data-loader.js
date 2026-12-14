@@ -47,7 +47,9 @@ const PackData = (function () {
   }
 
   function loadOne(path) {
-    return serveDataOn() ? loadScriptAuthed(path) : loadScriptUrl(path);
+    // versão no modo público para não misturar app novo com
+    // dado velho em cache; no modo trancado o caminho é o mesmo
+    return serveDataOn() ? loadScriptAuthed(path) : loadScriptUrl(path + "?v=parque3");
   }
 
   return {

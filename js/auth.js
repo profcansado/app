@@ -55,6 +55,7 @@ const PackAuth = (function () {
   // Erro do GoTrue -> código curto para a tela de login.
   function mapError(data) {
     const msg = String((data && (data.msg || data.message || data.error_description || data.error)) || "").toLowerCase();
+    if (msg.indexOf("weak") !== -1 || msg.indexOf("password should") !== -1 || msg.indexOf("at least") !== -1) return "weak";
     if (msg.indexOf("banned") !== -1 || msg.indexOf("banido") !== -1) return "banned";
     if (msg.indexOf("invalid login") !== -1 || msg.indexOf("invalid_grant") !== -1) return "invalid";
     if (msg.indexOf("user not found") !== -1 || msg.indexOf("not found") !== -1) return "invalid";
@@ -194,6 +195,17 @@ const PackAuth = (function () {
         const refresh = params.get("refresh_token") || "";
         if (!access) return null;
         return { access_token: access, refresh_token: refresh, expires_at: Date.now() + 3600 * 1000, user: null };
+      } catch (e) { return null; }
+    },
+
+    // Link expirado/já usado volta com #error=... no hash.
+    recoveryError: function () {
+      try {
+        const hash = String(location.hash || "");
+        if (hash.indexOf("error=") === -1 && hash.indexOf("error_description=") === -1) return null;
+        if (hash.indexOf("access_token=") !== -1) return null;
+        const params = new URLSearchParams(hash.replace(/^#/, ""));
+        return params.get("error_description") || params.get("error") || "link expirado";
       } catch (e) { return null; }
     },
 

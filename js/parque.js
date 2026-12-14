@@ -70,6 +70,25 @@
     if (h < 18) return "Boa tarde, professor(a)";
     return "Boa noite, professor(a)";
   }
+  // Comparativo do medidor de decibéis — mesma escala do blog
+  // (valores típicos em dBA, CDC/NIOSH e OMS).
+  const DB_COMPARATIVOS = [
+    [35, "Isso é o barulho de um sussurro a 1 metro. Silêncio de prova — momento raro, registrem."],
+    [45, "Isso é o barulho de uma biblioteca. Dá para ouvir a página virando."],
+    [55, "Isso é o barulho de uma chuva moderada lá fora. Clima de concentração."],
+    [63, "Isso é o barulho de uma conversa normal, de pertinho. Uma conversa por vez e funciona."],
+    [68, "Isso é o barulho de uma conversa animada, com risadas. A energia subiu — segurem as rédeas."],
+    [73, "A turma está competindo com um aspirador de pó ligado. Spoiler: ninguém ganha essa disputa."],
+    [78, "Isso é o barulho de um restaurante lotado na hora do almoço. Cadê o garçom dessa sala?"],
+    [88, "Isso é o barulho do trânsito pesado — ou de um secador de cabelo no máximo. Para falar, só gritando."],
+    [95, "Isso é o barulho de um cortador de grama — ou de uma motocicleta passando. A aula virou obra."],
+    [105, "Isso é o barulho de um show — ou do trem do metrô chegando. E ninguém pagou ingresso."],
+    [Infinity, "Isso é barulho de obra pesada. Socorro, tímpanos — hora do semáforo vermelho."]
+  ];
+  function comparativoDb(db) {
+    const i = DB_COMPARATIVOS.findIndex(c => db < c[0]);
+    return { indice: i, frase: DB_COMPARATIVOS[i][1] };
+  }
   function dinamicaPorId(id) { return P.dinamicas.find(d => d.id === id); }
   function textoPorId(id) { return P.textos.find(t => t.id === id); }
 
@@ -371,22 +390,36 @@
   }
 
   // ---------- Terra das Dinâmicas ----------
+  // Coleções: trilhas temáticas derivadas do acervo real.
+  const COLECOES = [
+    ["primeira-semana", "Primeira semana", d => ["abertura", "colaboracao"].includes(d.objetivo)],
+    ["pos-recreio", "Pós-recreio", d => (d.situacoes || []).includes("pos-recreio")],
+    ["revisao-sem-prova", "Revisão sem prova", d => ["revisao", "avaliacao"].includes(d.objetivo)],
+    ["fechamento-bimestre", "Fechamento de bimestre", d => d.objetivo === "fechamento"],
+    ["sem-material", "Sem material nenhum", d => d.materiais === "nenhum"],
+    ["dez-minutos", "Sobraram 10 minutos", d => d.tempoMin <= 10]
+  ];
   function filtrarDinamicas(f) {
+    const colecao = COLECOES.find(c => c[0] === f.colecao);
     return P.dinamicas.filter(d =>
+      (!colecao || colecao[2](d)) &&
       (!f.situacao || (d.situacoes || []).includes(f.situacao)) &&
       (f.situacao !== "sobrou-tempo" || d.tempoMin <= 10) &&
       (f.situacao !== "sem-material" || d.materiais === "nenhum") &&
       (!f.tempo || d.tempoMin <= Number(f.tempo)) &&
       (!f.energia || d.energia === f.energia) &&
       (!f.etapa || d.etapas.includes(f.etapa)) &&
+      (!f.material || (f.material === "nenhum" ? d.materiais === "nenhum" : d.materiais !== "nenhum")) &&
       (!f.objetivo || d.objetivo === f.objetivo));
   }
   function viewDinamicas(query) {
     const f = {
       situacao: query.get("situacao") || "", tempo: query.get("tempo") || "",
       energia: query.get("energia") || "", etapa: query.get("etapa") || "",
-      objetivo: query.get("objetivo") || ""
+      objetivo: query.get("objetivo") || "", colecao: query.get("colecao") || "",
+      material: query.get("material") || ""
     };
+    const algumFiltro = f.situacao || f.tempo || f.energia || f.etapa || f.objetivo || f.colecao || f.material;
     const ordemEnergia = { baixa: 0, media: 1, alta: 2 };
     const lista = filtrarDinamicas(f).slice().sort((a,b)=>
       (f.situacao === "agitada" || f.situacao === "pos-recreio"
@@ -404,14 +437,24 @@
     return `<div class="pq">
       <div class="pq-cab"><h1>Terra das <span class="pq-marcado">Dinâmicas</span></h1>
       <p>${P.dinamicas.length} atividades lúdicas com material simples — filtre pela sua situação ou gire a roleta e aplique.</p></div>
+      <div class="pq-filtros pq-colecoes"><span class="pq-rotulo">Coleções</span>
+        ${COLECOES.map(([id, rotulo, pred]) => {
+          const n = P.dinamicas.filter(pred).length;
+          return `<a class="pq-chip pq-chip-colecao" href="#/dinamicas?colecao=${id}" aria-pressed="${f.colecao === id}">${rotulo} <small>(${n})</small></a>`;
+        }).join("")}
+      </div>
       ${grupo("Situação", "situacao", SITUACOES)}
-      ${grupo("Tempo", "tempo", [[10, "Até 10 min"], [20, "Até 20 min"], [50, "Aula inteira"]])}
-      ${grupo("Energia", "energia", [["baixa", "Baixa"], ["media", "Média"], ["alta", "Alta"]])}
       ${grupo("Etapa", "etapa", [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
-      ${grupo("Objetivo", "objetivo", Object.entries(OBJETIVO))}
-      <p class="pq-contagem">${lista.length} de ${P.dinamicas.length} dinâmica(s)${(f.situacao||f.tempo||f.energia||f.etapa||f.objetivo)?" para esse filtro":" — das mais rápidas para as mais longas"}
+      <details class="pq-mais-filtros" ${(f.tempo || f.energia || f.objetivo || f.material) ? "open" : ""}>
+        <summary>Mais filtros — tempo, energia, material e objetivo</summary>
+        ${grupo("Tempo", "tempo", [[10, "Até 10 min"], [20, "Até 20 min"], [50, "Aula inteira"]])}
+        ${grupo("Energia", "energia", [["baixa", "Baixa"], ["media", "Média"], ["alta", "Alta"]])}
+        ${grupo("Material", "material", [["nenhum", "Nenhum"], ["simples", "Material simples da sala"]])}
+        ${grupo("Objetivo", "objetivo", Object.entries(OBJETIVO))}
+      </details>
+      <p class="pq-contagem">${lista.length} de ${P.dinamicas.length} dinâmica(s)${algumFiltro?" para esse filtro":" — das mais rápidas para as mais longas"}
         <button class="pq-btn pq-btn-sm pq-btn-vermelho" id="pq-roleta" style="margin-left:10px" ${lista.length?"":"disabled"}>Roleta: surpreenda-me</button>
-        ${(f.situacao || f.tempo || f.energia || f.etapa || f.objetivo) ? `<a class="pq-btn pq-btn-sm" href="#/dinamicas" style="margin-left:6px">Limpar filtros</a>` : ""}
+        ${algumFiltro ? `<a class="pq-btn pq-btn-sm" href="#/dinamicas" style="margin-left:6px">Limpar filtros</a>` : ""}
       </p>
       ${lista.length
         ? `<div class="pq-grade">${lista.map(cardDinamica).join("")}</div>`
@@ -420,7 +463,7 @@
   }
   function bindDinamicas(query) {
     const atual = {};
-    ["situacao", "tempo", "energia", "etapa", "objetivo"].forEach(k => {
+    ["situacao", "tempo", "energia", "etapa", "objetivo", "colecao", "material"].forEach(k => {
       const v = query.get(k); if (v) atual[k] = v;
     });
     document.querySelectorAll("[data-pq-filtro]").forEach(b => b.addEventListener("click", () => {
@@ -435,8 +478,14 @@
       const cards = Array.from(document.querySelectorAll(".pq-card[data-din]"));
       if (!cards.length) return;
       cards.forEach(c => c.classList.remove("pq-sorteada"));
+      const recentesRoleta = lsGet("pq-roleta-recentes");
+      const candidatas = cards.filter(c => !recentesRoleta.includes(c.dataset.din));
+      const pool = candidatas.length ? candidatas : cards;
+      const escolhe = () => pool[Math.floor(Math.random() * pool.length)];
+      const guardaRoleta = id => lsSet("pq-roleta-recentes", [id].concat(recentesRoleta.filter(x => x !== id)).slice(0, Math.min(12, Math.max(0, cards.length - 1))));
       if (reduzMovimento()) {
-        const c = cards[Math.floor(Math.random() * cards.length)];
+        const c = escolhe();
+        guardaRoleta(c.dataset.din);
         c.classList.add("pq-sorteada");
         c.scrollIntoView({ block: "center" });
         const det = c.querySelector("details"); if (det) det.open = true;
@@ -448,9 +497,10 @@
       const total = 10 + Math.floor(Math.random() * 8);
       const gira = setInterval(() => {
         cards.forEach(c => c.classList.remove("pq-sorteada"));
-        const c = cards[Math.floor(Math.random() * cards.length)];
+        const c = escolhe();
         c.classList.add("pq-sorteada");
         if (++voltas >= total) {
+          guardaRoleta(c.dataset.din);
           clearInterval(gira); if (roletaTimer === gira) roletaTimer = null;
           registraRecente("dinamica", c.dataset.din);
           c.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -625,10 +675,11 @@
           </div>
           <div class="pq-semaforo-msg" id="pq-semaforo-msg">Pode conversar com o colega</div>
           <div class="pq-db-num" id="pq-db-num" hidden>— dB</div>
+          <p class="pq-db-comp" id="pq-db-comp" aria-live="polite">Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?</p>
           <div class="pq-acoes" style="justify-content:center">
             <button class="pq-btn pq-btn-azul" id="pq-db-toggle">Medir com o microfone</button>
           </div>
-          <p class="pq-painel-sub" id="pq-db-nota" style="text-align:center;margin-top:8px">O medidor é aproximado e nada é gravado nem enviado.</p>
+          <p class="pq-painel-sub" id="pq-db-nota" style="text-align:center;margin-top:8px">Medição <b>aproximada</b>, feita neste aparelho: nada é gravado nem enviado, e não é instrumento calibrado. Para comparar: ~40 dB biblioteca · ~60 dB conversa normal · ~70 dB aspirador de pó · ~80–85 dB trânsito pesado. A escala é logarítmica: +10 dB ≈ o dobro do barulho percebido. Valores típicos em dBA (CDC/NIOSH e OMS) — <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">fonte</a>.</p>
         </section>
 
         <section class="pq-painel pq-ferramenta" aria-label="Formador de grupos">
@@ -771,6 +822,8 @@
     // medidor de barulho (microfone, aproximado, sem gravar)
     const dbBtn = document.getElementById("pq-db-toggle");
     const dbNum = document.getElementById("pq-db-num");
+    const dbComp = document.getElementById("pq-db-comp");
+    let dbFaixaComp = -1;
     function pararMedidor() {
       dbToken++;
       if (dbAnim) { cancelAnimationFrame(dbAnim); dbAnim = null; }
@@ -782,6 +835,8 @@
         pararMedidor();
         dbBtn.textContent = "Medir com o microfone";
         dbNum.hidden = true;
+        dbFaixaComp = -1;
+        if (dbComp) dbComp.textContent = "Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?";
         return;
       }
       const meuToken = ++dbToken;
@@ -791,7 +846,9 @@
       }
       let stream;
       try {
-        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: {
+          echoCancellation: false, noiseSuppression: false, autoGainControl: false
+        } });
       } catch (e) {
         toast("Microfone não liberado — confira a permissão do navegador ou use o semáforo manual.");
         return;
@@ -809,15 +866,21 @@
       analisador.fftSize = 2048;
       fonte.connect(analisador);
       const dados = new Float32Array(analisador.fftSize);
+      let dbSuave = null;
       const mede = () => {
         if (!dbStream) return;
         analisador.getFloatTimeDomainData(dados);
         let soma = 0;
         for (let i = 0; i < dados.length; i++) soma += dados[i] * dados[i];
         const rms = Math.sqrt(soma / dados.length);
-        const db = Math.max(30, Math.min(100, Math.round(20 * Math.log10(rms || 0.0001) + 100)));
-        dbNum.textContent = db + " dB";
-        const cor = db < 60 ? "verde" : db < 75 ? "amarela" : "vermelha";
+        // calibração +90: a mesma do medidor do blog
+        const bruto = Math.max(30, Math.min(100, 20 * Math.log10(rms || 0.0001) + 90));
+        dbSuave = dbSuave == null ? bruto : dbSuave * 0.82 + bruto * 0.18;
+        const db = Math.round(dbSuave);
+        dbNum.textContent = "~" + db + " dB";
+        const comp = comparativoDb(db);
+        if (dbComp && comp.indice !== dbFaixaComp) { dbFaixaComp = comp.indice; dbComp.textContent = comp.frase; }
+        const cor = db < 55 ? "verde" : db < 70 ? "amarela" : "vermelha";
         document.querySelectorAll("[data-pq-luz]").forEach(x => {
           x.classList.toggle("acesa", x.dataset.pqLuz === cor);
           x.setAttribute("aria-pressed", x.dataset.pqLuz === cor);
@@ -859,6 +922,6 @@
     viewBiblioteca, bindBiblioteca,
     viewTexto, bindTexto,
     viewFerramentas, bindFerramentas,
-    pararFerramentas, buscarParque, sugestoesBusca
+    pararFerramentas, buscarParque, sugestoesBusca, comparativoDb
   };
 })();
