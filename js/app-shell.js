@@ -305,6 +305,7 @@
         corpo.innerHTML =
           (v.cor ? `<div class="projetor-luz" style="background:${esc(v.cor)}" aria-hidden="true"></div>` : "") +
           (v.grande ? `<div class="projetor-grande">${esc(v.grande)}</div>` : "") +
+          (v.reguaDb != null ? `<div class="projetor-regua" aria-hidden="true"><span style="left:${Math.max(0, Math.min(100, (v.reguaDb - 30) / 70 * 100))}%"></span></div>` : "") +
           (v.legenda ? `<div class="projetor-legenda">${esc(v.legenda)}</div>` : "");
         return;
       }

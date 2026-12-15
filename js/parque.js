@@ -95,7 +95,7 @@
     [88, "Isso é o barulho do trânsito pesado — ou de um secador de cabelo no máximo. Para falar, só gritando."],
     [95, "Isso é o barulho de um cortador de grama — ou de uma motocicleta passando. A aula virou obra."],
     [105, "Isso é o barulho de um show — ou do trem do metrô chegando. E ninguém pagou ingresso."],
-    [Infinity, "Isso é barulho de obra pesada. Socorro, tímpanos — hora do semáforo vermelho."]
+    [Infinity, "Isso é barulho de obra pesada. Socorro, tímpanos — hora de baixar o volume."]
   ];
   function comparativoDb(db) {
     const i = DB_COMPARATIVOS.findIndex(c => db < c[0]);
@@ -247,7 +247,7 @@
   function cardDinamica(d) {
     const completa = d.titulo + "\n" + d.resumo + "\n\nMateriais: " + d.materiais +
       "\n\nPasso a passo:\n" + d.passos.map((p, i) => (i + 1) + ". " + p).join("\n") +
-      "\n\nVariação: " + d.variacao;
+      "\n\nVariação: " + d.variacao + (d.fonte ? "\n\nFonte: improwiki — " + d.fonte : "");
     return `<article class="pq-card" id="din-${esc(d.id)}" data-din="${esc(d.id)}">
       ${tagsDinamica(d)}
       <h3>${esc(d.titulo)}</h3>
@@ -257,6 +257,7 @@
         <summary>Passo a passo</summary>
         <ol>${d.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>
         <p class="pq-variacao"><b>Variação:</b> ${esc(d.variacao)}</p>
+        ${d.fonte ? `<p class="pq-fonte" style="font-size:.82em;opacity:.75;margin-top:6px">Inspirado em jogo clássico de improviso — <a href="${esc(d.fonte)}" target="_blank" rel="noopener">fonte: improwiki</a></p>` : ""}
       </details>
       <div class="pq-acoes">
         <a class="pq-btn pq-btn-sm pq-btn-azul" href="#/busca?q=${encodeURIComponent(d.busca)}">Planejamento relacionado</a>
@@ -912,21 +913,26 @@
           </div>
         </section>
 
-        <section class="pq-painel pq-ferramenta" aria-label="Semáforo de barulho">
-          <h2>Semáforo de barulho</h2><p class="pq-painel-sub">Toque na cor combinada com a turma — ou ligue o medidor do microfone.</p>
-          <div class="pq-semaforo">
-            <button class="pq-luz pq-luz-verde acesa" data-pq-luz="verde" aria-pressed="true" aria-label="Verde: pode conversar"></button>
-            <button class="pq-luz pq-luz-amarela" data-pq-luz="amarela" aria-pressed="false" aria-label="Amarelo: voz baixa"></button>
-            <button class="pq-luz pq-luz-vermelha" data-pq-luz="vermelha" aria-pressed="false" aria-label="Vermelho: silêncio"></button>
-          </div>
-          <div class="pq-semaforo-msg" id="pq-semaforo-msg">Pode conversar com o colega</div>
-          <div class="pq-db-num" id="pq-db-num" hidden>— dB</div>
+        <section class="pq-painel pq-ferramenta" aria-label="Medidor de Barulho">
+          <h2>Medidor de Barulho</h2><p class="pq-painel-sub">Ligue o microfone e mostre pra turma, em decibéis, o tamanho do barulho da sala.</p>
+          <div class="pq-db-num" id="pq-db-num" aria-hidden="true"><span class="pq-db-traco">—</span><small> dB</small></div>
           <p class="pq-db-comp" id="pq-db-comp" aria-live="polite">Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?</p>
+          <div class="pq-db-regua" aria-hidden="true">
+            <span class="pq-db-pin" id="pq-db-pin" hidden></span>
+          </div>
+          <div class="pq-db-marcas" aria-hidden="true">
+            <span>📚 Biblioteca<b>~40 dB</b></span>
+            <span>💬 Conversa<b>~60 dB</b></span>
+            <span>🚗 Trânsito<b>~85 dB</b></span>
+          </div>
           <div class="pq-acoes" style="justify-content:center">
-            <button class="pq-btn pq-btn-azul" id="pq-db-toggle">Medir com o microfone</button>
+            <button class="pq-btn pq-btn-azul" id="pq-db-toggle">🎙 Medir com o microfone</button>
             <button class="pq-btn btn-projetor" id="pq-projetor-db">⛶ Projetor</button>
           </div>
-          <p class="pq-painel-sub" id="pq-db-nota" style="text-align:center;margin-top:8px">Medição <b>aproximada</b>, feita neste aparelho: nada é gravado nem enviado, e não é instrumento calibrado. Para comparar: ~40 dB biblioteca · ~60 dB conversa normal · ~70 dB aspirador de pó · ~80–85 dB trânsito pesado. A escala é logarítmica: +10 dB ≈ o dobro do barulho percebido. Valores típicos em dBA (CDC/NIOSH e OMS) — <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">fonte</a>.</p>
+          <details class="pq-db-nota">
+            <summary>Como funciona a medição</summary>
+            <p>Medição <b>aproximada</b>, feita neste aparelho: nada é gravado nem enviado, e não é instrumento calibrado. Para comparar: ~40 dB biblioteca · ~60 dB conversa normal · ~70 dB aspirador de pó · ~80–85 dB trânsito pesado. A escala é logarítmica: +10 dB ≈ o dobro do barulho percebido. Valores típicos em dBA (CDC/NIOSH e OMS) — <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">fonte</a>.</p>
+          </details>
         </section>
 
         <section class="pq-painel pq-ferramenta" aria-label="Formador de grupos">
@@ -1054,23 +1060,31 @@
       sorteioTimer = gira;
     });
 
-    // semáforo manual
-    const msgs = {
-      verde: "Pode conversar com o colega",
-      amarela: "Voz baixa, só com o grupo",
-      vermelha: "Silêncio — concentração total"
-    };
-    document.querySelectorAll("[data-pq-luz]").forEach(b => b.addEventListener("click", () => {
-      document.querySelectorAll("[data-pq-luz]").forEach(x => { x.classList.remove("acesa"); x.setAttribute("aria-pressed","false"); });
-      b.classList.add("acesa"); b.setAttribute("aria-pressed","true");
-      document.getElementById("pq-semaforo-msg").textContent = msgs[b.dataset.pqLuz];
-    }));
-
     // medidor de barulho (microfone, aproximado, sem gravar)
     const dbBtn = document.getElementById("pq-db-toggle");
     const dbNum = document.getElementById("pq-db-num");
     const dbComp = document.getElementById("pq-db-comp");
+    const dbPin = document.getElementById("pq-db-pin");
     let dbFaixaComp = -1;
+    let dbAtual = null;
+    // régua de 30 a 100 dB: pin e cor do número seguem a faixa
+    function pintarDb(db) {
+      dbAtual = db;
+      if (!dbNum) return;
+      if (db == null) {
+        dbNum.innerHTML = '<span class="pq-db-traco">—</span><small> dB</small>';
+        dbNum.className = "pq-db-num";
+        if (dbPin) dbPin.hidden = true;
+        return;
+      }
+      const faixa = db < 55 ? "verde" : db < 70 ? "amarela" : "vermelha";
+      dbNum.innerHTML = "~" + db + "<small> dB</small>";
+      dbNum.className = "pq-db-num faixa-" + faixa;
+      if (dbPin) {
+        dbPin.hidden = false;
+        dbPin.style.left = Math.max(0, Math.min(100, (db - 30) / 70 * 100)) + "%";
+      }
+    }
     function pararMedidor() {
       dbToken++;
       if (dbAnim) { cancelAnimationFrame(dbAnim); dbAnim = null; }
@@ -1080,15 +1094,15 @@
     if (dbBtn) dbBtn.addEventListener("click", async () => {
       if (dbStream) {
         pararMedidor();
-        dbBtn.textContent = "Medir com o microfone";
-        dbNum.hidden = true;
+        dbBtn.textContent = "🎙 Medir com o microfone";
+        pintarDb(null);
         dbFaixaComp = -1;
         if (dbComp) dbComp.textContent = "Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?";
         return;
       }
       const meuToken = ++dbToken;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        toast("Este aparelho/navegador não libera o microfone aqui — use o semáforo manual tocando nas cores.");
+        toast("Este aparelho/navegador não libera o microfone aqui.");
         return;
       }
       let stream;
@@ -1097,15 +1111,14 @@
           echoCancellation: false, noiseSuppression: false, autoGainControl: false
         } });
       } catch (e) {
-        toast("Microfone não liberado — confira a permissão do navegador ou use o semáforo manual.");
+        toast("Microfone não liberado — confira a permissão do navegador.");
         return;
       }
       if (meuToken !== dbToken || !document.getElementById("pq-db-toggle")) {
         stream.getTracks().forEach(t => t.stop()); return;
       }
       dbStream = stream;
-      dbBtn.textContent = "Parar o medidor";
-      dbNum.hidden = false;
+      dbBtn.textContent = "⏹ Parar o medidor";
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       dbCtx = ctx;
       const fonte = ctx.createMediaStreamSource(dbStream);
@@ -1124,23 +1137,16 @@
         const bruto = Math.max(30, Math.min(100, 20 * Math.log10(rms || 0.0001) + 90));
         dbSuave = dbSuave == null ? bruto : dbSuave * 0.82 + bruto * 0.18;
         const db = Math.round(dbSuave);
-        dbNum.textContent = "~" + db + " dB";
+        pintarDb(db);
         const comp = comparativoDb(db);
         if (dbComp && comp.indice !== dbFaixaComp) { dbFaixaComp = comp.indice; dbComp.textContent = comp.frase; }
-        const cor = db < 55 ? "verde" : db < 70 ? "amarela" : "vermelha";
-        document.querySelectorAll("[data-pq-luz]").forEach(x => {
-          x.classList.toggle("acesa", x.dataset.pqLuz === cor);
-          x.setAttribute("aria-pressed", x.dataset.pqLuz === cor);
-        });
-        const msgEl = document.getElementById("pq-semaforo-msg");
-        if (!msgEl || !dbNum.isConnected) return;
-        msgEl.textContent = msgs[cor];
+        if (!dbNum.isConnected) return;
         dbAnim = requestAnimationFrame(mede);
       };
       mede();
     });
 
-    // modo projetor ao vivo: cronômetro e semáforo/medidor gigantes
+    // modo projetor ao vivo: cronômetro e medidor gigantes
     const projTimer = document.getElementById("pq-projetor-timer");
     if (projTimer) projTimer.addEventListener("click", () => {
       if (!window.AppPC) return;
@@ -1154,16 +1160,16 @@
     if (projDb) projDb.addEventListener("click", () => {
       if (!window.AppPC) return;
       const cores = { verde: "#159A6C", amarela: "#FFC400", vermelha: "#E63B2E" };
-      AppPC.abrirProjetor({ kicker: "Semáforo de barulho", titulo: "Semáforo de barulho", aoVivo: () => {
-        const acesa = document.querySelector("[data-pq-luz].acesa");
-        const cor = acesa ? acesa.getAttribute("data-pq-luz") : "verde";
-        const msg = document.getElementById("pq-semaforo-msg");
-        const db = document.getElementById("pq-db-num");
-        const medindo = db && !db.hidden;
+      AppPC.abrirProjetor({ kicker: "Medidor de Barulho", titulo: "Medidor de Barulho", aoVivo: () => {
+        const comp = document.getElementById("pq-db-comp");
+        const medindo = dbAtual != null;
+        const cor = !medindo ? "verde" : dbAtual < 55 ? "verde" : dbAtual < 70 ? "amarela" : "vermelha";
         return {
-          cor: cores[cor] || cores.verde,
-          grande: medindo ? db.textContent : "",
-          legenda: (msg ? msg.textContent : "") + (medindo ? "" : " — ligue o medidor para ver os decibéis aqui")
+          cor: cores[cor],
+          grande: medindo ? "~" + dbAtual + " dB" : "— dB",
+          legenda: medindo && comp ? comp.textContent
+            : "Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?",
+          reguaDb: medindo ? dbAtual : null
         };
       }});
     });

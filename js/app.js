@@ -329,7 +329,7 @@
       <p>Entre com o e-mail da sua compra para abrir o app inteiro: o Pack de Planejamentos completo — e muito mais: dinâmicas, textos para imprimir, ferramentas de sala e ENEM.</p>
       <ul class="login-facts">
         <li><b>O Pack de Planejamentos completo: ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC</b> prontas de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
-        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 208} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 94} textos para imprimir</b>, incluindo leituras ilustradas de arte e patrimônio regional</li>
+        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 244} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 94} textos para imprimir</b>, incluindo leituras ilustradas de arte e patrimônio regional</li>
         <li>Busque por tema, matéria, código BNCC — ou conte a situação da turma e receba a ideia</li>
       </ul>
       <div class="login-tabs" role="tablist" aria-label="Como você quer entrar">
