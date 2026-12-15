@@ -319,7 +319,7 @@
         <span class="pq-circ" style="width:30px;height:30px;background:var(--pq-verde);right:64px;top:38px"></span>
       </div>
       <span class="pq-saudacao">${saudacao()} · Hoje na sua sala</span>
-      <h1>Nunca falte <span class="pq-marcado">ideia boa</span> na sua <span class="pq-azul">aula</span>.</h1>
+      <h1>Entre na sala com a <span class="pq-marcado">aula</span> <span class="pq-azul">pronta</span>.</h1>
       <p class="pq-sub">Busque pelo tema — ou só escolha a <b>matéria</b> e o <b>ano</b> da sua turma. Eu te entrego planejamento, dinâmica e texto para imprimir.</p>
       <form class="pq-busca-form" id="hero-search" role="search">
         <div class="pq-busca">
