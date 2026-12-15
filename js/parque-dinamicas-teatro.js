@@ -1,5 +1,5 @@
 // Jogos teatrais de improvisação — App Professor Cansado (2026-12-15)
-// Primeira leva curada de 36 jogos clássicos de improviso, adaptados para
+// Duas levas curadas de 36 jogos clássicos de improviso cada (72 no total), adaptados para
 // sala de aula de escola pública brasileira (turma de 30-40, com carteiras).
 // Textos escritos para o app, com palavras próprias; a inspiração e a
 // referência de cada jogo estão no campo fonte (improwiki, pt-BR).
@@ -1715,6 +1715,1720 @@ window.PACK_PARQUE.dinamicas.push(
     "EF15AR20",
     "EF15AR21",
     "EF69AR27"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+}
+);
+
+// Segunda leva (2026-12-15): mais 36 jogos — voz, palavras, entrevistas,
+// restrições, narrador, mímica em grupo, confiança segura e formato curto.
+window.PACK_PARQUE.dinamicas.push(
+{
+  "id": "teatro-aquecimento-vocal",
+  "titulo": "Aquecimento vocal",
+  "objetivo": "abertura",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 8,
+  "energia": "baixa",
+  "materiais": "nenhum",
+  "resumo": "Respiração, cantarolar e uma canção conhecida em tons diferentes para acordar a voz sem forçar.",
+  "passos": [
+    "Turma em pé atrás das carteiras ou em roda, ombros soltos e pés firmes no chão.",
+    "Inspirem pelo nariz contando até 4 e soltem o ar em som de 'sss' até esvaziar, três vezes.",
+    "Cantarolem de boca fechada uma nota confortável, subindo e descendo um pouquinho, sem apertar a garganta.",
+    "Cantem juntos uma cantiga que todos conhecem, primeiro grave, depois média, depois aguda, sempre em volume de conversa."
+  ],
+  "variacao": "Quem não quer cantar acompanha com respiração e palmas suaves, ou marca o ritmo com o pé. Variação: sustentem uma nota longa e ouçam a sala virar um coro só.",
+  "situacoes": [
+    "comeco-aula",
+    "turma-quieta",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro aquecimento voz respiração canto coral",
+  "diario": "Jogo teatral de improvisação “Aquecimento vocal” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki/aquecimento-vocal"
+},
+{
+  "id": "teatro-canto-de-vogais",
+  "titulo": "Canto de vogais",
+  "objetivo": "abertura",
+  "etapas": [
+    "fi",
+    "fii"
+  ],
+  "tempoMin": 8,
+  "energia": "baixa",
+  "materiais": "nenhum",
+  "resumo": "A turma canta as vogais em roda, mudando altura e volume, como um instrumento coletivo.",
+  "passos": [
+    "Formem uma roda ou fiquem em pé atrás das carteiras, olhando para o centro da sala.",
+    "Você canta 'i' numa nota confortável e a turma repete, sustentando o som por uma respiração inteira.",
+    "Sigam a sequência i, e, a, o, u, abrindo a boca um pouco mais a cada vogal.",
+    "Repita a sequência subindo ou descendo a nota, e termine em volume bem baixinho, quase sussurro cantado."
+  ],
+  "variacao": "Quem prefere não cantar faz a vogal só com a boca, sem som, ou conduz a sequência apontando as letras no quadro. Variação: cada fileira fica com uma vogal e você rege a entrada de cada uma.",
+  "situacoes": [
+    "comeco-aula",
+    "turma-quieta",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro vogais voz canto aquecimento respiração",
+  "diario": "Jogo teatral de improvisação “Canto de vogais” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-revista-final",
+  "titulo": "Revista final da aula",
+  "objetivo": "fechamento",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "A turma fecha a aula cantando ou rimando os melhores momentos do dia, como número final de espetáculo.",
+  "passos": [
+    "Sentados em U ou em roda, recolha da turma três momentos marcantes da aula de hoje.",
+    "Em grupos de 4 ou 5, cada grupo transforma um momento em dois versos rimados ou falados no ritmo de palmas.",
+    "Os grupos apresentam em sequência, e a turma inteira repete um refrão curto combinado, por exemplo o título da aula.",
+    "Feche com uma salva de palmas e uma frase sua ligando o refrão ao conteúdo da próxima aula."
+  ],
+  "variacao": "Quem não quer cantar rima falando, bate o ritmo ou escreve os versos do grupo. Variação: sem rima, cada grupo apresenta o momento em uma frase teatral, com gesto combinado.",
+  "situacoes": [
+    "sexta-ultima",
+    "sobrou-tempo",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro fechamento revista rima canto resumo aula",
+  "diario": "Jogo teatral de improvisação “Revista final da aula” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-faco-a-mala",
+  "titulo": "Faço a mala",
+  "objetivo": "foco",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Jogo de memória em roda: cada um repete tudo que já entrou na mala imaginária e acrescenta um item.",
+  "passos": [
+    "Turma sentada em roda ou nas carteiras em U; combine um destino divertido para a viagem.",
+    "O primeiro diz: 'Faço a mala e levo...' e completa com um objeto, fazendo o gesto de guardá-lo.",
+    "O próximo repete a frase com o objeto anterior, na ordem, e acrescenta o seu, também com gesto.",
+    "A roda continua até a mala ficar cheia; se alguém esquecer, a turma ajuda com o gesto, sem eliminar ninguém."
+  ],
+  "variacao": "Quem trava recebe a ajuda da roda e segue no jogo; quem prefere pode ser o 'conferente da mala', repetindo a lista no quadro. Variação: só objetos que começam com a mesma letra, ou só coisas absurdas para levar à Lua.",
+  "situacoes": [
+    "sobrou-tempo",
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro memória mala lista repetição atenção",
+  "diario": "Jogo teatral de improvisação “Faço a mala” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-caminhar-velocidades",
+  "titulo": "Caminhar em velocidades",
+  "objetivo": "energia",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 8,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "A turma caminha pela sala em velocidades de 1 a 5, congelando e retomando ao comando.",
+  "passos": [
+    "Carteiras encostadas nas paredes para liberar o meio da sala; combinem andar sem encostar em ninguém.",
+    "Você anuncia a velocidade 1, bem lenta, e a turma caminha ocupando todos os espaços vazios.",
+    "Suba e desça os números sem avisar a ordem: 3, 5, 2, 4, 1, sempre com passos curtos na velocidade alta.",
+    "Ao comando 'congela', todos param na pose em que estão; depois retomam na velocidade anunciada."
+  ],
+  "variacao": "Quem não pode ou não quer caminhar comanda os números, ou faz as velocidades sentado, movendo braços e tronco. Variação: cada velocidade ganha um personagem, do robô enferrujado ao entregador atrasado.",
+  "situacoes": [
+    "pos-recreio",
+    "agitada",
+    "comeco-aula",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro caminhada velocidade corpo movimento aquecimento",
+  "diario": "Jogo teatral de improvisação “Caminhar em velocidades” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-nomes-com-o-corpo",
+  "titulo": "Escrever nomes com o corpo",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fi",
+    "fii"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Cada aluno escreve o próprio nome no ar com cotovelo, joelho, nariz ou ombro, e a turma lê.",
+  "passos": [
+    "Em pé atrás das carteiras, com espaço para abrir os braços sem acertar o colega.",
+    "Você demonstra escrevendo seu nome no ar com o cotovelo, bem grande e devagar.",
+    "Todos escrevem o próprio nome ao mesmo tempo, primeiro com a mão, depois com o cotovelo e por fim com o joelho ou o ombro.",
+    "Em duplas, um escreve e o outro lê as letras em voz alta; depois trocam."
+  ],
+  "variacao": "Quem prefere escreve só a inicial, ou desenha o nome no ar com um dedo sentado. Variação: escrevam palavras do conteúdo da aula e a dupla adivinha qual é.",
+  "situacoes": [
+    "comeco-aula",
+    "pos-recreio",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro nome corpo letras movimento apresentação",
+  "diario": "Jogo teatral de improvisação “Escrever nomes com o corpo” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-casa-habitante-inundacao",
+  "titulo": "Casa, habitante, inundação",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "Trios formam casinhas com o corpo e trocam de lugar ao comando, sem sobrar ninguém de fora.",
+  "passos": [
+    "Carteiras nas paredes e turma em trios espalhados pela sala: dois formam a casa de braços erguidos e um fica no meio como habitante.",
+    "Ao comando 'habitante', quem está no meio troca de casa; as casas ficam paradas.",
+    "Ao comando 'casa', as duplas se desfazem e formam casas novas em volta de outros habitantes.",
+    "Ao comando 'inundação', todos se misturam e montam trios novos o mais rápido que conseguirem, sem empurrar."
+  ],
+  "variacao": "Quem não quer correr fica como 'farol', anunciando os comandos com você, ou forma casa sempre no mesmo ponto. Variação: troque os comandos por palavras do conteúdo, como 'raiz, caule, flor'.",
+  "situacoes": [
+    "pos-recreio",
+    "agitada",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro grupo trio casa troca movimento confiança",
+  "diario": "Jogo teatral de improvisação “Casa, habitante, inundação” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-mestre-mandou",
+  "titulo": "O mestre mandou",
+  "objetivo": "foco",
+  "etapas": [
+    "fi",
+    "fii"
+  ],
+  "tempoMin": 8,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Comandos de corpo e voz só valem quando começam com 'o mestre mandou': escuta e reação rápida.",
+  "passos": [
+    "Turma em pé atrás das carteiras ou em roda, com espaço para gestos amplos.",
+    "Você dá comandos curtos, como pular, girar, fazer cara de espanto ou dizer uma palavra em coro.",
+    "Só obedece quem ouvir 'o mestre mandou' antes do comando; sem a frase, todos ficam parados.",
+    "Quem se mexer na hora errada não sai do jogo: vira ajudante e passa a dar os próximos comandos com você."
+  ],
+  "variacao": "Quem prefere ficar sentado faz os comandos com braços e rosto, ou vira o juiz que aponta quem se mexeu. Variação: comandos só de voz e expressão, para turma muito agitada baixar o ritmo.",
+  "situacoes": [
+    "pos-recreio",
+    "agitada",
+    "sobrou-tempo",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro comando reação escuta atenção simão diz",
+  "diario": "Jogo teatral de improvisação “O mestre mandou” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-chamada-e-resposta",
+  "titulo": "Chamada e resposta",
+  "objetivo": "energia",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 8,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "Um ritmo de palmas e passos sustenta a roda enquanto cada um lança um som ou frase e o grupo responde.",
+  "passos": [
+    "Formem uma roda em pé, ou fiquem atrás das carteiras marcando o ritmo com palmas e um passo para o lado.",
+    "Você lança uma chamada curta, um som, uma palavra ou um gesto, e a turma repete igualzinho, no ritmo.",
+    "Passe a vez para o próximo da roda, que inventa a chamada dele; o grupo sempre responde em coro.",
+    "Acelere o ritmo aos poucos e termine com uma chamada bem baixinha, para a sala pousar em silêncio."
+  ],
+  "variacao": "Quem não quer lançar chamada mantém o ritmo com palmas ou vira o marcador do compasso. Variação: chamadas só com palavras do tema da aula, e a resposta é a definição em coro.",
+  "situacoes": [
+    "comeco-aula",
+    "pos-recreio",
+    "agitada",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro ritmo palmas coro chamada resposta voz",
+  "diario": "Jogo teatral de improvisação “Chamada e resposta” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-planta-aquatica",
+  "titulo": "Planta aquática",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 8,
+  "energia": "baixa",
+  "materiais": "nenhum",
+  "resumo": "De olhos fechados ou olhar baixo, cada um balança como planta na correnteza, confiando no espaço e nos colegas.",
+  "passos": [
+    "Carteiras nas paredes; cada aluno encontra um ponto da sala com um braço de distância dos colegas.",
+    "Com olhos fechados ou olhar no chão, imaginem os pés presos no fundo do rio e o corpo solto na água.",
+    "Você narra a correnteza: fraca, forte, com redemoinho, e a turma balança braços e tronco seguindo a narração, sem sair do lugar.",
+    "A correnteza acalma até parar; todos abrem os olhos devagar e contam em uma palavra como foi."
+  ],
+  "variacao": "Ninguém é obrigado a fechar os olhos: olhar baixo funciona igual, e quem preferir narra a correnteza com você ou faz o som da água. Variação: em duplas frente a frente, um balança e o outro espelha sem encostar.",
+  "situacoes": [
+    "turma-quieta",
+    "comeco-aula",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro confiança corpo equilíbrio imaginação calma",
+  "diario": "Jogo teatral de improvisação “Planta aquática” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-substantivo-adjetivo",
+  "titulo": "Associação substantivo-adjetivo",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Em filas que andam, um diz um substantivo e o outro devolve um adjetivo inesperado, sem pensar demais.",
+  "passos": [
+    "Formem duas filas frente a frente no meio da sala, com as carteiras encostadas nas paredes.",
+    "O primeiro de uma fila diz um substantivo qualquer, por exemplo 'bicicleta'; o da frente responde na hora com um adjetivo, como 'sonolenta'.",
+    "Os dois vão para o fim das suas filas e a dupla seguinte joga, mantendo o ritmo rápido.",
+    "Depois de algumas rodadas, inverta: quem dizia substantivo passa a responder com adjetivo."
+  ],
+  "variacao": "Quem trava pode passar a vez sem problema, ou ficar anotando as duplas mais engraçadas no quadro. Variação: só substantivos do conteúdo da aula, e o adjetivo precisa combinar de verdade.",
+  "situacoes": [
+    "sobrou-tempo",
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro palavras associação adjetivo substantivo gramática",
+  "diario": "Jogo teatral de improvisação “Associação substantivo-adjetivo” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-cacada-verbal",
+  "titulo": "Caçada verbal",
+  "objetivo": "energia",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 8,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "Perguntas rápidas, respostas por associação imediata: vale a primeira palavra que vier, sem corrigir.",
+  "passos": [
+    "Turma em roda em pé ou sentada em U, com você no centro ou na frente conduzindo.",
+    "Você aponta para um aluno e faz uma pergunta curta, como 'uma cor?', 'um lugar?' ou 'um som?'.",
+    "Ele responde com a primeira palavra que vier à cabeça, sem pensar e sem se justificar.",
+    "Passe rápido para outro aluno com outra pergunta, mantendo o ritmo de caçada por dois ou três minutos."
+  ],
+  "variacao": "Quem não quiser responder em voz alta aponta para o colega do lado e segue no jogo, ou vira o cronometrista. Variação: perguntas só do tema da aula, e a resposta precisa ser um conceito do conteúdo.",
+  "situacoes": [
+    "pos-recreio",
+    "agitada",
+    "sobrou-tempo",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro palavras associação rapidez perguntas escuta",
+  "diario": "Jogo teatral de improvisação “Caçada verbal” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-jogo-do-alfabeto",
+  "titulo": "O jogo do alfabeto",
+  "objetivo": "foco",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Cena em dupla em que cada fala começa com a próxima letra do alfabeto, de A até onde conseguirem.",
+  "passos": [
+    "Duas cadeiras na frente da sala e o restante da turma como plateia; escreva o alfabeto no quadro para acompanhar.",
+    "A plateia sugere um lugar e uma relação, por exemplo 'na padaria, cliente e atendente'.",
+    "O primeiro começa a fala com a letra A, o segundo responde começando com B, e assim por diante, mantendo a cena fazendo sentido.",
+    "Se travar numa letra, a plateia ajuda com uma palavra; a meta é chegar o mais longe possível, não acertar tudo."
+  ],
+  "variacao": "Quem não quer atuar fica como guardião do alfabeto, riscando as letras no quadro e soprando ajuda. Variação: comece de uma letra sorteada, ou jogue em trios para dividir a pressão.",
+  "situacoes": [
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro alfabeto letras diálogo cena restrição",
+  "diario": "Jogo teatral de improvisação “O jogo do alfabeto” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-aliteracao",
+  "titulo": "Aliteração",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Cena curta em que todas as palavras começam com a mesma letra sorteada pela turma.",
+  "passos": [
+    "Duas ou três cadeiras na frente e a turma como plateia; sorteiem uma letra boa, como P, M ou S.",
+    "A plateia sugere uma situação simples, por exemplo 'devolvendo um guarda-chuva'.",
+    "Os jogadores fazem a cena tentando começar cada palavra com a letra sorteada, aceitando tropeços sem parar.",
+    "Depois de dois minutos, troque a letra e a dupla, e compare qual letra rendeu as frases mais absurdas."
+  ],
+  "variacao": "Quem prefere pode ser o juiz da letra, contando os acertos, ou soprar palavras para os jogadores. Variação: só a primeira palavra de cada fala precisa da letra, para turmas iniciantes.",
+  "situacoes": [
+    "sobrou-tempo",
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro aliteração letra palavras cena som",
+  "diario": "Jogo teatral de improvisação “Aliteração” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-cena-em-perguntas",
+  "titulo": "A cena em perguntas",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Diálogo inteiro só com perguntas: cada fala precisa perguntar e ainda fazer a história andar.",
+  "passos": [
+    "Duas cadeiras na frente da sala e a turma como plateia atenta às regras.",
+    "A plateia sugere lugar e personagens, por exemplo 'dois vizinhos no elevador parado'.",
+    "Os jogadores conversam só fazendo perguntas, e cada pergunta traz uma informação nova para a cena.",
+    "Quem afirmar em vez de perguntar troca de lugar com um voluntário da plateia, sem drama, e a cena continua."
+  ],
+  "variacao": "Quem não quer atuar vira fiscal das perguntas ou sugere as próximas viradas da história. Variação: joguem em duplas espalhadas pela sala, todos ao mesmo tempo, por dois minutos.",
+  "situacoes": [
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro perguntas diálogo cena restrição escuta",
+  "diario": "Jogo teatral de improvisação “A cena em perguntas” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki/a-cena-em-perguntas"
+},
+{
+  "id": "teatro-palavras-1-3-5",
+  "titulo": "Palavras 1, 3, 5",
+  "objetivo": "foco",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Três jogadores, três limites: um fala frases de uma palavra, outro de três, outro de cinco.",
+  "passos": [
+    "Três cadeiras na frente da sala; combine quem fica com cada número e escreva 1, 3 e 5 no quadro.",
+    "A plateia sugere uma situação, por exemplo 'três amigos montando uma barraca'.",
+    "A cena anda com cada jogador respeitando seu número exato de palavras por fala.",
+    "Se alguém errar a conta, a plateia conta junto em voz alta e a cena segue do mesmo ponto."
+  ],
+  "variacao": "Quem prefere conta as palavras nos dedos como fiscal oficial, ou escolhe a situação da cena. Variação: troque os números no meio, com você anunciando a nova distribuição.",
+  "situacoes": [
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro palavras contagem diálogo restrição atenção",
+  "diario": "Jogo teatral de improvisação “Palavras 1, 3, 5” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-doutor-sabe-tudo",
+  "titulo": "Dr. Sabe-Tudo",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Três alunos viram um especialista só, respondendo à entrevista uma palavra de cada vez, em coro afinado.",
+  "passos": [
+    "Três cadeiras lado a lado na frente e um entrevistador em pé; o restante da turma sugere o tema da entrevista.",
+    "O entrevistador faz perguntas sobre o tema, por exemplo 'como funciona um vulcão?'.",
+    "Os três especialistas respondem formando uma frase só, cada um dizendo uma palavra por vez, na ordem combinada.",
+    "A entrevista segue por cinco ou seis perguntas, e o especialista encerra com um conselho final, também palavra por palavra."
+  ],
+  "variacao": "Quem não quer ser especialista entrevista, sugere temas ou marca o ritmo das palavras com palmas. Variação: especialista de um assunto da matéria, revisando o conteúdo sem perceber.",
+  "situacoes": [
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro entrevista especialista palavras coro escuta",
+  "diario": "Jogo teatral de improvisação “Dr. Sabe-Tudo” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-crianca-que-pergunta",
+  "titulo": "A criança que pergunta",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Uma pergunta simples de criança vira cena: especialistas mirins explicam o mundo com imaginação e lógica própria.",
+  "passos": [
+    "Duas ou três cadeiras na frente; a turma sugere uma pergunta típica de criança, como 'por que o céu é azul?'.",
+    "Um aluno faz a criança curiosa e os outros viram adultos ou especialistas que precisam responder na hora.",
+    "As respostas podem ser inventadas, desde que sejam ditas com total confiança e combinem entre si.",
+    "A criança faz mais duas perguntas a partir das respostas, e a cena fecha com a explicação mais absurda virando verdade oficial."
+  ],
+  "variacao": "Quem prefere sugere as perguntas ou desenha a explicação no quadro enquanto a cena acontece. Variação: depois da cena, a turma pesquisa ou relembra a resposta de verdade, separando imaginação de fato.",
+  "situacoes": [
+    "sobrou-tempo",
+    "comeco-aula",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro pergunta criança explicação imaginação entrevista",
+  "diario": "Jogo teatral de improvisação “A criança que pergunta” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-historia-continua",
+  "titulo": "A história continua",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Fila de contadores: quem você aponta continua a história exatamente de onde o outro parou, mesmo no meio da frase.",
+  "passos": [
+    "Cinco ou seis voluntários em fila na frente da sala; o restante da turma sugere um título de história.",
+    "O primeiro começa a contar, com gestos e voz de narrador, inventando livremente.",
+    "Você aponta para outro da fila a qualquer momento, inclusive no meio de uma palavra, e ele continua sem repetir nada.",
+    "A história precisa chegar a um fim: nos últimos dois minutos, avise para irem fechando a trama."
+  ],
+  "variacao": "Quem não quer contar sugere o título e as viradas, ou faz a sonoplastia da história. Variação: cada contador recebe um gênero, como terror ou comédia, e continua no estilo dele.",
+  "situacoes": [
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro história narração fila continuação escuta",
+  "diario": "Jogo teatral de improvisação “A história continua” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-maquina-de-escrever",
+  "titulo": "A máquina de escrever",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "uma cadeira",
+  "resumo": "Um narrador digita um livro que não existe e os atores encenam cada frase que ele inventa.",
+  "passos": [
+    "Uma cadeira de lado para o narrador e o espaço da frente livre para dois ou três atores; a turma sugere o título do livro.",
+    "O narrador finge digitar e lê em voz alta a primeira frase da história, com voz de quem está escrevendo.",
+    "Os atores encenam a frase na hora, com corpo e fala, enquanto o narrador observa e prepara a próxima.",
+    "O narrador alterna frases de ação, diálogo e descrição, e fecha o capítulo com uma frase de suspense."
+  ],
+  "variacao": "Quem não quer atuar pode ser coautor, soprando frases para o narrador, ou fazer os sons da máquina de escrever e da cena. Variação: o narrador apaga e reescreve uma frase, e os atores refazem a cena do novo jeito.",
+  "situacoes": [
+    "sexta-ultima"
+  ],
+  "busca": "teatro improvisação jogo teatral impro narrador história livro cena escrita",
+  "diario": "Jogo teatral de improvisação “A máquina de escrever” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-nova-escolha",
+  "titulo": "Nova escolha",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "A cada grito de 'nova escolha!', o jogador troca a última fala ou ação por outra completamente diferente.",
+  "passos": [
+    "Duas cadeiras na frente, dois jogadores e um condutor em pé ao lado; a turma sugere uma situação comum.",
+    "A dupla começa a cena normalmente, com falas curtas e ações claras.",
+    "O condutor grita 'nova escolha!' quando quiser, e quem falou por último substitui a fala ou ação por outra ideia, sem repetir a anterior.",
+    "O parceiro aceita a nova versão como se sempre tivesse sido assim, e a cena segue até o condutor encerrar."
+  ],
+  "variacao": "Quem não quer atuar pode ser o condutor, que é o papel mais poderoso do jogo, ou sugerir as situações. Variação: nova escolha também para gestos e emoções, não só para falas.",
+  "situacoes": [
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro cena troca escolha aceitação condutor",
+  "diario": "Jogo teatral de improvisação “Nova escolha” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki/nova-escolha"
+},
+{
+  "id": "teatro-ultima-frase",
+  "titulo": "A última frase",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "A turma inventa a frase final e os atores precisam construir a cena inteira para chegar exatamente nela.",
+  "passos": [
+    "Duas ou três cadeiras na frente; a turma sugere uma frase final marcante e você a escreve no quadro.",
+    "Os jogadores recebem também um lugar simples e começam a cena sem saber como vão chegar à frase.",
+    "A cena avança com pistas e desvios, e a plateia percebe quando o final começa a se aproximar.",
+    "Um dos jogadores encaixa a frase exata como última fala, todos congelam por três segundos e a cena termina."
+  ],
+  "variacao": "Quem prefere inventa frases finais para as próximas cenas ou guarda a frase no quadro como fiscal. Variação: duas frases obrigatórias, uma no meio e uma no fim da cena.",
+  "situacoes": [
+    "sexta-ultima"
+  ],
+  "busca": "teatro improvisação jogo teatral impro frase final cena construção narrativa",
+  "diario": "Jogo teatral de improvisação “A última frase” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-palavras-ao-voo",
+  "titulo": "Integrar palavras ao voo",
+  "objetivo": "foco",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 12,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "Durante a cena, palavras gritadas pela turma precisam entrar no diálogo na hora, sem quebrar a história.",
+  "passos": [
+    "Duas ou três cadeiras na frente e a turma como plateia com palavras na ponta da língua.",
+    "A dupla começa uma cena simples a partir de uma sugestão de lugar e relação.",
+    "Você aponta para alguém da plateia, que grita uma palavra qualquer; quem estiver falando encaixa a palavra na próxima fala.",
+    "A cena continua por três ou quatro palavras integradas, e fecha com uma última palavra bem difícil."
+  ],
+  "variacao": "Quem não quer atuar participa gritando as palavras, que é metade da diversão, ou anota as palavras já usadas. Variação: só palavras do vocabulário da matéria, virando revisão disfarçada.",
+  "situacoes": [
+    "agitada",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro palavras cena plateia integração escuta",
+  "diario": "Jogo teatral de improvisação “Integrar palavras ao voo” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-coletiva-de-imprensa",
+  "titulo": "Coletiva de imprensa do feito incrível",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Um aluno sai, a turma inventa um feito incrível dele, e ele descobre respondendo às perguntas dos repórteres.",
+  "passos": [
+    "Um voluntário espera do lado de fora da porta por um minuto, com um colega fazendo companhia.",
+    "A turma combina um feito incrível e positivo, por exemplo 'atravessou a cidade de patinete entregando livros'.",
+    "O voluntário volta, senta na frente e os repórteres fazem perguntas que dão pistas do feito, sem entregar a resposta.",
+    "Ele responde no personagem e, ao final, tenta adivinhar qual foi o feito; a turma revela e aplaude."
+  ],
+  "variacao": "Quem não quer ser entrevistado vira repórter, câmera imaginária ou autor das perguntas. Variação: feito ligado ao conteúdo da aula, como uma descoberta científica inventada.",
+  "situacoes": [
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro entrevista coletiva imprensa adivinhar perguntas",
+  "diario": "Jogo teatral de improvisação “Coletiva de imprensa do feito incrível” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-jogo-do-especialista",
+  "titulo": "O jogo do especialista",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "papel e caneta",
+  "resumo": "O especialista responde à entrevista, mas os braços dele são de outro colega escondido atrás.",
+  "passos": [
+    "Uma cadeira na frente; o especialista senta com as mãos nas costas e um colega fica atrás, passando os braços pelos lados dele.",
+    "A turma sugere a especialidade absurda, por exemplo 'especialista em dar banho em elefante'.",
+    "Um entrevistador faz perguntas e o especialista responde falando, enquanto os braços emprestados gesticulam e demonstram tudo.",
+    "A entrevista fecha com uma demonstração prática pedida pela plateia, feita só com os braços emprestados."
+  ],
+  "variacao": "Quem não quer aparecer entrevista, sugere especialidades ou segura os objetos imaginários da demonstração. Variação: especialista de um tema da matéria, demonstrando o conteúdo com as mãos do colega. Combine antes: braços só gesticulam, sem encostar no colega da frente.",
+  "situacoes": [
+    "sexta-ultima"
+  ],
+  "busca": "teatro improvisação jogo teatral impro especialista entrevista braços mímica humor",
+  "diario": "Jogo teatral de improvisação “O jogo do especialista” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-misterio-em-mimica",
+  "titulo": "Mistério em mímica",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "papel e caneta",
+  "resumo": "Três jogadores saem, a turma combina lugar, profissão e objeto, e eles descobrem tudo só pela mímica dos colegas.",
+  "passos": [
+    "Três voluntários esperam fora da sala; a turma combina e anota no quadro um lugar, uma profissão e um objeto.",
+    "Um dos voluntários volta e um colega faz mímica do lugar, sem falar nem apontar para o quadro.",
+    "Quando acertar, entra o segundo voluntário para adivinhar a profissão, e depois o terceiro, para o objeto.",
+    "Com os três mistérios revelados, o trio faz uma cena curtinha juntando lugar, profissão e objeto."
+  ],
+  "variacao": "Quem não quer adivinhar faz a mímica, anota os palpites ou controla o tempo de cada rodada. Variação: mistérios tirados do conteúdo da aula, como um personagem histórico e seu instrumento.",
+  "situacoes": [
+    "terminou-antes"
+  ],
+  "busca": "teatro improvisação jogo teatral impro mímica adivinhar mistério profissão lugar objeto",
+  "diario": "Jogo teatral de improvisação “Mistério em mímica” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-apresentacao-de-slides",
+  "titulo": "Apresentação de slides vivos",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Um apresentador descreve slides que não existem enquanto colegas viram a imagem congelada de cada slide.",
+  "passos": [
+    "Quatro ou cinco alunos formam a 'tela' na frente da sala e um apresentador fica de lado, com um controle imaginário.",
+    "A turma sugere o tema da apresentação, por exemplo 'a vida secreta das formigas'.",
+    "A cada clique do apresentador, o grupo da tela monta uma imagem congelada nova, e ele explica o slide como se fosse óbvio.",
+    "O apresentador fecha com um slide de 'obrigado' e a tela monta a imagem final mais caprichada que conseguir."
+  ],
+  "variacao": "Quem não quer virar imagem apresenta, faz o som do clique ou sugere os temas. Variação: apresentação de um conteúdo de verdade da matéria, com imagens que ajudam a revisar.",
+  "situacoes": [
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro apresentação imagem congelada narrador slides",
+  "diario": "Jogo teatral de improvisação “Apresentação de slides vivos” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-pantomima-em-fila",
+  "titulo": "Pantomima em fila",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Um jogador faz uma pantomima e a fila atrás copia cada movimento, como um eco de corpos.",
+  "passos": [
+    "Formem uma fila de cinco ou seis alunos na frente da sala, todos olhando para a turma, com espaço entre eles.",
+    "O primeiro da fila inventa uma ação sem falar, como escovar os dentes de um gigante ou remar num barco furado.",
+    "Os demais copiam os movimentos ao mesmo tempo, tentando acompanhar cada detalhe e mudança de ritmo.",
+    "A cada minuto, o primeiro vai para o fim da fila e o próximo vira o líder da pantomima."
+  ],
+  "variacao": "Quem prefere pode liderar só com gestos pequenos, sentado, ou escolher as ações de cada rodada. Variação: a fila copia com um atraso combinado, virando uma onda de movimentos.",
+  "situacoes": [
+    "pos-recreio",
+    "sobrou-tempo",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro pantomima mímica fila cópia corpo",
+  "diario": "Jogo teatral de improvisação “Pantomima em fila” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-luta-camera-lenta",
+  "titulo": "Luta em câmera lenta",
+  "objetivo": "energia",
+  "etapas": [
+    "fi",
+    "fii"
+  ],
+  "tempoMin": 10,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "Duelo de mentirinha em câmera lenta, sem encostar: cada golpe demora cinco segundos para chegar.",
+  "passos": [
+    "Carteiras nas paredes e duplas espalhadas pela sala, frente a frente, com um braço de distância um do outro.",
+    "Combinem a regra de ouro: nenhum toque, tudo é fingimento, e qualquer um pode pausar levantando a mão.",
+    "Ao seu sinal, as duplas encenam um duelo em câmera lenta, com expressões exageradas e reações atrasadas a cada golpe imaginário.",
+    "Você acelera e desacelera o tempo com comandos, até o duelo terminar em câmera rapidíssima e todos congelarem."
+  ],
+  "variacao": "Quem não quer duelar narra a luta como comentarista esportivo ou faz os sons em câmera lenta. Variação: em vez de luta, uma corrida, uma dança ou um aperto de mão em câmera lenta.",
+  "situacoes": [
+    "pos-recreio",
+    "agitada",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro câmera lenta corpo duelo pantomima movimento",
+  "diario": "Jogo teatral de improvisação “Luta em câmera lenta” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-saborear-sem-comida",
+  "titulo": "Saborear sem comida",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fi",
+    "fii"
+  ],
+  "tempoMin": 10,
+  "energia": "baixa",
+  "materiais": "nenhum",
+  "resumo": "Comer e beber imaginário com todos os detalhes: peso, temperatura, gosto e a cara de quem prova.",
+  "passos": [
+    "Turma sentada nas carteiras ou em roda; cada um escolhe em segredo uma comida ou bebida imaginária.",
+    "Você conduz devagar: segurem o prato ou copo, sintam o peso, cheirem antes de provar.",
+    "Todos provam ao mesmo tempo, mastigando e reagindo ao gosto só com o rosto e o corpo, sem falar.",
+    "Em duplas, um repete a cena e o outro adivinha o que ele está comendo ou bebendo."
+  ],
+  "variacao": "Quem prefere pode só observar e adivinhar, ou narrar o cardápio imaginário da turma. Variação: a comida muda de gosto no meio, de doce para azeda, e o rosto precisa contar a virada.",
+  "situacoes": [
+    "turma-quieta",
+    "sobrou-tempo",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro mímica comida sentidos expressão imaginação",
+  "diario": "Jogo teatral de improvisação “Saborear sem comida” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29"
+  ],
+  "anos": [
+    "1º ano",
+    "2º ano",
+    "3º ano",
+    "4º ano",
+    "5º ano",
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-montanha-russa-emocoes",
+  "titulo": "Montanha-russa de emoções",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "A cena segue normal, mas a emoção dos jogadores muda a cada comando, como vagões subindo e descendo.",
+  "passos": [
+    "Duas ou três cadeiras na frente; a turma sugere uma situação simples e quatro emoções bem diferentes.",
+    "Os jogadores começam a cena neutros, estabelecendo lugar, personagens e o que está acontecendo.",
+    "Você anuncia uma emoção e todos passam a jogar nela na hora, sem mudar a história, só o jeito de sentir.",
+    "Troque de emoção várias vezes, cada vez mais rápido, e termine voltando à emoção inicial para fechar a cena."
+  ],
+  "variacao": "Quem não quer atuar anuncia as emoções ou sugere as situações. Variação: em vez de emoções, gêneros de filme, como terror, comédia e faroeste, na mesma cena.",
+  "situacoes": [
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro emoções cena troca gênero expressão",
+  "diario": "Jogo teatral de improvisação “Montanha-russa de emoções” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-quadrado-de-emocoes",
+  "titulo": "Quadrado de emoções",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "fita adesiva ou giz",
+  "resumo": "Quatro cantos da sala, quatro emoções: quem pisa num canto joga a cena inteira naquele sentimento.",
+  "passos": [
+    "Marque quatro áreas no chão da frente da sala com fita ou giz e combine uma emoção para cada uma, escrevendo no quadro.",
+    "Dois jogadores começam uma cena simples e se movimentam livremente entre as áreas.",
+    "Ao entrar numa área, o jogador assume a emoção dela na hora, na voz, no rosto e no corpo.",
+    "A cena segue por três minutos, com os dois cruzando as áreas e mudando de emoção a cada passo."
+  ],
+  "variacao": "Quem prefere escolhe as emoções, fiscaliza as áreas ou faz a sonoplastia da cena. Variação: áreas com gêneros ou com níveis de energia, do sono profundo à euforia.",
+  "situacoes": [
+    "sexta-ultima"
+  ],
+  "busca": "teatro improvisação jogo teatral impro emoções espaço cena cantos expressão",
+  "diario": "Jogo teatral de improvisação “Quadrado de emoções” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-taxi-emocional",
+  "titulo": "Táxi emocional",
+  "objetivo": "colaboracao",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "quatro cadeiras",
+  "resumo": "Quatro cadeiras viram um táxi: cada passageiro que entra traz uma emoção e contagia todo mundo.",
+  "passos": [
+    "Monte o táxi com quatro cadeiras na frente da sala: motorista e passageiro na frente, dois lugares atrás.",
+    "O motorista começa a corrida conversando normalmente com o primeiro passageiro.",
+    "A cada parada, um passageiro desce e outro entra trazendo uma emoção forte, que aos poucos contagia todos no táxi.",
+    "Depois de três ou quatro paradas, o táxi chega ao destino e todos descem ainda na última emoção."
+  ],
+  "variacao": "Quem não quer entrar no táxi anuncia as paradas e as emoções, ou faz os sons do carro e da rua. Variação: passageiros com profissões ou sotaques inventados em vez de emoções.",
+  "situacoes": [
+    "sexta-ultima"
+  ],
+  "busca": "teatro improvisação jogo teatral impro emoções táxi cena passageiros contágio",
+  "diario": "Jogo teatral de improvisação “Táxi emocional” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-replay-de-generos",
+  "titulo": "Replay de gêneros",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "media",
+  "materiais": "nenhum",
+  "resumo": "A mesma cena curtinha é repetida em gêneros diferentes: terror, comédia, novela, faroeste.",
+  "passos": [
+    "Duas ou três cadeiras na frente; a turma sugere uma ação simples do dia a dia, como perder o ônibus.",
+    "Os jogadores fazem a cena neutra, curta, com começo, meio e fim bem marcados.",
+    "A turma escolhe um gênero e a cena se repete igualzinha na história, mas totalmente diferente no estilo.",
+    "Repita em mais dois gêneros, cada vez mais exagerados, mantendo as mesmas falas principais."
+  ],
+  "variacao": "Quem prefere escolhe os gêneros ou vira o diretor que grita 'corta' entre os replays. Variação: replay com emoções, com velocidades ou como se fosse um comercial de TV.",
+  "situacoes": [
+    "sexta-ultima",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro replay gênero cena repetição estilo",
+  "diario": "Jogo teatral de improvisação “Replay de gêneros” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki"
+},
+{
+  "id": "teatro-meia-vida",
+  "titulo": "Meia-vida: cena acelerada",
+  "objetivo": "energia",
+  "etapas": [
+    "fii",
+    "em"
+  ],
+  "tempoMin": 15,
+  "energia": "alta",
+  "materiais": "nenhum",
+  "resumo": "Uma cena de um minuto é repetida em 30, 15, 7, 3 e 1 segundo, até sobrar só o essencial.",
+  "passos": [
+    "Espaço livre na frente da sala e dois ou três jogadores; a turma sugere uma situação com bastante ação.",
+    "Os jogadores fazem a cena completa em até um minuto, com falas e movimentos bem marcados.",
+    "Você anuncia os tempos cada vez menores e a cena se repete inteira, mantendo os momentos principais.",
+    "Na rodada de um segundo, vale só um gesto e um som; feche com aplausos para a versão mais impossível."
+  ],
+  "variacao": "Quem não quer atuar controla o cronômetro e anuncia os tempos, ou sugere as situações. Variação: comece com cena de dois minutos para turmas que gostam de detalhe. Cuide para ninguém correr de verdade: velocidade é no gesto, não no deslocamento.",
+  "situacoes": [
+    "agitada",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro replay velocidade cena tempo essencial",
+  "diario": "Jogo teatral de improvisação “Meia-vida: cena acelerada” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
+  ],
+  "anos": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano",
+    "1ª série EM",
+    "2ª série EM",
+    "3ª série EM"
+  ],
+  "fonte": "https://improwiki.com/pt-BR/wiki/meia-vida"
+},
+{
+  "id": "teatro-historia-4-frases",
+  "titulo": "História em 4 frases",
+  "objetivo": "criatividade",
+  "etapas": [
+    "fi",
+    "fii",
+    "em"
+  ],
+  "tempoMin": 10,
+  "energia": "baixa",
+  "materiais": "nenhum",
+  "resumo": "Quatro alunos, quatro frases: apresentação, problema, virada e final de uma história completa.",
+  "passos": [
+    "Quatro voluntários em fila na frente da sala, ou grupos de quatro espalhados pelas carteiras.",
+    "A turma sugere um personagem e um lugar para a história começar.",
+    "Cada um fala uma frase na ordem: quem é e onde está, qual é o problema, o que muda tudo e como termina.",
+    "Repita com outro grupo e outra sugestão, tentando fazer a história caber cada vez mais redondinha nas quatro frases."
+  ],
+  "variacao": "Quem prefere pode escrever as frases do grupo antes de falar, ou sugerir personagens e lugares. Variação: cinco frases, com uma frase extra de detalhe engraçado no meio.",
+  "situacoes": [
+    "sobrou-tempo",
+    "terminou-antes",
+    "sem-material"
+  ],
+  "busca": "teatro improvisação jogo teatral impro história narrativa frases estrutura conto",
+  "diario": "Jogo teatral de improvisação “História em 4 frases” para desenvolver escuta, expressão corporal e criação coletiva em cena.",
+  "materias": [
+    "Arte",
+    "Língua Portuguesa"
+  ],
+  "bncc": [
+    "EF15AR20",
+    "EF15AR21",
+    "EF69AR27",
+    "EF69AR29",
+    "EM13LGG603"
   ],
   "anos": [
     "1º ano",
