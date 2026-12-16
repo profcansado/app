@@ -215,7 +215,7 @@
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
         <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
-        <a href="#/materias" class="${on("materias")}"${cur("materias")}>Matérias</a>
+        <a href="#/materias" class="${on("materias")}"${cur("materias")}>Aulas</a>
         <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
         <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
@@ -821,9 +821,9 @@
         <div class="estante-suas-lista">${suas.map(s => `<a class="estante-sua" data-subject="${s.slug}" href="#/materia/${s.slug}"><span class="estante-ponto" aria-hidden="true"></span>${esc(s.name)}</a>`).join("")}</div>
       </section>` : "";
     return `${topbar("materias")}<main class="wrap estante">
-      <div class="crumbs"><a href="#/">Início</a> › Matérias</div>
+      <div class="crumbs"><a href="#/">Início</a> › Aulas</div>
       <header class="estante-topo">
-        <h1>Matérias</h1>
+        <h1>Aulas</h1>
         <p class="estante-contagem" id="estante-contagem" aria-live="polite">${subs.length} matérias${totalColecoes ? ` · ${totalColecoes} coleções especiais` : ""} · ${lessons.toLocaleString("pt-BR")} aulas BNCC</p>
         <div class="estante-filtros" role="group" aria-label="Filtrar matérias por etapa">
           ${filtros.map(([v, r]) => `<button type="button" class="pq-chip" data-estante-filtro="${v}" aria-pressed="${v === ""}">${r}</button>`).join("")}
@@ -885,7 +885,7 @@
     const byLevel = {};
     vols.forEach(v => { (byLevel[v.level] = byLevel[v.level] || []).push(v); });
     return `${topbar("materias")}<main class="wrap">
-      <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Matérias</a> › ${esc(s.name)}</div>
+      <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Aulas</a> › ${esc(s.name)}</div>
       <div class="page-head subject-head">
         <img class="subject-head-img" src="${subjectImg(s.slug)}" alt="Ilustração de ${esc(s.name)}">
         <div><h1>${esc(s.name)}</h1>

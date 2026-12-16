@@ -69,7 +69,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       planos: col.planos.filter(p => p.serie === serie)
     })).filter(g => g.planos.length && (!serieSel || g.serie === serieSel));
     return `<div class="pq col">
-      <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Matérias</a> › ${esc(col.nome)}</div>
+      <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Aulas</a> › ${esc(col.nome)}</div>
       <header class="col-cab" style="--col-fundo:${fundo};--col-texto:${texto}">
         <span class="col-etiqueta">${esc(col.etiqueta)}</span>
         <h1>${esc(col.nome)}</h1>
@@ -149,7 +149,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     const [fundo, texto] = IDENTIDADE[col.id] || ["#2456E6", "#FFFFFF"];
     return `<div class="pq col">
       <div class="pq-nao-imprime">
-        <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Matérias</a> › <a href="#/colecao/${esc(col.id)}">${esc(col.nome)}</a> › Plano</div>
+        <div class="crumbs"><a href="#/">Início</a> › <a href="#/materias">Aulas</a> › <a href="#/colecao/${esc(col.id)}">${esc(col.nome)}</a> › Plano</div>
         <header class="col-cab col-cab-plano" style="--col-fundo:${fundo};--col-texto:${texto}">
           <span class="col-etiqueta">${esc(col.etiqueta)} · ${esc(p.serie)}</span>
           <h1>${esc(p.titulo)}</h1>
