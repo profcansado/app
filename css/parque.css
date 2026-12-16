@@ -124,6 +124,8 @@
 .pq-folha h1{font-size:30px;margin:0 0 4px}
 .pq-folha .pq-folha-autor{font-weight:800;color:#5A6484;text-transform:uppercase;letter-spacing:.8px;font-size:13px;margin:0 0 16px}
 .pq-folha-corpo{font-size:17.5px;line-height:1.85;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif}
+/* corpo em HTML (avaliação, rubrica, sequência): sem pre-wrap, senão a indentação do template vira buraco na folha */
+.pq-folha-corpo.pq-corpo-html{white-space:normal;font-family:'Inter',Arial,sans-serif;font-size:15px;line-height:1.6}
 .pq-folha-corpo.pq-prosa{font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.75}
 /* texto longo (>600 palavras): 2 colunas, leitura de jornal/revista;
    pergunta final e Agora é com você ficam fora, em largura total */
@@ -178,6 +180,10 @@
   body.pq-imprimindo .pq-nao-imprime{display:none!important}
   body.pq-imprimindo .wrap{padding:0;max-width:none}
   body.pq-imprimindo .pq-folha{border:0;box-shadow:none;border-radius:0;width:100%;min-height:auto;padding:6mm 4mm}
+  /* folha neutra: gestão e plano de turmas sem cara de tela */
+  body.pq-imprimindo .pq-card[id^="gestao-"]{border:1.5px solid #999;box-shadow:none;border-radius:0;break-inside:avoid;margin-bottom:14px}
+  body.pq-imprimindo .pq-card[id^="gestao-"] summary{display:none}
+  body.pq-imprimindo #pq-folha-exportacao article.card{border:0;box-shadow:none;border-radius:0;padding:0}
   @page{size:A4;margin:10mm}
 }
 @media(prefers-reduced-motion:reduce){

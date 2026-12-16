@@ -439,9 +439,7 @@ blockquote.x-quote{margin:14px 0;padding:12px 16px;background:#fff;border-left:5
   .lesson-hero h1{color:#000!important}
   .lesson-hero .kicker{color:#555!important}
   .lesson-hero .hero-img,.lesson-hero .hero-art{display:none!important}
-  .lesson-hero .progress{border:1px solid #999;background:#fff}
-  .lesson-hero .progress>i{background:#666!important}
-  .lesson-hero .progress-text{color:#555!important}
+  .lesson-hero .progress,.lesson-hero .progress-text,.lesson-badges{display:none!important}
   .lesson-hero .bncc-code{background:#fff!important;color:#000!important;border:1px solid #999}
   .lesson-callout{background:#fff!important;border:1px solid #C9A227;border-left-width:4px}
   .lesson-body .sec-card{background:#fff!important;border:1px solid #999;break-inside:avoid}
