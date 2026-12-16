@@ -20,6 +20,11 @@
     const x = C.textosExtra[t.id];
     if (x) { t.anos = t.anos || x.anos; t.tema = t.tema || x.tema; t.gabarito = t.gabarito || x.gabarito; t.adaptacao = t.adaptacao || x.adaptacao; }
   });
+  // Pergunta final + criação no verso (2026-12-15, pedido de Igor).
+  if (C.textosPerguntas) P.textos.forEach(t => {
+    const x = C.textosPerguntas[t.id];
+    if (x) { t.pergunta = t.pergunta || x.pergunta; t.agora = t.agora || x.agora; }
+  });
 
   const SITUACOES = [
     ["agitada", "Turma agitada"],
@@ -37,7 +42,7 @@
     colaboracao: "Colaboração", avaliacao: "Avaliação", fechamento: "Fechamento",
     criatividade: "Criatividade"
   };
-  const TIPO = { poesia: "Poesia", texto: "Texto", fabula: "Fábula", cronica: "Crônica", divulgacao: "Divulgação" };
+  const TIPO = { poesia: "Poesia", texto: "Texto", fabula: "Fábula", cronica: "Crônica", conto: "Conto", divulgacao: "Divulgação" };
   const ENERGIA = { baixa: "energia baixa", media: "energia média", alta: "energia alta" };
 
   function esc(s) {
@@ -674,6 +679,31 @@
         ${figuraHtml(s.imagem)}
       </section>`).join("") + `</div>`;
   }
+  // Folha impressa NEUTRA (2026-12-15, pedido de Igor): nada de marca
+  // do app na folha — ela tem de parecer material do professor da sala.
+  // Só título, área do conhecimento, Nome/Turma/Data, texto, imagens com
+  // crédito de fonte real, pergunta final e "Agora é com você".
+  // Autoria real continua creditada; texto original do app sai sem autor.
+  const AUTOR_MARCA = ["Professor Cansado", "Texto do Professor Cansado", "Material do professor"];
+  function autorFolha(t) {
+    return AUTOR_MARCA.indexOf(t.autor) >= 0 ? "" : t.autor;
+  }
+  function fonteFolha(t) {
+    let f = String(t.fonte || "");
+    if (/Professor Cansado|Biblioteca Viva/.test(f)) {
+      f = f.replace(/\s*[—–-]\s*versão curta escrita pelo Professor Cansado/i, "")
+           .replace(/^Texto original (do|da) (App )?Professor Cansado$/i, "")
+           .replace(/\s*·?\s*(App )?Professor Cansado\s*·?\s*Biblioteca Viva/i, "")
+           .trim();
+    }
+    if (/^Texto e imagens do material enviado pelo professor$/i.test(f)) return "";
+    return f;
+  }
+  // Texto longo em 2 colunas (leitura de jornal/revista); curto, 1 coluna.
+  function corpoEmColunas(t) {
+    if (t.secoes || t.tipo === "poesia") return false;
+    return String(t.corpo || "").split(/\s+/).filter(Boolean).length > 600;
+  }
   function viewBiblioteca(query) {
     const materia = query.get("materia") || "";
     const etapa = query.get("etapa") || "";
@@ -779,24 +809,29 @@
       <div class="pq-folha-wrap">
         <article class="pq-folha${t.secoes ? " pq-folha-longa" : ""}" aria-label="Folha imprimível: ${esc(t.titulo)}">
           <div class="pq-folha-topo">
-            <div class="pq-folha-marca">Biblioteca Viva<small>App Professor Cansado · ${esc(t.materia)}</small></div>
-            <span class="pq-folha-selo" style="background:${esc(t.cor || "#FFC400")};color:${(t.cor === "#FFC400" || t.cor === "#FF8FA3") ? "#17203A" : "#fff"}">${esc(TIPO[t.tipo] || t.tipo)}</span>
+            <span class="pq-folha-area">${esc(t.materia)}</span>
           </div>
           <div class="pq-folha-nome"><span>Nome:</span><span>Turma:</span><span>Data:</span></div>
           <h1>${esc(t.titulo)}</h1>
-          <p class="pq-folha-autor">${esc(t.autor)}</p>
+          ${autorFolha(t) ? `<p class="pq-folha-autor">${esc(autorFolha(t))}${t.obra ? ` · ${esc(t.obra)}` : ""}</p>` : ""}
           ${figuraHtml(t.capa)}
-          ${t.secoes ? secoesHtml(t) : `<div class="pq-folha-corpo${prosa ? " pq-prosa" : ""}">${esc(t.corpo)}</div>`}
-          <div class="pq-folha-pauta"><h2>Suas anotações e respostas</h2><div class="pq-linhas"></div></div>
+          ${t.secoes ? secoesHtml(t) : `<div class="pq-folha-corpo${prosa ? " pq-prosa" : ""}${corpoEmColunas(t) ? " pq-colunas" : ""}">${esc(t.corpo)}</div>`}
+          ${t.pergunta ? `<div class="pq-folha-pergunta">
+            <h2>Pense e responda</h2>
+            <p>${esc(t.pergunta)}</p>
+            <div class="pq-linhas"></div>
+          </div>` : ""}
           <div class="pq-folha-atividade">
             <h2>Agora é com você</h2>
-            <ol>${t.atividade.map(a => `<li>${esc(a)}</li>`).join("")}</ol>
+            <ol>${t.atividade.map(a => `<li>${esc(a)}</li>`).join("")}${t.agora ? `<li>${esc(t.agora)}</li>` : ""}</ol>
           </div>
-          <div class="pq-folha-rodape"><span>${esc(t.fonte)}</span><span>App Professor Cansado · Biblioteca Viva</span></div>
+          ${fonteFolha(t) ? `<div class="pq-folha-rodape"><span>${esc(fonteFolha(t))}</span></div>` : ""}
         </article>
       </div>
-      ${(t.gabarito || t.adaptacao) ? `<section class="pq-painel pq-nao-imprime" style="margin-bottom:20px" aria-label="Para o professor: gabarito e adaptação">
+      ${(t.gabarito || t.adaptacao || t.contexto) ? `<section class="pq-painel pq-nao-imprime" style="margin-bottom:20px" aria-label="Para o professor: gabarito e adaptação">
           <h2>Para o professor</h2>
+          ${t.contexto ? `<p>${esc(t.contexto)}</p>` : ""}
+          ${t.fonteConferencia ? `<p class="pq-painel-sub">Trecho conferido em: ${esc(t.fonteConferencia)}</p>` : ""}
           ${(t.anos || t.tema) ? `<p class="pq-painel-sub">${esc([t.tema, (t.anos||[]).join(" · ")].filter(Boolean).join(" — "))}</p>` : ""}
           ${(t.estado || t.interdisciplinar) ? `<p class="pq-painel-sub">${esc([[t.cidade, t.estado, t.regiao].filter(Boolean).join(" · "), (t.interdisciplinar||[]).length ? "Interdisciplinar: " + t.interdisciplinar.join(" + ") : ""].filter(Boolean).join(" — "))}</p>` : ""}
           ${t.gabarito ? `<p><b>Gabarito comentado</b></p><ol>${t.gabarito.map(g => `<li>${esc(g)}</li>`).join("")}</ol>` : ""}
@@ -832,8 +867,13 @@
     });
     const b = document.getElementById("pq-imprimir");
     if (b) b.addEventListener("click", () => {
+      const t = textoPorId(id);
+      const tituloAntes = document.title;
+      // Folha neutra: o navegador carimba o título da aba no topo da
+      // impressão; durante a impressão ele é só o título do texto.
+      if (t) document.title = t.titulo;
       document.body.classList.add("pq-imprimindo");
-      const limpa = () => { document.body.classList.remove("pq-imprimindo"); window.removeEventListener("afterprint", limpa); };
+      const limpa = () => { document.body.classList.remove("pq-imprimindo"); document.title = tituloAntes; window.removeEventListener("afterprint", limpa); };
       window.addEventListener("afterprint", limpa);
       window.print();
       setTimeout(limpa, 1500);
