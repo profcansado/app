@@ -114,6 +114,48 @@
 .pq-texto-capa{height:14px;border:var(--pq-borda);border-radius:8px;margin-bottom:12px}
 .pq-texto-card .pq-autor{font-weight:800;color:#5A6484;font-size:13.5px;text-transform:uppercase;letter-spacing:.6px}
 
+/* seletor de etapa da Biblioteca (2026-12-15, pedido de Igor): etapa é a
+   primeira decisão — botões grandes, estado ativo óbvio, contagem visível */
+.pq-etapas{margin:0 0 18px}
+.pq-etapas-rotulo{display:block;margin:0 0 10px}
+.pq-etapas-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.pq-etapa-btn{font:inherit;text-align:left;cursor:pointer;background:var(--pq-branco);color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:18px;box-shadow:5px 5px 0 var(--pq-tinta);padding:14px 16px;
+  min-height:86px;display:flex;flex-direction:column;gap:2px;transition:transform .12s,box-shadow .12s}
+.pq-etapa-btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--pq-tinta)}
+.pq-etapa-btn b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:19px;text-transform:uppercase;line-height:1.05}
+.pq-etapa-btn span{font-weight:700;font-size:13px;opacity:.85}
+.pq-etapa-btn small{margin-top:auto;font-weight:900;font-size:12.5px;text-transform:uppercase;letter-spacing:.6px;opacity:.75}
+.pq-etapa-btn[aria-pressed="true"]{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pq-tinta)}
+.pq-etapa-todos[aria-pressed="true"]{background:var(--pq-tinta);color:var(--pq-creme)}
+.pq-etapa-fi[aria-pressed="true"]{background:var(--pq-amarelo)}
+.pq-etapa-fii[aria-pressed="true"]{background:var(--pq-azul);color:#fff}
+.pq-etapa-em[aria-pressed="true"]{background:var(--pq-verde);color:#fff}
+.pq-etapas-nota{font-weight:600;font-size:14.5px;color:#3D4666;margin:12px 0 0}
+@media(max-width:760px){.pq-etapas-grade{grid-template-columns:1fr 1fr}.pq-etapa-btn{min-height:80px;padding:12px 14px}.pq-etapa-btn b{font-size:17px}}
+
+/* folha em CAIXA ALTA — Fundamental I (2026-12-15, pedido de Igor):
+   letra de forma maiúscula, fonte sem serifa, corpo maior e espaçamento
+   generoso para alfabetização; vale na tela e na impressão */
+.pq-folha.pq-caixa-alta h1{text-transform:uppercase}
+.pq-folha.pq-caixa-alta .pq-folha-nome{text-transform:uppercase}
+.pq-folha.pq-caixa-alta .pq-folha-corpo,
+.pq-folha.pq-caixa-alta .pq-folha-corpo.pq-prosa{font-family:'Inter',Arial,sans-serif;text-transform:uppercase;
+  font-size:18.5px;line-height:1.95;letter-spacing:.4px}
+.pq-folha.pq-caixa-alta .pq-folha-corpo.pq-colunas{column-count:1;text-align:left}
+.pq-folha.pq-caixa-alta .pq-folha-secoes{text-transform:uppercase;font-size:17.5px;line-height:1.9;letter-spacing:.4px}
+.pq-folha.pq-caixa-alta .pq-folha-figura figcaption{text-transform:uppercase;font-size:13.5px;line-height:1.7}
+.pq-folha.pq-caixa-alta .pq-folha-pergunta p{text-transform:uppercase;font-size:17px;line-height:1.75;letter-spacing:.3px}
+.pq-folha.pq-caixa-alta .pq-folha-atividade ol{text-transform:uppercase;font-size:16px;line-height:1.8;letter-spacing:.3px}
+.pq-folha.pq-caixa-alta .pq-folha-rodape{text-transform:uppercase}
+@media(max-width:700px){
+  .pq-folha.pq-caixa-alta .pq-folha-corpo,
+  .pq-folha.pq-caixa-alta .pq-folha-corpo.pq-prosa{font-size:16.5px;line-height:1.85}
+  .pq-folha.pq-caixa-alta .pq-folha-secoes{font-size:16px}
+  .pq-folha.pq-caixa-alta .pq-folha-pergunta p{font-size:15.5px}
+  .pq-folha.pq-caixa-alta .pq-folha-atividade ol{font-size:15px}
+}
+
 /* folha A4 */
 .pq-folha-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:34px}
 .pq-folha{background:#fff;color:#17203A;width:min(210mm,100%);min-height:297mm;border:var(--pq-borda);
