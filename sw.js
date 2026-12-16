@@ -9,12 +9,12 @@
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v33";
+const CACHE = "app-pc-v34";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=onda1",
+  "./css/style.css?v=enemoficial1",
   "./css/parque.css?v=onda1",
   "./css/app.css?v=onda1",
   "./css/imprimiveis.css?v=onda1",
@@ -41,12 +41,13 @@ const SHELL = [
   "./js/conteudo-sequencias.js?v=onda1",
   "./js/conteudo-avaliacao.js?v=onda1",
   "./js/conteudo-gestao.js?v=onda1",
-  "./js/conteudo-enem.js?v=onda1",
+  "./js/conteudo-enem.js?v=enemoficial1",
+  "./js/conteudo-enem-oficial.js?v=enemoficial1",
   "./js/conteudo-redacoes-nota1000.js?v=onda1",
   "./js/views-sequencias.js?v=onda1",
   "./js/views-avaliacao.js?v=onda1",
   "./js/views-gestao.js?v=onda1",
-  "./js/views-enem-treino.js?v=onda1",
+  "./js/views-enem-treino.js?v=enemoficial1",
   "./js/views-turmas.js?v=onda1",
   "./js/views-imprimiveis.js?v=onda1",
   "./js/views-plano-bimestre.js?v=onda1",
