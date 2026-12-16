@@ -119,14 +119,20 @@
 .pq-folha{background:#fff;color:#17203A;width:min(210mm,100%);min-height:297mm;border:var(--pq-borda);
   border-radius:6px;box-shadow:10px 10px 0 var(--pq-tinta);padding:16mm 15mm 13mm;display:flex;flex-direction:column}
 .pq-folha-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:3px solid var(--pq-tinta);padding-bottom:10px;margin-bottom:14px}
-.pq-folha-marca{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:.6px}
-.pq-folha-marca small{display:block;font-family:'Inter',Arial,sans-serif;font-weight:700;font-size:10.5px;color:#5A6484;letter-spacing:1.2px}
-.pq-folha-selo{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:11px;text-transform:uppercase;
-  border:2.5px solid var(--pq-tinta);border-radius:999px;padding:4px 12px;transform:rotate(2deg);white-space:nowrap}
+/* folha neutra (2026-12-15): topo só com a área do conhecimento */
+.pq-folha-area{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;font-size:13px;letter-spacing:1.6px;color:#5A6484}
 .pq-folha h1{font-size:30px;margin:0 0 4px}
 .pq-folha .pq-folha-autor{font-weight:800;color:#5A6484;text-transform:uppercase;letter-spacing:.8px;font-size:13px;margin:0 0 16px}
 .pq-folha-corpo{font-size:17.5px;line-height:1.85;white-space:pre-wrap;font-family:Georgia,'Times New Roman',serif}
 .pq-folha-corpo.pq-prosa{font-family:'Inter',Arial,sans-serif;font-size:16px;line-height:1.75}
+/* texto longo (>600 palavras): 2 colunas, leitura de jornal/revista;
+   pergunta final e Agora é com você ficam fora, em largura total */
+.pq-folha-corpo.pq-colunas{column-count:2;column-gap:30px;column-rule:1px solid #D8DCEA;font-size:14.5px;line-height:1.62;text-align:justify}
+@media(max-width:640px){.pq-folha-corpo.pq-colunas{column-count:1;text-align:left}}
+.pq-folha-pergunta{margin-top:22px}
+.pq-folha-pergunta h2{font-size:13px;text-transform:uppercase;letter-spacing:.8px;margin:0 0 6px;color:#5A6484}
+.pq-folha-pergunta p{font-size:15.5px;font-weight:600;line-height:1.55;margin:0 0 4px}
+.pq-folha-pergunta .pq-linhas{height:100px;margin-bottom:16px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#C9CFE4 31px,#C9CFE4 33px)}
 .pq-folha-atividade{margin-top:auto;border:2.5px solid var(--pq-tinta);border-radius:14px;padding:13px 16px;background:var(--pq-creme)}
 .pq-folha-atividade h2{font-size:15px;text-transform:uppercase;margin:0 0 7px}
 .pq-folha-atividade ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.55}
@@ -359,7 +365,10 @@ form.search-big{border:var(--pq-borda)!important;box-shadow:5px 5px 0 var(--pq-t
 @media print{
   .pq-folha-corpo{font-size:15.5px;line-height:1.65}
   .pq-folha-corpo.pq-prosa{font-size:14.5px;line-height:1.6}
+  .pq-folha-corpo.pq-colunas{font-size:13.5px;line-height:1.55}
   .pq-folha-pauta .pq-linhas{height:96px}
+  .pq-folha-pergunta .pq-linhas{height:99px}
+  .pq-folha-atividade{break-inside:avoid}
   .pq-folha h1{font-size:26px}
 }
 
