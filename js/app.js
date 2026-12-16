@@ -214,10 +214,10 @@
       <form class="topbar-search" id="top-search"><input type="search" name="q" placeholder="Buscar planejamento, tema, matéria…" aria-label="Buscar"><button type="submit">Buscar</button></form>
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
-        <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
         <a href="#/materias" class="${on("materias")}"${cur("materias")}>Aulas</a>
-        <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
+        <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
+        <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
         <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
@@ -1857,9 +1857,7 @@
       busca: "Buscar · App Professor Cansado",
       login: "Entrar · App Professor Cansado"
     };
-    document.title = app.querySelector(".login-screen") ? "Entrar · App Professor Cansado"
-      : TITULOS[parts[0] || ""] ||
-      (h1txt ? h1txt + " · App Professor Cansado" : "App Professor Cansado");
+    document.title = "app profcansado";
     app.classList.remove("tela-entra"); void app.offsetWidth; app.classList.add("tela-entra");
     if (voltar) requestAnimationFrame(() => window.scrollTo(0, scrollPos[destino]));
   };
