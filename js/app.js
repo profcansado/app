@@ -1076,7 +1076,14 @@
         });
         // imprimir
         const bp = document.getElementById("btn-print");
-        if (bp) bp.addEventListener("click", () => window.print());
+        if (bp) bp.addEventListener("click", () => {
+          const tituloAntes = document.title;
+          document.title = lesson.title;
+          const limpa = () => { document.title = tituloAntes; window.removeEventListener("afterprint", limpa); };
+          window.addEventListener("afterprint", limpa);
+          window.print();
+          setTimeout(limpa, 60000);
+        });
       }, 0);
       return html;
     }).catch(() => viewError("Não consegui carregar esta aula. Verifique sua conexão e tente de novo."));

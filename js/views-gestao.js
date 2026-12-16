@@ -133,9 +133,13 @@
         c.style.display = "none";
       }
     });
+    const tituloAntes = document.title;
+    const card = apenasId ? document.getElementById("gestao-" + apenasId) : null;
+    document.title = card ? card.querySelector("h3").textContent.trim() : "Gestão de turma";
     document.body.classList.add("pq-imprimindo");
     const limpa = () => {
       document.body.classList.remove("pq-imprimindo");
+      document.title = tituloAntes;
       escondidos.forEach(([c, d]) => { c.style.display = d; });
       window.removeEventListener("afterprint", limpa);
     };

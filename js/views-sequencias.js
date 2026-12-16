@@ -35,8 +35,11 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     } else fallback();
   }
   function imprimir() {
+    const tituloAntes = document.title;
+    const h1 = document.querySelector(".pq-folha h1");
+    if (h1) document.title = h1.textContent.trim();
     document.body.classList.add("pq-imprimindo");
-    const limpa = () => { document.body.classList.remove("pq-imprimindo"); window.removeEventListener("afterprint", limpa); };
+    const limpa = () => { document.body.classList.remove("pq-imprimindo"); document.title = tituloAntes; window.removeEventListener("afterprint", limpa); };
     window.addEventListener("afterprint", limpa);
     window.print();
     setTimeout(limpa, 1500);
@@ -51,6 +54,9 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   function textoPorId(id) {
     const lista = (window.PACK_PARQUE && window.PACK_PARQUE.textos) || [];
     return lista.find(t => t.id === id);
+  }
+  function autorReal(tex) {
+    return tex && !/Professor Cansado/.test(tex.autor || "");
   }
   function minutos(seq) {
     return seq.aulas.reduce((s, a) => s + (parseInt(a.duracao, 10) || 0), 0);
@@ -109,7 +115,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       linhas.push("AULA " + (i + 1) + " — " + a.titulo + " (" + a.duracao + ")");
       linhas.push("Abertura: " + a.abertura);
       if (din) linhas.push("Dinâmica: " + din.titulo + " (" + din.tempoMin + " min)");
-      if (tex) linhas.push("Texto: " + tex.titulo + " — " + tex.autor);
+      if (tex) linhas.push("Texto: " + tex.titulo + (autorReal(tex) ? " — " + tex.autor : ""));
       linhas.push("Atividade: " + a.atividade);
       linhas.push("Fechamento: " + a.fechamento);
       linhas.push("Materiais: " + a.materiais);
@@ -121,18 +127,18 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   function folhaSeq(seq) {
     return `<article class="pq-folha" aria-label="Plano imprimível da sequência ${esc(seq.titulo)}">
       <div class="pq-folha-topo">
-        <div><b>Sequências prontas</b><br><small>App Professor Cansado · ${esc(seq.materia)}</small></div>
+        <div><b>Plano de sequência</b><br><small>${esc(seq.materia)}</small></div>
         <span class="pq-tag pq-tag-amarelo">${esc(ETAPA[seq.etapa] || seq.etapa)} · ${esc(seq.anos)}</span>
       </div>
       <h1>${esc(seq.titulo)}</h1>
       <p><b>Objetivo:</b> ${esc(seq.objetivo)}</p>
-      <div class="pq-folha-corpo">${seq.aulas.map((a, i) => {
+      <div class="pq-folha-corpo pq-corpo-html">${seq.aulas.map((a, i) => {
         const din = dinamicaPorId(a.dinamicaId);
         const tex = a.textoId ? textoPorId(a.textoId) : null;
         return `<h2>Aula ${i + 1} — ${esc(a.titulo)} (${esc(a.duracao)})</h2>
         <p><b>Abertura:</b> ${esc(a.abertura)}</p>
         ${din ? `<p><b>Dinâmica:</b> ${esc(din.titulo)} (${din.tempoMin} min · ${esc(din.materiais)})</p>` : ""}
-        ${tex ? `<p><b>Texto:</b> “${esc(tex.titulo)}”, de ${esc(tex.autor)} (Biblioteca Viva, 1 página)</p>` : ""}
+        ${tex ? `<p><b>Texto:</b> “${esc(tex.titulo)}”${autorReal(tex) ? ", de " + esc(tex.autor) : ""} (texto de 1 página)</p>` : ""}
         <p><b>Atividade:</b> ${esc(a.atividade)}</p>
         <p><b>Fechamento:</b> ${esc(a.fechamento)}</p>
         <p><b>Materiais:</b> ${esc(a.materiais)}</p>`;
@@ -141,7 +147,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <h2>Textos para o diário de classe</h2>
         <ol>${seq.aulas.map(a => `<li>${esc(a.diario)}</li>`).join("")}</ol>
       </div>
-      <div class="pq-folha-rodape"><span>${seq.aulas.length} aulas · ${minutos(seq)} min no total</span><span>App Professor Cansado · Sequências prontas</span></div>
+      <div class="pq-folha-rodape"><span>${seq.aulas.length} aulas · ${minutos(seq)} min no total</span></div>
     </article>`;
   }
 

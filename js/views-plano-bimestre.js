@@ -340,7 +340,6 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       });
       linhas.push("");
     });
-    linhas.push("Montado no App Professor Cansado, a partir do acervo do app.");
     return linhas.join("\n");
   }
 
@@ -363,7 +362,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     }).join("");
     return "<article class=\"pb-folha\" aria-label=\"Folha A4 do plano do bimestre\">" +
       "<header class=\"pb-folha-cab\">" +
-        "<div><p class=\"pb-folha-kicker\">App Professor Cansado · Plano do Bimestre</p>" +
+        "<div><p class=\"pb-folha-kicker\">Plano do bimestre</p>" +
         "<h1>" + esc(plano.materia) + " · " + esc(plano.anoLabel) + "</h1>" +
         "<p class=\"pb-folha-sub\">" + esc(plano.nivelLabel) + " · " + plano.bimestre + "º bimestre · " +
           plano.semanas + " semanas · " + plano.aulasSemana + " aula(s) por semana</p></div>" +
@@ -373,7 +372,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         "<th scope=\"col\">Semana</th><th scope=\"col\">Aula</th><th scope=\"col\">Tipo</th>" +
         "<th scope=\"col\">BNCC</th><th scope=\"col\">Feito</th>" +
       "</tr></thead><tbody>" + linhas + "</tbody></table>" +
-      "<footer class=\"pb-folha-rodape\">Plano montado a partir do acervo do App Professor Cansado. " +
+      "<footer class=\"pb-folha-rodape\">" +
       "Marque ☐ conforme aplicar cada aula.</footer></article>";
   }
 
@@ -713,9 +712,12 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     persistir(false);
     var wrap = document.getElementById("pb-folha-wrap");
     if (wrap) wrap.innerHTML = folhaHTML(estado.plano);
+    var tituloAntes = document.title;
+    document.title = "Plano do bimestre — " + estado.plano.materia + " · " + estado.plano.anoLabel;
     document.body.classList.add("pq-imprimindo");
     var limpa = function () {
       document.body.classList.remove("pq-imprimindo");
+      document.title = tituloAntes;
       window.removeEventListener("afterprint", limpa);
     };
     window.addEventListener("afterprint", limpa);

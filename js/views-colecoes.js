@@ -48,8 +48,11 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     } else fallback();
   }
   function imprimir() {
+    const tituloAntes = document.title;
+    const h1 = document.querySelector(".col-folha h1");
+    if (h1) document.title = h1.textContent.trim();
     document.body.classList.add("pq-imprimindo");
-    const limpa = () => { document.body.classList.remove("pq-imprimindo"); window.removeEventListener("afterprint", limpa); };
+    const limpa = () => { document.body.classList.remove("pq-imprimindo"); document.title = tituloAntes; window.removeEventListener("afterprint", limpa); };
     window.addEventListener("afterprint", limpa);
     window.print();
     setTimeout(limpa, 1500);
@@ -120,7 +123,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   function folhaPlano(col, p) {
     return `<article class="pq-folha col-folha" aria-label="Plano imprimível: ${esc(p.titulo)}">
       <div class="pq-folha-topo">
-        <div><b>${esc(col.nome)}</b><br><small>App Professor Cansado · coleção especial</small></div>
+        <div><b>${esc(col.nome)}</b><br><small>Plano de aula</small></div>
         <span class="pq-tag pq-tag-amarelo">${esc(p.serie)} · EM</span>
       </div>
       <h1>${esc(p.titulo)}</h1>
@@ -139,7 +142,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <h2>Diário de classe</h2><p>${esc(p.diario)}</p>
         <h2>Referências</h2>${lista(p.referencias)}
       </div>
-      <div class="pq-folha-rodape"><span>${esc(col.nome)}</span><span>App Professor Cansado</span></div>
+      <div class="pq-folha-rodape"><span>${esc(col.nome)}</span><span>${esc(p.serie)} · Ensino Médio</span></div>
     </article>`;
   }
 

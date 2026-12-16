@@ -254,7 +254,7 @@
     }
     return '<article class="adp-folha adp-folha--' + f.nivel + '" aria-label="Folha adaptada: ' + esc(f.titulo) + '">' +
       '<header class="adp-folha-topo">' +
-        '<div class="adp-marca">App Professor Cansado<small>Folha adaptada' + (f.meta ? " · " + esc(f.meta) : "") + "</small></div>" +
+        '<div class="adp-marca">Folha adaptada' + (f.meta ? "<small>" + esc(f.meta) + "</small>" : "") + "</div>" +
         '<span class="adp-selo adp-selo--' + f.nivel + '">' + esc(f.selo) + "</span>" +
       "</header>" +
       '<div class="adp-nome"><span>Nome:</span><span>Turma:</span><span>Data:</span></div>' +
@@ -289,7 +289,7 @@
         ? '<div class="adp-lembrar"><h3>Para lembrar</h3><ul>' +
           f.checklist.map(function (item) { return "<li>☐ " + esc(item) + "</li>"; }).join("") + "</ul></div>"
         : "") +
-      '<footer class="adp-rodape"><span>Folha gerada no App Professor Cansado a partir do conteúdo da aula.</span><span>' + esc(f.selo) + "</span></footer>" +
+      '<footer class="adp-rodape"><span>Folha adaptada a partir do conteúdo da aula.</span><span>' + esc(f.selo) + "</span></footer>" +
     "</article>";
   }
 
@@ -461,11 +461,14 @@
       document.body.appendChild(alvo);
     }
     alvo.innerHTML = folhaHTML(ctx, nivel);
+    var tituloAntes = document.title;
+    document.title = gerarFolha(ctx, nivel).titulo;
     document.body.classList.add("pq-imprimindo");
     document.body.classList.add("pq-imprimindo-adaptar");
     var limpa = function () {
       document.body.classList.remove("pq-imprimindo");
       document.body.classList.remove("pq-imprimindo-adaptar");
+      document.title = tituloAntes;
       window.removeEventListener("afterprint", limpa);
     };
     window.addEventListener("afterprint", limpa);

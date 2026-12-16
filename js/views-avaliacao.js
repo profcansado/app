@@ -43,9 +43,13 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   function imprimir(ocultarId) {
     const alvo = ocultarId ? document.getElementById(ocultarId) : null;
     if (alvo) alvo.style.display = "none";
+    const tituloAntes = document.title;
+    const folha = document.querySelector(".pq-folha h1, .pq-folha-topo b");
+    if (folha) document.title = folha.textContent.trim();
     document.body.classList.add("pq-imprimindo");
     const limpa = () => {
       document.body.classList.remove("pq-imprimindo");
+      document.title = tituloAntes;
       if (alvo) alvo.style.display = "";
       window.removeEventListener("afterprint", limpa);
     };
@@ -100,30 +104,30 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     const titulo = m.titulo || "Avaliação";
     return `<article class="pq-folha" id="av-folha-questoes" aria-label="Folha da avaliação montada">
       <div class="pq-folha-topo">
-        <div><b>${esc(titulo)}</b><br><small>App Professor Cansado · Avaliação</small></div>
+        <div><b>${esc(titulo)}</b><br><small>Avaliação</small></div>
         <span class="pq-tag pq-tag-amarelo">${qs.length} questão(ões)</span>
       </div>
       <p>Nome: ________________________________________ Turma: __________ Data: ____/____/________</p>
-      <div class="pq-folha-corpo">
+      <div class="pq-folha-corpo pq-corpo-html">
         ${qs.map((q, i) => `<div class="x-question">
           <p><b>${i + 1}.</b> ${esc(q.enunciado)}</p>
           <div class="x-options">${q.alternativas.map((a, j) =>
             `<span class="x-option"><b>${LETRAS[j]})</b> ${esc(a)}</span>`).join("")}</div>
         </div>`).join("")}
       </div>
-      <div class="pq-folha-rodape"><span>Boa prova!</span><span>App Professor Cansado · Avaliação</span></div>
+      <div class="pq-folha-rodape"><span>Boa prova!</span></div>
     </article>
     <article class="pq-folha" id="av-folha-gabarito" style="margin-top:24px" aria-label="Gabarito comentado da avaliação montada">
       <div class="pq-folha-topo">
         <div><b>Gabarito comentado</b><br><small>${esc(titulo)} · uso do professor</small></div>
         <span class="pq-tag pq-tag-rosa">Não entregar ao aluno</span>
       </div>
-      <div class="pq-folha-corpo">
+      <div class="pq-folha-corpo pq-corpo-html">
         ${qs.map((q, i) => `<p><b>${i + 1}. ${LETRAS[q.correta]})</b> ${esc(q.alternativas[q.correta])}<br>
           <small>${esc(q.materia)} · ${esc(ETAPA[q.etapa] || q.etapa)} · ${esc(q.ano)} · BNCC ${esc(q.bncc)}</small><br>
           ${esc(q.gabarito)}</p>`).join("")}
       </div>
-      <div class="pq-folha-rodape"><span>Gabarito que ensina: use para corrigir com a turma</span><span>App Professor Cansado · Avaliação</span></div>
+      <div class="pq-folha-rodape"><span>Gabarito que ensina: use para corrigir com a turma</span></div>
     </article>`;
   }
   function painelMontada() {
@@ -247,12 +251,12 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       </div>
       <article class="pq-folha" aria-label="Rubrica imprimível: ${esc(sel.titulo)}">
         <div class="pq-folha-topo">
-          <div><b>Rubrica de avaliação</b><br><small>App Professor Cansado · ${esc(sel.materia)}</small></div>
+          <div><b>Rubrica de avaliação</b><br><small>${esc(sel.materia)}</small></div>
           <span class="pq-tag pq-tag-amarelo">${esc(ETAPA[sel.etapa] || sel.etapa)}</span>
         </div>
         <h1>${esc(sel.titulo)}</h1>
         <p>Aluno(a): ________________________________________ Turma: __________ Data: ____/____/________</p>
-        <div class="pq-folha-corpo">
+        <div class="pq-folha-corpo pq-corpo-html">
           ${sel.criterios.map(c => `<h2>${esc(c.nome)}</h2>
             <ol>${c.niveis.map((n, i) => `<li><b>Nível ${i + 1}:</b> ${esc(n)}</li>`).join("")}</ol>`).join("")}
         </div>
@@ -260,7 +264,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
           <p>Um ponto forte: _______________________________________________________________</p>
           <p>Próximo passo: _______________________________________________________________</p>
         </div>
-        <div class="pq-folha-rodape"><span>Nível 1 = inicial · Nível 4 = avançado</span><span>App Professor Cansado · Avaliação</span></div>
+        <div class="pq-folha-rodape"><span>Nível 1 = inicial · Nível 4 = avançado</span></div>
       </article>
     </div>`;
   }

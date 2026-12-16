@@ -197,7 +197,7 @@
 
   // ---------- folha imprimível / exportar (impressão é o PDF) ----------
   function textoDoPlano(titulo, turma, itens) {
-    const linhas = [titulo, "App Professor Cansado · " + dataHoje()];
+    const linhas = [titulo, dataHoje()];
     if (turma) {
       linhas.push("Turma: " + turma.nome +
         (turma.ano ? " (" + turma.ano + ")" : "") +
@@ -227,7 +227,7 @@
         <button type="button" class="pq-btn" id="pq-folha-fechar">Fechar folha</button>
       </div>
       <article class="card" aria-label="Folha imprimível: ${esc(titulo)}">
-        <p class="pq-rotulo">App Professor Cansado · Plano de aula · ${esc(dataHoje())}</p>
+        <p class="pq-rotulo">Plano de aula · ${esc(dataHoje())}</p>
         <h3>${esc(titulo)}</h3>
         ${turma ? `<div class="pq-tags">
           <span class="pq-tag pq-tag-azul">${esc(turma.nome)}${turma.ano ? " · " + esc(turma.ano) : ""}</span>
@@ -242,11 +242,11 @@
             ${r.detalhe ? `<span class="pq-tag pq-tag-amarelo">${esc(r.detalhe)}</span>` : ""}</p>
             ${r.resumo ? `<p>${esc(r.resumo)}</p>` : ""}
             ${r.diario ? `<p><b>Diário:</b> ${esc(r.diario)}</p>` : ""}
-            ${r.resolvido ? "" : `<p>Item salvo, mas não encontrado no acervo atual — confira se ele ainda existe no app.</p>`}
+            ${r.resolvido ? "" : `<p>Item salvo, mas não encontrado no acervo atual — confira se ele ainda existe neste acervo.</p>`}
           </li>`;
         }).join("")}</ol>`
         : `<p>Nenhum item nesta folha ainda — adicione itens à coleção e gere de novo.</p>`}
-        <p class="pq-contagem">Gerado no App Professor Cansado. Para guardar em PDF, use “Imprimir / salvar PDF” e escolha “Salvar como PDF”.</p>
+        <p class="pq-contagem pq-nao-imprime">Para guardar em PDF, use “Imprimir / salvar PDF” e escolha “Salvar como PDF”.</p>
       </article>`;
     const imprimir = document.getElementById("pq-folha-imprimir");
     if (imprimir) imprimir.addEventListener("click", imprimirFolha);
@@ -258,9 +258,13 @@
     return true;
   }
   function imprimirFolha() {
+    const tituloAntes = document.title;
+    const h3 = document.querySelector("#pq-folha-exportacao article h3");
+    if (h3) document.title = h3.textContent.trim();
     document.body.classList.add("pq-imprimindo");
     const limpa = () => {
       document.body.classList.remove("pq-imprimindo");
+      document.title = tituloAntes;
       window.removeEventListener("afterprint", limpa);
     };
     window.addEventListener("afterprint", limpa);

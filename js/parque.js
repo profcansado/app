@@ -1591,7 +1591,7 @@
       const titulo = estado.titulo || "Minha turma";
       return `<article class="pq-mapa-folha${afixar ? " pq-mapa-folha-afixar" : ""}">
         <header>
-          <div><p class="pq-folha-kicker">App Professor Cansado · Mapa da sala</p>
+          <div><p class="pq-folha-kicker">Mapa da sala</p>
           <h1>${afixar ? "Onde eu sento? · " : ""}${esc(titulo)}</h1></div>
           <p class="pq-folha-data">${esc(mapaDataBR(estado.data))}<br>${estado.lugares.filter(Boolean).length} alunos · ${estado.fileiras} fileiras × ${estado.colunas} colunas${estado.formato === "duplas" ? " · duplas" : ""}</p>
         </header>
@@ -1599,7 +1599,7 @@
         ${linhas.join("")}
         ${estado.extras.length ? `<p class="pq-folha-extras"><b>Sem lugar neste mapa:</b> ${estado.extras.map(esc).join(", ")}</p>` : ""}
         ${afixar ? "" : `<div class="pq-folha-obs"><b>Observações</b><span></span><span></span></div>`}
-        <footer>Gerado no App Professor Cansado — mapa salvo neste aparelho, sem enviar a lista para servidor nenhum.</footer>
+        <footer>Mapa salvo neste aparelho, sem enviar a lista para servidor nenhum.</footer>
       </article>`;
     }
     $id("pq-mapa-pdf").addEventListener("click", () => {
@@ -1607,8 +1607,10 @@
       salvar();
       const alvo = $id("pq-mapa-impressao");
       alvo.innerHTML = folhaHTML(false) + ($id("pq-mapa-afixar").checked ? folhaHTML(true) : "");
+      const tituloAntes = document.title;
+      document.title = "Mapa da sala — " + (estado.titulo || "Minha turma");
       document.body.classList.add("pq-imprimindo-mapa");
-      const limpa = () => { document.body.classList.remove("pq-imprimindo-mapa"); window.removeEventListener("afterprint", limpa); };
+      const limpa = () => { document.body.classList.remove("pq-imprimindo-mapa"); document.title = tituloAntes; window.removeEventListener("afterprint", limpa); };
       window.addEventListener("afterprint", limpa);
       window.print();
       setTimeout(limpa, 60000);

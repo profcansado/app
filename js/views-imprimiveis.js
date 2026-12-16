@@ -441,7 +441,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   }
   function cabecalhoFolha(estado, selo, comNome) {
     return '<div class="imp-folha-topo">' +
-      '<div><p class="imp-kicker">App Professor Cansado · Imprimíveis</p>' +
+      '<div><p class="imp-kicker">Atividade de revisão</p>' +
       '<h2 class="imp-folha-titulo">' + esc(tituloFolha(estado)) + "</h2></div>" +
       '<span class="imp-selo imp-selo-' + esc(selo.cor) + '">' + esc(selo.texto) + "</span></div>" +
       (comNome
@@ -453,7 +453,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   }
   function rodapeFolha(texto) {
     return '<div class="imp-folha-rodape"><span>' + esc(texto) +
-      '</span><span>Gerado no App Professor Cansado</span></div>';
+      '</span></div>';
   }
   function folha(estado, selo, comNome, corpo, rodape, extraClasse) {
     return '<article class="imp-folha' + (extraClasse ? " " + extraClasse : "") + '">' +
@@ -790,9 +790,12 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     imprimirEl.addEventListener("click", function () {
       lerCampos(); render();
       if (imprimirEl.disabled) return;
+      var tituloAntes = document.title;
+      document.title = tituloFolha(estado);
       document.body.classList.add("pq-imprimindo");
       var limpa = function () {
         document.body.classList.remove("pq-imprimindo");
+        document.title = tituloAntes;
         window.removeEventListener("afterprint", limpa);
       };
       window.addEventListener("afterprint", limpa);
