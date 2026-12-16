@@ -276,7 +276,6 @@ a.card:hover{transform:translate(-3px,-3px) rotate(-.3deg);box-shadow:10px 10px 
 .card .tag.yellow{background:var(--pq-amarelo);color:var(--pq-tinta)}
 .card .tag.green{background:var(--pq-verde);color:#fff}
 .card .meta{color:#5A6484;font-weight:700}.card .meta b{color:var(--pq-azul)}
-.subject-img{border:var(--pq-borda);border-radius:14px}
 .lesson-item{background:#fff;border:var(--pq-borda);border-radius:18px;box-shadow:5px 5px 0 var(--pq-tinta);color:var(--pq-tinta)}
 .lesson-item:hover{border-color:var(--pq-tinta);transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pq-tinta)}
 .lesson-num{border:var(--pq-borda);border-radius:12px;font-family:'Archivo',Arial,sans-serif}
