@@ -945,3 +945,10 @@ body.pq-imprimindo .col-folha{display:block}
   .col-cab{padding:18px}
   .col-leitor{padding:20px 18px;font-size:15.5px}
 }
+
+/* ENEM organizado: hero rosa intocado + grade de cards; cada
+   conteúdo na sua página, como Ferramentas (2026-12-16) */
+.enem-chips a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.enem-cards{margin-top:26px}
+.enem-voltar{margin:0 0 6px}
+.enem-pagina-titulo{margin-top:10px}
