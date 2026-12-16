@@ -1763,7 +1763,7 @@
     if (window.PackParque && (r === "dinamicas" || r === "biblioteca" || r === "texto" || r === "ferramentas")) {
       if (r === "dinamicas") { app.innerHTML = topbar("dinamicas") + '<main class="wrap">' + PackParque.viewDinamicas(query) + "</main>" + footer(); PackParque.bindDinamicas(query); }
       else if (r === "biblioteca") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewBiblioteca(query) + "</main>" + footer(); PackParque.bindBiblioteca(query); }
-      else if (r === "texto") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewTexto(a) + "</main>" + footer(); PackParque.bindTexto(a); }
+      else if (r === "texto") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewTexto(a, query) + "</main>" + footer(); PackParque.bindTexto(a); }
       else {
         app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas() + promptSectionHTML() + "</main>" + footer();
         PackParque.bindFerramentas(); bindPrompts();

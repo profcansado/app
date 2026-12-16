@@ -738,16 +738,33 @@
           return `<button class="pq-chip" data-pq-bfiltro="${campo}:${esc(v)}" aria-pressed="${valorAtual === v}" ${n===0&&valorAtual!==v?'disabled title="Sem resultado com os outros filtros"':""}>${esc(r)} <small>(${n})</small></button>`;
         }).join("")}
       </div>`;
+    // Seletor de etapa intuitivo (2026-12-15, pedido de Igor): etapa é a
+    // primeira decisão do professor — botões grandes no topo, não escondida
+    // em "Mais filtros". Contagem respeita os outros filtros ativos.
+    const contaEtapa = v => P.textos.filter(t => combina(t, { materia, etapa: v, tipo, ano, tema, regiao, estado })).length;
+    const botaoEtapa = (v, nome, detalhe) => `
+        <button type="button" class="pq-etapa-btn pq-etapa-${v || "todos"}" data-pq-bfiltro="etapa:${v}" aria-pressed="${etapa === v}">
+          <b>${nome}</b><span>${detalhe}</span><small>${contaEtapa(v)} texto(s)</small>
+        </button>`;
     return `<div class="pq">
       <div class="pq-cab"><h1>Biblioteca <span class="pq-marcado">Viva</span></h1>
       <p>${P.textos.length} textos para imprimir — poesia clássica e texto de 1 página A4 de todas as matérias, e leituras ilustradas de arte e patrimônio regional, com atividade pronta. Abra, imprima, aplique.</p></div>
+      <div class="pq-etapas" role="group" aria-label="Selecionar textos por etapa">
+        <span class="pq-rotulo pq-etapas-rotulo">Para qual etapa?</span>
+        <div class="pq-etapas-grade">
+          ${botaoEtapa("", "Todos", "a biblioteca inteira")}
+          ${botaoEtapa("fi", "Fundamental I", "1º ao 5º ano · CAIXA ALTA")}
+          ${botaoEtapa("fii", "Fundamental II", "6º ao 9º ano")}
+          ${botaoEtapa("em", "Ensino Médio", "1ª à 3ª série")}
+        </div>
+        ${etapa === "fi" ? `<p class="pq-etapas-nota">Fundamental I: o texto abre e imprime em <b>CAIXA ALTA</b>, para quem está aprendendo a ler. Dá para desligar na folha.</p>` : ""}
+      </div>
       <div class="pq-busca-filtros pq-filtros-principais">
         ${selectFiltro("materia","Matéria",materia,materias.map(m=>[m,m]),"data-pq-bselect")}
         ${selectFiltro("ano","Ano / série",ano,anos.slice().sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})).map(a=>[a,a]),"data-pq-bselect")}
       </div>
-      <details class="pq-mais-filtros" ${(etapa || tipo || regiao || tema || estado) ? "open" : ""}>
-        <summary>Mais filtros — etapa, tipo, região, tema e estado</summary>
-        ${grupo("Etapa", "etapa", etapa, [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
+      <details class="pq-mais-filtros" ${(tipo || regiao || tema || estado) ? "open" : ""}>
+        <summary>Mais filtros — tipo, região, tema e estado</summary>
         ${grupo("Tipo", "tipo", tipo, [...new Set(P.textos.map(t=>t.tipo))].map(v=>[v, TIPO[v]||v]))}
         ${regioes.length ? grupo("Região", "regiao", regiao, regioes.map(r => [r, r])) : ""}
         ${grupo("Tema", "tema", tema, temas.map(t => [t, t]))}
@@ -755,7 +772,7 @@
       </details>
       <p class="pq-contagem">${lista.length} de ${P.textos.length} texto(s)${(materia||etapa||tipo||ano||tema||regiao||estado)?` para esse filtro <a class="pq-btn pq-btn-sm" href="#/biblioteca" style="margin-left:6px">Limpar filtros</a>`:" — ordenados por matéria"}</p>
       ${lista.length ? `<div class="pq-grade">${lista.map(t => `
-        <a class="pq-card pq-texto-card" href="#/texto/${esc(t.id)}">
+        <a class="pq-card pq-texto-card" href="#/texto/${esc(t.id)}${etapa ? "?etapa=" + etapa : ""}">
           ${t.capa && t.capa.src ? `<img class="pq-texto-capa-img" src="${esc(t.capa.src)}" alt="${esc(t.capa.alt || "")}" loading="lazy">` : `<span class="pq-texto-capa" style="background:${esc(t.cor || "#1649C8")}"></span>`}
           <div class="pq-tags"><span class="pq-tag pq-tag-azul">${esc(t.materia)}</span>
           <span class="pq-tag pq-tag-amarelo">${esc(TIPO[t.tipo] || t.tipo)}</span>
@@ -788,12 +805,21 @@
     }));
   }
 
-  function viewTexto(id) {
+  function viewTexto(id, query) {
     const t = textoPorId(id);
     if (!t) return `<div class="pq"><div class="pq-vazio">Texto não encontrado. <a href="#/biblioteca">Voltar à Biblioteca Viva</a></div></div>`;
     const idx = P.textos.indexOf(t);
     const ant = P.textos[idx - 1], prox = P.textos[idx + 1];
     const prosa = t.tipo !== "poesia";
+    // Caixa alta (2026-12-15, pedido de Igor): Fundamental I lê letra de
+    // forma maiúscula. Liga sozinha quando o professor veio do filtro
+    // Fundamental I (ou se o texto for só de FI); texto que também serve
+    // FII/EM aberto por essas etapas sai normal. Interruptor na folha
+    // deixa ligar/desligar manualmente em qualquer texto.
+    const etapaCtx = query && query.get ? (query.get("etapa") || "") : "";
+    const soFI = t.etapas.length === 1 && t.etapas[0] === "fi";
+    const caixaAlta = etapaCtx === "fi" || soFI;
+    const ctxQs = etapaCtx ? "?etapa=" + etapaCtx : "";
     return `<div class="pq">
       <div class="pq-cab pq-nao-imprime"><h1>${esc(t.titulo)}</h1>
       <p>${esc(t.chamada)}</p></div>
@@ -804,10 +830,12 @@
         <a class="pq-btn pq-btn-azul" href="#/busca?q=${encodeURIComponent(t.busca)}">Planejamento relacionado</a>
         <button class="pq-btn pq-btn-amarelo" data-pq-copy="${esc(t.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button>
         ${btnFav("texto", t.id)}
-        <a class="pq-btn" href="#/biblioteca">Voltar à biblioteca</a>
+        <button type="button" class="pq-btn${caixaAlta ? " pq-btn-amarelo" : ""}" id="pq-caixa-alta" aria-pressed="${caixaAlta}" title="Letra de forma maiúscula, para o Fundamental I">Aa Caixa alta: ${caixaAlta ? "ligada" : "desligada"}</button>
+        <a class="pq-btn" href="#/biblioteca${ctxQs}">Voltar à biblioteca</a>
       </div>
+      ${caixaAlta ? `<p class="pq-etapas-nota pq-nao-imprime" style="margin:-6px 0 14px">Fundamental I: folha em <b>CAIXA ALTA</b> na tela e na impressão. Para voltar ao normal, desligue no botão “Aa Caixa alta”.</p>` : ""}
       <div class="pq-folha-wrap">
-        <article class="pq-folha${t.secoes ? " pq-folha-longa" : ""}" aria-label="Folha imprimível: ${esc(t.titulo)}">
+        <article class="pq-folha${t.secoes ? " pq-folha-longa" : ""}${caixaAlta ? " pq-caixa-alta" : ""}" id="pq-folha-texto" aria-label="Folha imprimível: ${esc(t.titulo)}">
           <div class="pq-folha-topo">
             <span class="pq-folha-area">${esc(t.materia)}</span>
           </div>
@@ -844,13 +872,22 @@
           ${irmaos.length?`<p><b>Mais de ${esc(t.materia)}:</b> ${irmaos.map(x=>`<a href="#/texto/${esc(x.id)}">${esc(x.titulo)}</a>`).join(" · ")}</p>`:""}
         </section>`;})()}
       <div class="pq-acoes pq-nao-imprime" style="justify-content:space-between;margin-bottom:34px">
-        ${ant ? `<a class="pq-btn" href="#/texto/${esc(ant.id)}">← ${esc(ant.titulo)}</a>` : "<span></span>"}
-        ${prox ? `<a class="pq-btn pq-btn-amarelo" href="#/texto/${esc(prox.id)}">${esc(prox.titulo)} →</a>` : ""}
+        ${ant ? `<a class="pq-btn" href="#/texto/${esc(ant.id)}${ctxQs}">← ${esc(ant.titulo)}</a>` : "<span></span>"}
+        ${prox ? `<a class="pq-btn pq-btn-amarelo" href="#/texto/${esc(prox.id)}${ctxQs}">${esc(prox.titulo)} →</a>` : ""}
       </div>
     </div>`;
   }
   function bindTexto(id) {
     if (id) registraRecente("texto", id);
+    const bCaps = document.getElementById("pq-caixa-alta");
+    if (bCaps) bCaps.addEventListener("click", () => {
+      const folha = document.getElementById("pq-folha-texto");
+      if (!folha) return;
+      const ligada = folha.classList.toggle("pq-caixa-alta");
+      bCaps.setAttribute("aria-pressed", String(ligada));
+      bCaps.classList.toggle("pq-btn-amarelo", ligada);
+      bCaps.textContent = "Aa Caixa alta: " + (ligada ? "ligada" : "desligada");
+    });
     const bproj = document.getElementById("pq-projetor-texto");
     if (bproj) bproj.addEventListener("click", () => {
       const t = textoPorId(id);
