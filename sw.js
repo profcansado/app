@@ -9,7 +9,7 @@
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v32";
+const CACHE = "app-pc-v33";
 const SHELL = [
   "./",
   "./index.html",
@@ -42,6 +42,7 @@ const SHELL = [
   "./js/conteudo-avaliacao.js?v=onda1",
   "./js/conteudo-gestao.js?v=onda1",
   "./js/conteudo-enem.js?v=onda1",
+  "./js/conteudo-redacoes-nota1000.js?v=onda1",
   "./js/views-sequencias.js?v=onda1",
   "./js/views-avaliacao.js?v=onda1",
   "./js/views-gestao.js?v=onda1",
