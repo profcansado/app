@@ -537,6 +537,10 @@ details.enem-details summary{cursor:pointer;font-weight:800;color:var(--indigo);
 }
 
 /* ---------- ENEM: simulado imprimível — folha única A4, gabarito só na tela ---------- */
+/* acesso fácil: botão Simulado do hero (primeiro) leva a este card, logo abaixo */
+.enem-page .enem-atividades-destaque{padding:22px;margin:0 0 34px;scroll-margin-top:110px;background:#FFF3D6}
+.enem-atividades-destaque h2{font-family:'Archivo',Arial,sans-serif;text-transform:uppercase;font-size:clamp(22px,4vw,32px);line-height:1.05;margin:0 0 10px;color:#17203A}
+.enem-atividades-destaque p{font-weight:600}
 .enem-atividade-areas{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .enem-atividade-area{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:#fff;border:2.5px solid #17203A;border-radius:16px;box-shadow:4px 4px 0 #17203A;padding:16px;cursor:pointer;font:inherit;color:#17203A}
 .enem-atividade-area b{font-family:'Archivo',Arial,sans-serif;font-size:19px;text-transform:uppercase;line-height:1.1}
