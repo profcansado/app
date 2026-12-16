@@ -280,6 +280,7 @@
       <div class="projetor-topo">
         <span class="projetor-kicker">${esc(opcoes.kicker || "Modo projetor")}</span>
         <span class="projetor-marca">App Professor Cansado</span>
+        <button type="button" class="projetor-obs" aria-pressed="true" hidden>👁 Observações: ligadas</button>
         <button type="button" class="projetor-sair">✕ Sair do projetor</button>
       </div>
       <div class="projetor-corpo"></div>
@@ -297,6 +298,15 @@
     const btnAnt = el.querySelector(".projetor-anterior");
     const btnProx = el.querySelector(".projetor-proximo");
     const rodape = el.querySelector(".projetor-rodape");
+    const btnObs = el.querySelector(".projetor-obs");
+    let obsLigadas = true;
+    if (slides.some(s => s.nota)) btnObs.hidden = false;
+    btnObs.addEventListener("click", () => {
+      obsLigadas = !obsLigadas;
+      btnObs.setAttribute("aria-pressed", String(obsLigadas));
+      btnObs.textContent = obsLigadas ? "👁 Observações: ligadas" : "👁 Observações: ocultas";
+      desenhar();
+    });
     if (opcoes.aoVivo || slides.length < 2) rodape.style.display = "none";
 
     function desenhar() {
@@ -310,10 +320,12 @@
         return;
       }
       const s = slides[i];
+      el.classList.toggle("projetor-com-nota", !!(s.nota && obsLigadas));
       corpo.innerHTML =
         (i === 0 && opcoes.titulo ? `<h1>${esc(opcoes.titulo)}</h1>` : "") +
         (s.titulo && !(i === 0 && s.titulo === opcoes.titulo) ? `<h2>${esc(s.titulo)}</h2>` : "") +
-        (s.texto ? `<div class="projetor-texto">${esc(s.texto)}</div>` : "");
+        (s.texto ? `<div class="projetor-texto">${esc(s.texto)}</div>` : "") +
+        (s.nota && obsLigadas ? `<aside class="projetor-nota"><span>Repare</span>${esc(s.nota)}</aside>` : "");
       corpo.scrollTop = 0;
       conta.textContent = (i + 1) + " de " + slides.length;
       pontos.innerHTML = slides.map((_, j) => `<i class="${j === i ? "ativo" : ""}"></i>`).join("");

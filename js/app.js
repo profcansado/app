@@ -241,7 +241,7 @@
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
         <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
         <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
-        <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Temas, treino e simulado</small></a>
+        <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Simulado, temas e redação</small></a>
         <a class="mais-item m-azul" href="#/sequencias">${NAV_ICONS.dinamicas}<b>Minha Semana Resolvida</b><small>Sequências de aulas por tema</small></a>
         <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
         <a class="mais-item m-rosa" href="#/gestao">${NAV_ICONS.home}<b>Gestão de Turma</b><small>Roteiros do que dizer e fazer</small></a>
@@ -592,15 +592,15 @@
       <section class="pack-area" aria-label="Pack de Planejamentos, dentro do app">
         <div class="pack-area-texto">
           <span class="pq-mundo-tag">Dentro do app</span>
-          <h2>O Pack de Planejamentos</h2>
-          <p>Os ${vols.length || 142} volumes em PDF que você comprou vivem aqui dentro — navegáveis aula a aula, com busca, cópia do diário e favoritos. E o app vai além do Pack: dinâmicas, Biblioteca Viva, ferramentas e ENEM na mesma tela.</p>
+          <h2>Domingo não é dia de planejar aula.</h2>
+          <p>O Pack de Planejamentos que você comprou vive aqui dentro: escolha a matéria e o ano, abra a aula pronta, copie o texto do diário e entre na sala. Sem madrugada montando planejamento, sem diário atrasado pesando na cabeça. E o app vai além do Pack: dinâmicas, Biblioteca Viva, ferramentas e ENEM na mesma tela.</p>
           <div class="pq-acoes">
-            <a class="pq-btn pq-btn-azul" href="#/materias">Abrir os volumes</a>
+            <a class="pq-btn pq-btn-azul" href="#/materias">Abrir as aulas</a>
             <a class="pq-btn pq-btn-amarelo" href="#/extras">PDFs e materiais extras</a>
           </div>
         </div>
         <div class="pack-area-formas" aria-hidden="true">
-          <span class="f-num">${vols.length || 142}<small>volumes</small></span>
+          <span class="f-frase">Aula<small>pronta</small></span>
           <span class="f-circ"></span><span class="f-meio"></span><span class="f-barra"></span>
         </div>
       </section>
@@ -1464,18 +1464,6 @@
     { n: 2, theme: "Os impactos do consumo de alimentos ultraprocessados na saúde dos brasileiros", t1: "Biscoitos recheados, refrigerantes, salgadinhos e macarrão instantâneo ocupam cada vez mais espaço no prato dos brasileiros. São baratos, práticos e feitos para viciar — e o preço aparece depois, na saúde.", t2: "O Guia Alimentar para a População Brasileira classifica os alimentos pelo grau de processamento e recomenda que os ultraprocessados sejam evitados, dando preferência a alimentos in natura e minimamente processados.", estrutura: "1) Introdução: apresente o problema e sua tese — o ultraprocessado virou base da alimentação. 2) Desenvolvimento 1: as causas (preço baixo, praticidade, publicidade). 3) Desenvolvimento 2: as consequências (obesidade, diabetes e doenças do coração). 4) Conclusão: proposta de intervenção — rotulagem clara, taxação e alimentação saudável nas escolas." },
     { n: 3, theme: "Desafios para a preservação das línguas indígenas no Brasil", t1: "Centenas de línguas indígenas são faladas no Brasil, e muitas delas têm poucos falantes, quase sempre idosos. Quando uma língua some, some junto um modo inteiro de ver o mundo.", t2: "A Constituição de 1988 reconhece aos povos indígenas o direito de manter suas línguas, costumes e tradições, e garante o ensino fundamental também na língua materna indígena.", estrutura: "1) Introdução: apresente o problema e sua tese — cada língua que some é uma perda cultural. 2) Desenvolvimento 1: as causas (falta de registro e de ensino, pressão do português). 3) Desenvolvimento 2: as consequências (perda de saberes tradicionais e de identidade). 4) Conclusão: proposta de intervenção — escolas indígenas bilíngues, registro das línguas e produção de materiais didáticos." }
   ];
-  const ENEM_QUIZ = [
-    { area: "Linguagens", q: "Leia o texto:\n\n“Dona Lúcia sai de casa duas horas antes da consulta. Não é exagero: é que o ônibus 'passa quando quer', como ela diz, rindo — um riso que não esconde o cansaço. Quando o ônibus atrasa, ela perde a consulta. Quando perde a consulta, espera meses por outra.”\n\nA fala da personagem revela, principalmente:", opts: ["a satisfação com o transporte público da cidade.", "a naturalização da precariedade do transporte público.", "o desinteresse da personagem pela própria saúde.", "a preferência da personagem por consultas particulares.", "a pontualidade do transporte coletivo."], answer: 1, why: "O riso de dona Lúcia não é de satisfação: ela trata o atraso como algo normal, esperado. O texto critica a precariedade do transporte, que faz a personagem perder consultas." },
-    { area: "Linguagens · Inglês", q: "Read the text:\n\n“In many Brazilian cities, community libraries run by volunteers do much more than lend books: they organize reading circles, help children with homework and offer a safe place to study after school.”\n\nAccording to the text, community libraries:", opts: ["only lend books to registered members.", "charge a monthly fee for their activities.", "offer reading circles, homework help and a study space.", "replace public schools in the neighborhoods.", "work only during school holidays."], answer: 2, why: "O texto diz que as bibliotecas fazem 'much more than lend books' e lista: círculos de leitura, ajuda com a lição de casa e um lugar seguro para estudar." },
-    { area: "Matemática", q: "Uma receita de bolo para 8 pessoas usa 400 g de farinha. Para preparar a mesma receita para 20 pessoas, mantendo a proporção, serão necessários:", opts: ["800 g de farinha.", "1 kg de farinha.", "1,2 kg de farinha.", "1,5 kg de farinha.", "2 kg de farinha."], answer: 1, why: "400 g ÷ 8 pessoas = 50 g por pessoa. Para 20 pessoas: 20 × 50 g = 1.000 g, ou seja, 1 kg." },
-    { area: "Matemática", q: "As notas de cinco alunos em uma prova foram: 6, 7, 8, 8 e 11. A média e a mediana dessas notas são, respectivamente:", opts: ["8 e 8.", "8 e 7.", "7 e 8.", "8,5 e 8.", "7,5 e 8."], answer: 0, why: "Média: (6 + 7 + 8 + 8 + 11) ÷ 5 = 40 ÷ 5 = 8. Mediana: com os valores ordenados (6, 7, 8, 8, 11), o valor central é 8." },
-    { area: "Ciências da Natureza · Biologia", q: "Em uma cadeia alimentar, o capim é comido pelo gafanhoto, que é comido pelo sapo, que é comido pela cobra. Se os sapos desaparecerem dessa cadeia, o efeito mais provável é:", opts: ["os gafanhotos diminuírem e as cobras aumentarem.", "os gafanhotos aumentarem e as cobras diminuírem por falta de alimento.", "o capim desaparecer por falta de polinização.", "as cobras passarem a comer capim.", "nada mudar, pois cada espécie vive isolada."], answer: 1, why: "Sem o predador (sapo), a população de gafanhotos cresce; sem sua presa, as cobras ficam sem alimento e diminuem. É o efeito em cascata da cadeia alimentar." },
-    { area: "Ciências da Natureza · Física", q: "Para aquecer 1 kg de água de 20 °C até 30 °C, são necessárias, aproximadamente, quantas calorias? (calor específico da água = 1 cal/g·°C)", opts: ["100 cal.", "1.000 cal.", "10.000 cal.", "100.000 cal.", "1.000.000 cal."], answer: 2, why: "Q = m · c · ΔT = 1.000 g × 1 cal/g·°C × 10 °C = 10.000 cal." },
-    { area: "Ciências da Natureza · Química", q: "O vinagre usado na cozinha é uma solução de ácido acético em água. O grupo funcional que caracteriza o ácido acético é:", opts: ["a hidroxila (–OH) dos álcoois.", "a carbonila (C=O) das cetonas.", "a carboxila (–COOH).", "o grupo amino (–NH₂).", "o grupo éster (–COO–)."], answer: 2, why: "O ácido acético é CH₃COOH: sua fórmula termina no grupo –COOH, a carboxila, que define os ácidos carboxílicos." },
-    { area: "Ciências Humanas · História", q: "No Brasil colonial, a principal atividade econômica do Nordeste durante o século XVI foi:", opts: ["a mineração de ouro.", "o cultivo da cana-de-açúcar nos engenhos.", "o cultivo do café.", "a extração da borracha.", "a criação de gado no sertão."], answer: 1, why: "A economia colonial do Nordeste se organizou em torno dos engenhos de açúcar, com mão de obra escravizada. A mineração é do século XVIII e o café, do século XIX." },
-    { area: "Ciências Humanas · Geografia", q: "A urbanização brasileira se intensificou a partir da segunda metade do século XX, principalmente por causa:", opts: ["da mecanização do campo e da industrialização, que empurraram migrantes para as cidades.", "do aumento da natalidade nas áreas rurais.", "da proibição legal da migração interna.", "da expansão do extrativismo vegetal.", "da criação das capitanias hereditárias."], answer: 0, why: "A mecanização reduziu o trabalho no campo e as indústrias atraíram trabalhadores para as cidades — o êxodo rural que acelerou a urbanização." },
-    { area: "Ciências Humanas · Sociologia", q: "Segundo a Constituição Federal de 1988, a educação é:", opts: ["direito de todos e dever do Estado e da família.", "dever exclusivo do Estado, sem participação da família.", "um privilégio de quem tem emprego formal.", "obrigação apenas das famílias.", "um direito restrito às crianças até 12 anos."], answer: 0, why: "É o art. 205 da Constituição: “A educação, direito de todos e dever do Estado e da família, será promovida e incentivada com a colaboração da sociedade”." }
-  ];
   function viewEnem() {
     return `${topbar("enem")}<main class="wrap enem-page">
       <section class="hero enem-hero">
@@ -1487,16 +1475,17 @@
         <div class="hero-text">
         <span class="enem-kicker">Terra do ENEM · reta final</span>
         <h1>ENEM — <em>tudo para o exame</em> num só lugar.</h1>
-        <p>Temas de redação, treino, redações nota 1000 de verdade e um simulado interativo para testar o que você já sabe.</p>
+        <p>Simulado de 1 folha por área, pronto pra imprimir e aplicar na sala — e ainda temas, treino de redação e redações nota 1000 de verdade.</p>
         <div class="quick-chips enem-chips">
+          <button type="button" class="chip enem-chip-verde" data-scroll="atividades-imprimir">Simulado</button>
           <button type="button" class="chip enem-chip-azul" data-scroll="temas">Temas de redação</button>
           <button type="button" class="chip enem-chip-vermelho" data-scroll="treino">Treino de redação</button>
           <button type="button" class="chip enem-chip-amarelo" data-scroll="nota1000">Redações nota 1000</button>
-          <button type="button" class="chip enem-chip-verde" data-scroll="simulado">Simulado</button>
-          <button type="button" class="chip enem-chip-rosa" data-scroll="o-que-mais-cai">O que mais cai</button>
         </div>
         </div>
       </section>
+
+      ${window.PACK_VIEWS && PACK_VIEWS.enemTreino && PACK_VIEWS.enemTreino.atividadesHTML ? PACK_VIEWS.enemTreino.atividadesHTML() : ""}
 
       <h2 class="section-title" id="temas">Temas de redação — 2015 a 2026</h2>
       <p class="section-sub">Os temas oficiais do Enem, do mais recente ao mais antigo, cada um com uma ideia de como abordar.</p>
@@ -1532,6 +1521,7 @@
         <span class="tag green">Nota 1000 · Enem 2023</span>
         <h3 style="margin-top:8px">Amanda Teixeira Zampiris</h3>
         <p>Tema: “Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil”. Fonte: Inep, <i>A redação no Enem 2024: cartilha do participante</i> (CC BY-NC).</p>
+        <p><button type="button" class="btn btn-outline btn-sm btn-projetor" data-projetar-redacao>⛶ Projetar para a turma</button></p>
         <details class="enem-details"><summary>Ler a redação completa</summary>
         <div class="enem-essay" style="margin-top:10px">
         <p>Na obra intitulada “Brasil, País do Futuro”, Stefan Zweig, autor austríaco, em sua visita ao Brasil, defendeu a ideia de que o país estava destinado a ser um dos mais importantes países do mundo no futuro. No entanto, 80 anos depois, as previsões do autor ainda não se concretizaram e os desafios para enfrentar a invisibilidade do trabalho de cuidado — realizado por mulheres — são entraves para isso. Observa-se, assim, que isso ocorre porque a negligência governamental e a permanência histórica impedem a resolução da questão.</p>
@@ -1547,6 +1537,7 @@
         <span class="tag green">Nota 1000 · Enem 2023</span>
         <h3 style="margin-top:8px">Lucas Malta de Carvalho</h3>
         <p>Tema: “Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil”. Fonte: Inep, <i>A redação no Enem 2024: cartilha do participante</i> (CC BY-NC).</p>
+        <p><button type="button" class="btn btn-outline btn-sm btn-projetor" data-projetar-redacao>⛶ Projetar para a turma</button></p>
         <details class="enem-details"><summary>Ler a redação completa</summary>
         <div class="enem-essay" style="margin-top:10px">
         <p>A Constituição Federal de 1988, documento jurídico mais importante do país, garante o trabalho remunerado e a dignidade humana como direitos de todo cidadão brasileiro, além de estabelecer a igualdade entre os gêneros masculino e feminino na sociedade. Entretanto, nota-se que tal prerrogativa não tem se reverberado na prática, visto que ainda há uma invisibilidade do trabalho de cuidado realizado pela mulher no Brasil, o qual, muitas vezes, não apresenta retorno financeiro. Portanto, faz-se necessária a análise dos principais fatores que contribuem para esse triste cenário: o machismo e o descaso estatal.</p>
@@ -1557,20 +1548,6 @@
         </div></details>
         <p style="margin-top:12px"><b>O que a banca destacou:</b> domínio da escrita e da estrutura dissertativo-argumentativa; duas causas (machismo e descaso estatal) e duas propostas (campanhas na mídia e fiscalização do trabalho); pequenos desvios apontados (“se reverberar” e “Período Colonial” com maiúscula).</p>
       </div>
-
-      <h2 class="section-title" id="simulado">Simulado interativo</h2>
-      <p class="section-sub">10 questões de treino no estilo Enem — <b>não são questões oficiais de prova</b>. Toque numa alternativa e veja na hora se acertou, com explicação. No fim, sua pontuação.</p>
-      <div id="enem-quiz">
-        <p class="quiz-progress" id="quiz-progress">Respondidas: 0 de 10</p>
-        <div class="quiz-bar"><div class="quiz-bar-fill" id="quiz-bar-fill"></div></div>
-        ${ENEM_QUIZ.map((item, qi) => `<div class="x-question" data-qbox="${qi}">
-          <p class="x-q-text"><span class="x-q-num">${qi + 1}</span> <span class="x-q-points">${esc(item.area)}</span><br>${esc(item.q).replace(/\n/g, "<br>")}</p>
-          <div class="x-options">${item.opts.map((opt, oi) => `<button type="button" class="quiz-option" data-q="${qi}" data-opt="${oi}"><b>${"ABCDE"[oi]})</b> ${esc(opt)}</button>`).join("")}</div>
-          <div class="quiz-feedback"></div>
-        </div>`).join("")}
-        <div class="quiz-result" id="quiz-result"></div>
-      </div>
-      <p style="margin-top:14px">Quer treinar com provas de verdade? <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">Baixe as provas e gabaritos oficiais do Inep →</a></p>
 
       ${window.PACK_VIEWS && PACK_VIEWS.enemTreino ? PACK_VIEWS.enemTreino.view(new URLSearchParams()) : ""}
 
@@ -1594,54 +1571,88 @@
       <p style="color:var(--muted);font-size:14px">Dica de priorização: em Matemática, proporcionalidade e estatística, juntas, somam 27,4% das questões da disciplina. Em Língua Portuguesa, quase metade da prova é competência leitora — ler bem vale mais do que decorar regra.</p>
     </main>${footer()}`;
   }
+  // Observações didáticas das redações nota 1000, na ordem dos cards,
+  // dos parágrafos e das telas de cada parágrafo: o que a turma deve
+  // reparar em cada trecho projetado.
+  const ENEM_REDACAO_OBS = [
+    [ // Amanda Teixeira Zampiris
+      ["Repertório de abertura: Stefan Zweig e o “Brasil, País do Futuro” — a redação começa com uma referência cultural, não com opinião solta.",
+       "O “No entanto” faz o contraste entre a promessa e a realidade. E a tese anuncia o projeto de texto: duas causas — negligência governamental e permanência histórica."],
+      ["Conectivo de abertura: “Sob este viés”. Repertório: Thomas Hobbes — o Estado é responsável pelo bem-estar da população.",
+       "O “Entretanto” confronta o repertório com a realidade brasileira: sem atuação do governo, o cuidado segue não remunerado. Repare no direito concreto citado: salário digno.",
+       "Fecho do parágrafo com “Assim”: retoma a causa 1 (omissão estatal) e mostra a consequência."],
+      ["Conectivo: “Outrossim” — entra a causa 2. Repertório: Lévi-Strauss — o presente se compreende pela história.",
+       "Recorte preciso: mulheres majoritariamente pobres. A raiz do problema é nomeada — machismo e patriarcado."],
+      ["O “portanto” anuncia a intervenção: meios precisam ser criados para resolver o problema.",
+       "Proposta de intervenção: agente (Governo Federal, com detalhamento do órgão) + ação (políticas de remuneração e valorização) + meio (verbas governamentais).",
+       "Finalidade explícita: mitigar a invisibilidade. E o fecho retoma Stefan Zweig da introdução — a redação fecha em círculo."]
+    ],
+    [ // Lucas Malta de Carvalho
+      ["Repertório jurídico: a Constituição de 1988 — trabalho remunerado, dignidade e igualdade entre os gêneros.",
+       "O “Entretanto” cria o contraste com a realidade. A tese anuncia duas causas: machismo e descaso estatal — uma para cada desenvolvimento."],
+      ["Conectivo: “Em primeira análise”. O argumento começa na história: a posição subjugada da mulher desde o período colonial.",
+       "O percurso histórico continua: as conquistas de direitos (voto, trabalho remunerado) entram antes do contraste.",
+       "O “Todavia” mostra o que persiste apesar das conquistas. E vem o dado concreto: IBGE — mulheres gastam o dobro de tempo em tarefas de cuidado.",
+       "Fecho do parágrafo: “Nesse sentido” amarra a causa — tradição enraizada faz o cuidado ser ignorado."],
+      ["Conectivo: “Ademais” — entra a causa 2. Repertório: Maquiavel — o governante prioriza manter o poder.",
+       "O “Assim” tira a consequência: sem políticas públicas, as mulheres ficam desamparadas pela sociedade e pelo governo."],
+      ["O “Portanto” anuncia a intervenção: ações concretas para mudar o quadro.",
+       "Proposta 1, contra o machismo: agente (emissoras de TV, com detalhamento) + ação (campanhas) + meio (anúncios) + finalidade (desconstruir a subjugação).",
+       "Proposta 2, contra o descaso estatal: Governo Federal fiscalizando as relações de trabalho. Duas propostas, uma para cada causa."]
+    ]
+  ];
+  function projetarRedacao(btn) {
+    if (!window.AppPC) return;
+    const card = btn.closest(".card");
+    if (!card) return;
+    const cards = [...document.querySelectorAll("[data-projetar-redacao]")].map(b => b.closest(".card"));
+    const obs = ENEM_REDACAO_OBS[cards.indexOf(card)] || [];
+    const autor = (card.querySelector("h3") || {}).textContent || "Redação nota 1000";
+    const ps = [...card.querySelectorAll(":scope > p")];
+    const tema = ps.length ? ps[0].textContent.trim() : "";
+    const banca = ps.length > 1 ? ps[ps.length - 1].textContent.trim() : "";
+    const paragrafos = [...card.querySelectorAll(".enem-essay p")]
+      .map(p => p.textContent.trim())
+      .filter(t => t && !t.startsWith("Texto reproduzido"));
+    const rotulos = ["Introdução", "Desenvolvimento 1", "Desenvolvimento 2", "Conclusão"];
+    // Parágrafo longo quebra em duas telas por frases, para a letra
+    // continuar grande e legível do fundo da sala.
+    const pedacos = (texto) => {
+      const frases = texto.match(/[^.!?]+[.!?]+[”"']?\s*/g) || [texto];
+      const partes = []; let atual = "";
+      frases.forEach(f => {
+        if (atual && (atual + f).length > 360) { partes.push(atual.trim()); atual = f; }
+        else atual += f;
+      });
+      if (atual.trim()) partes.push(atual.trim());
+      return partes;
+    };
+    const slides = [{ titulo: autor.trim(), texto: "Redação nota 1000 · Enem 2023\n\n" + tema,
+      nota: "Leia observando os detalhes: tese, repertório, conectivos e proposta de intervenção. É isso que faz uma redação nota mil." }];
+    paragrafos.forEach((p, i) => {
+      const partes = pedacos(p);
+      partes.forEach((parte, j) => {
+        slides.push({
+          titulo: (rotulos[i] || "Parte " + (i + 1)) + (partes.length > 1 ? " · " + (j + 1) + "/" + partes.length : ""),
+          texto: parte,
+          nota: obs[i] ? obs[i][Math.min(j, obs[i].length - 1)] : undefined
+        });
+      });
+    });
+    if (banca) slides.push({ titulo: "O que a banca destacou", texto: banca.replace(/^O que a banca destacou:\s*/, "") });
+    AppPC.abrirProjetor({ kicker: "ENEM · Redação nota 1000", titulo: autor.trim(), slides });
+  }
   function bindEnem() {
-    if (window.PACK_VIEWS && PACK_VIEWS.enemTreino) PACK_VIEWS.enemTreino.bind(new URLSearchParams());
+    if (window.PACK_VIEWS && PACK_VIEWS.enemTreino) {
+      PACK_VIEWS.enemTreino.bind(new URLSearchParams());
+      if (PACK_VIEWS.enemTreino.bindAtividades) PACK_VIEWS.enemTreino.bindAtividades(document);
+    }
+    document.querySelectorAll("[data-projetar-redacao]").forEach(b =>
+      b.addEventListener("click", () => projetarRedacao(b)));
     document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
       const el = document.getElementById(b.dataset.scroll);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
-    const quiz = document.getElementById("enem-quiz");
-    if (!quiz) return;
-    let answered = 0, score = 0;
-    const total = ENEM_QUIZ.length;
-    const prog = document.getElementById("quiz-progress");
-    const bar = document.getElementById("quiz-bar-fill");
-    const result = document.getElementById("quiz-result");
-    function updateProgress() {
-      if (prog) prog.textContent = "Respondidas: " + answered + " de " + total;
-      if (bar) bar.style.width = (answered / total * 100) + "%";
-    }
-    quiz.addEventListener("click", e => {
-      const btn = e.target.closest(".quiz-option");
-      if (!btn || btn.disabled) return;
-      const qi = Number(btn.dataset.q);
-      const oi = Number(btn.dataset.opt);
-      const item = ENEM_QUIZ[qi];
-      const box = quiz.querySelector('[data-qbox="' + qi + '"]');
-      if (!box || box.dataset.done) return;
-      box.dataset.done = "1";
-      const options = box.querySelectorAll(".quiz-option");
-      options.forEach(o => { o.disabled = true; });
-      const correct = options[item.answer];
-      if (oi === item.answer) { btn.classList.add("quiz-correct"); score++; }
-      else { btn.classList.add("quiz-wrong"); if (correct) correct.classList.add("quiz-correct"); }
-      const fb = box.querySelector(".quiz-feedback");
-      if (fb) {
-        fb.innerHTML = (oi === item.answer ? "<b>✓ Correto!</b> " : "<b>✕ Resposta certa: " + "ABCDE"[item.answer] + ".</b> ") + esc(item.why);
-        fb.classList.add("show");
-      }
-      answered++;
-      updateProgress();
-      if (answered === total) {
-        const msg = score === total ? "Perfeito! Você acertou todas — está pronto para o Enem." : score >= 7 ? "Muito bem! Revise as explicações das que errou e refaça." : score >= 4 ? "Bom começo! Leia as explicações e tente de novo para fixar." : "Recomece com calma: leia cada explicação e refaça o simulado.";
-        result.innerHTML = "<h3>Sua pontuação: " + score + " de " + total + "</h3><p>" + msg + "</p><p><button type=\"button\" class=\"btn btn-green\" id=\"quiz-redo\">Refazer o simulado</button></p>";
-        result.classList.add("show");
-        const redo = document.getElementById("quiz-redo");
-        if (redo) redo.addEventListener("click", () => { render(); const q = document.getElementById("simulado"); if (q) q.scrollIntoView(); });
-        result.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
-    updateProgress();
   }
   function viewNotFound() {
     return `${topbar()}<main class="wrap"><div class="empty"><h2 style="margin-top:0">Página não encontrada</h2>

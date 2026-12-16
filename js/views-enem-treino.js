@@ -1,29 +1,18 @@
-// App Professor Cansado — ENEM: treino cronometrado + repertório de redação.
-// Seção dentro da página ENEM (ids prefixados "enem-treino-"). Somente classes
-// CSS existentes; nenhum estilo novo. Histórico em localStorage "pq-enem-historico".
+// App Professor Cansado — ENEM: simulados imprimíveis de 1 folha por área
+// + repertório de redação. Sem treino na tela: o professor imprime e aplica
+// nos alunos; o gabarito comentado fica só na tela do app.
 (function () {
   "use strict";
   window.PACK_VIEWS = window.PACK_VIEWS || {};
 
   const AREAS = ["Linguagens", "Matemática", "Ciências da Natureza", "Ciências Humanas"];
-  const LS_HIST = "pq-enem-historico";
   const MIN_POR_QUESTAO = 3;
 
   // estado em memória (sobrevive a re-render da página ENEM)
   const estado = {
-    fase: "config",            // config | treino | resultado
-    area: "todas",
-    quantidade: 10,
-    questoes: [],
-    respostas: [],
-    indice: 0,
-    restanteSeg: 0,
-    totalSeg: 0,
-    pausado: false,
-    timer: null,
+    fase: "inicio",            // inicio | simulado
     eixo: "todos",
-    confirmarFim: false,
-    simulado: null,            // {questoes, area} da folha imprimível
+    simulado: null,            // {folhas, areas} da folha imprimível
     mostrarGabarito: false
   };
 
@@ -69,97 +58,15 @@
     }
     return a;
   }
-  function formataTempo(seg) {
-    seg = Math.max(0, seg);
-    const m = String(Math.floor(seg / 60)).padStart(2, "0");
-    const s = String(seg % 60).padStart(2, "0");
-    return m + ":" + s;
-  }
-  function historico() {
-    try {
-      const v = JSON.parse(localStorage.getItem(LS_HIST) || "[]");
-      return Array.isArray(v) ? v : [];
-    } catch (e) { return []; }
-  }
-  function salvaHistorico(registro) {
-    try {
-      const lista = [registro].concat(historico()).slice(0, 20);
-      localStorage.setItem(LS_HIST, JSON.stringify(lista));
-    } catch (e) {}
-  }
-
-  // ---------- seleção das questões ----------
-  function sorteiaQuestoes() {
+  // Card de destaque dos imprimíveis: mora no TOPO da página ENEM
+  // (app.js chama atividadesHTML logo depois do hero), para o professor
+  // achar em 1 toque ao clicar na seção — não escondido dentro do treino.
+  function atividadesHTML() {
     const todas = questoes();
-    if (estado.area !== "todas") {
-      return embaralha(todas.filter(q => q.area === estado.area)).slice(0, estado.quantidade);
-    }
-    // mistura equilibrada: rodízio entre as áreas
-    const porArea = AREAS.map(a => embaralha(todas.filter(q => q.area === a)));
-    const escolhidas = [];
-    let rodada = 0;
-    while (escolhidas.length < estado.quantidade) {
-      let avancou = false;
-      for (const pilha of porArea) {
-        if (pilha[rodada]) { escolhidas.push(pilha[rodada]); avancou = true; }
-        if (escolhidas.length >= estado.quantidade) break;
-      }
-      if (!avancou) break;
-      rodada++;
-    }
-    return embaralha(escolhidas);
-  }
-
-  // ---------- cronômetro ----------
-  function paraTimer() {
-    if (estado.timer) { clearInterval(estado.timer); estado.timer = null; }
-  }
-  function iniciaTimer() {
-    paraTimer();
-    estado.timer = setInterval(() => {
-      const el = document.getElementById("enem-treino-tempo");
-      if (!el || estado.fase !== "treino") { paraTimer(); return; }
-      if (estado.pausado) return;
-      estado.restanteSeg = Math.max(0, estado.restanteSeg - 1);
-      el.textContent = formataTempo(estado.restanteSeg);
-      if (estado.restanteSeg <= 60) el.style.color = "var(--pq-vermelho)";
-      if (estado.restanteSeg <= 0) {
-        paraTimer();
-        toast("Tempo esgotado! Corrigindo o treino.");
-        finaliza();
-      }
-    }, 1000);
-  }
-
-  // ---------- telas ----------
-  function telaConfig() {
-    const todas = questoes();
-    const hist = historico();
-    const chipArea = (valor, rotulo, n) =>
-      `<button type="button" class="pq-chip" data-enem-treino-area="${esc(valor)}" aria-pressed="${estado.area === valor}">${esc(rotulo)} <small>(${n})</small></button>`;
-    return `<div class="card" style="padding:20px;margin-bottom:18px">
-      <p class="pq-rotulo">Treino cronometrado · questões originais no estilo ENEM</p>
-      <h3>Monte seu treino</h3>
-      <p>${todas.length} questões com gabarito comentado. Ritmo de prova: ${MIN_POR_QUESTAO} minutos por questão. A correção e o gabarito aparecem só no fim, como no exame de verdade.</p>
-      <div class="pq-filtros"><span class="pq-rotulo">Área</span>
-        ${chipArea("todas", "Todas as áreas", todas.length)}
-        ${AREAS.map(a => chipArea(a, a, todas.filter(q => q.area === a).length)).join("")}
-      </div>
-      <div class="pq-filtros"><span class="pq-rotulo">Quantidade</span>
-        ${[5, 10, 20].map(n => `<button type="button" class="pq-chip" data-enem-treino-qtd="${n}" aria-pressed="${estado.quantidade === n}">${n} questões · ${n * MIN_POR_QUESTAO} min</button>`).join("")}
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-        <button type="button" class="btn btn-green" id="enem-treino-comecar" ${todas.length ? "" : "disabled"}>Começar o treino</button>
-      </div>
-
-      ${hist.length ? `<p class="pq-rotulo" style="margin-top:18px">Seus últimos treinos neste aparelho</p>
-        <ul>${hist.slice(0, 5).map(h => `<li>${esc(h.data)} — ${esc(h.area)} · ${h.acertos} de ${h.quantidade} acertos · ${formataTempo(h.tempoSeg)} usados</li>`).join("")}</ul>
-        <button type="button" class="pq-btn pq-btn-sm" id="enem-treino-limpar-historico">Limpar histórico</button>` : ""}
-    </div>
-    <div class="card" style="padding:20px;margin-bottom:18px">
+    return `<section class="card enem-atividades-destaque" id="atividades-imprimir" aria-label="Atividades de 1 folha por área, prontas para imprimir">
       <p class="pq-rotulo">Para aplicar em sala · imprimir</p>
-      <h3>Atividades de 1 folha, por área</h3>
-      <p>Cada atividade é <b>uma folha A4 única de uma área só</b>, em formato de prova do ENEM: 5 questões, cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela. Toque na área:</p>
+      <h2>Simulados para imprimir — 1 folha por área</h2>
+      <p>Cada simulado é <b>uma folha A4 única de uma área só</b>, em formato de prova do ENEM: questões com cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela. Toque na sua área:</p>
       <div class="enem-atividade-areas">
         ${AREAS.map(a => {
           const n = todas.filter(q => q.area === a).length;
@@ -171,92 +78,23 @@
         <button type="button" class="pq-btn pq-btn-amarelo" id="enem-atividade-todas" ${todas.length ? "" : "disabled"}>Gerar as 4 áreas de uma vez (4 folhas)</button>
       </div>
       <p class="pq-contagem">Cada folha impressa é uma área e uma página. Novo sorteio troca as questões da folha.</p>
-    </div>`;
+      <p class="pq-contagem">Quer as provas de verdade? <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">Baixe as provas e gabaritos oficiais do Inep →</a></p>
+    </section>`;
   }
-
-  function telaTreino() {
-    const q = estado.questoes[estado.indice];
-    if (!q) return telaConfig();
-    const respondidas = estado.respostas.filter(r => r !== null && r !== undefined).length;
-    const marcada = estado.respostas[estado.indice];
-    return `<div class="card" style="padding:20px;margin-bottom:18px">
-      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
-        <p class="quiz-progress" id="enem-treino-progresso">Questão ${estado.indice + 1} de ${estado.questoes.length} · respondidas: ${respondidas}</p>
-        <div class="pq-timer-num" id="enem-treino-tempo" aria-label="Tempo restante">${formataTempo(estado.restanteSeg)}</div>
-      </div>
-      <div class="x-question">
-        <div class="pq-tags">
-          <span class="pq-tag pq-tag-azul">${esc(q.area)}</span>
-          <span class="pq-tag pq-tag-amarelo">${esc(q.tema)}</span>
-        </div>
-        <p class="x-q-text">${esc(q.enunciado).replace(/\n/g, "<br>")}</p>
-        <div class="x-options">
-          ${q.alternativas.map((alt, oi) => `<button type="button" class="quiz-option" data-enem-treino-opt="${oi}" aria-pressed="${marcada === oi}"${marcada === oi ? ' style="background:var(--pq-amarelo)"' : ""}><b>${"ABCDE"[oi]})</b> ${esc(alt)}</button>`).join("")}
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-        <button type="button" class="pq-btn pq-btn-sm" id="enem-treino-anterior" ${estado.indice === 0 ? "disabled" : ""}>← Anterior</button>
-        <button type="button" class="pq-btn pq-btn-sm" id="enem-treino-proxima" ${estado.indice >= estado.questoes.length - 1 ? "disabled" : ""}>Próxima →</button>
-        <button type="button" class="pq-btn pq-btn-sm pq-btn-amarelo" id="enem-treino-pausar">${estado.pausado ? "Continuar o tempo" : "Pausar o tempo"}</button>
-        <button type="button" class="btn btn-green btn-sm" id="enem-treino-finalizar">${estado.confirmarFim ? "Tem certeza? Corrigir agora" : "Encerrar e corrigir"}</button>
-        <button type="button" class="pq-btn pq-btn-sm" id="enem-treino-abandonar">Abandonar treino</button>
-      </div>
-      ${estado.confirmarFim ? `<p class="pq-contagem">Ainda faltam ${estado.questoes.length - respondidas} questão(ões) sem resposta — elas contam como erro. Toque de novo em “Corrigir agora” para confirmar.</p>` : ""}
-    </div>`;
+  // Liga os botões de área onde quer que o card esteja (topo da página ENEM).
+  function bindAtividades(escopo) {
+    const raiz = escopo || document;
+    raiz.querySelectorAll("[data-enem-atividade-area]").forEach(b => {
+      if (b._enemAtividadeBound) return;
+      b._enemAtividadeBound = true;
+      b.addEventListener("click", () => geraAtividade([b.getAttribute("data-enem-atividade-area")]));
+    });
+    const todasAreas = raiz.querySelector ? raiz.querySelector("#enem-atividade-todas") : null;
+    if (todasAreas && !todasAreas._enemAtividadeBound) {
+      todasAreas._enemAtividadeBound = true;
+      todasAreas.addEventListener("click", () => geraAtividade(AREAS.slice()));
+    }
   }
-
-  function telaResultado() {
-    const total = estado.questoes.length;
-    const acertos = estado.questoes.filter((q, i) => estado.respostas[i] === q.correta).length;
-    const pct = total ? Math.round(acertos / total * 100) : 0;
-    const msg = pct === 100 ? "Perfeito! Gabarito comentado abaixo para consolidar."
-      : pct >= 70 ? "Muito bem! Revise o gabarito das que errou e refaça com outro sorteio."
-      : pct >= 40 ? "Bom começo. O gabarito comentado abaixo é a parte mais importante do treino."
-      : "Treino é para isso: leia cada comentário do gabarito e tente de novo com calma.";
-    const porArea = AREAS.map(area => {
-      const qs = estado.questoes.map((q, i) => ({ q, i })).filter(x => x.q.area === area);
-      if (!qs.length) return "";
-      const ok = qs.filter(x => estado.respostas[x.i] === x.q.correta).length;
-      return `<article class="pq-card">
-        <div class="pq-tags"><span class="pq-tag pq-tag-azul">${esc(area)}</span></div>
-        <h3>${ok} de ${qs.length} · ${Math.round(ok / qs.length * 100)}%</h3>
-        <p>${ok === qs.length ? "Área dominada neste treino." : "Veja no gabarito onde a área tropeçou."}</p>
-      </article>`;
-    }).join("");
-    return `<div class="quiz-result" id="enem-treino-resultado" style="display:block">
-        <h3>Você acertou ${acertos} de ${total} (${pct}%)</h3>
-        <p>${msg}</p>
-        <p>Tempo usado: ${formataTempo(estado.totalSeg - estado.restanteSeg)} de ${formataTempo(estado.totalSeg)}.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px">
-          <button type="button" class="btn btn-green btn-sm" id="enem-treino-refazer">Refazer (novo sorteio)</button>
-          <button type="button" class="pq-btn pq-btn-sm pq-btn-amarelo" id="enem-treino-novo">Montar outro treino</button>
-        </div>
-      </div>
-      <p class="pq-rotulo" style="margin-top:18px">Desempenho por área</p>
-      <div class="pq-grade">${porArea}</div>
-      <p class="pq-rotulo">Gabarito comentado</p>
-      ${estado.questoes.map((q, i) => {
-        const resp = estado.respostas[i];
-        const acertou = resp === q.correta;
-        return `<div class="x-question">
-          <div class="pq-tags">
-            <span class="pq-tag ${acertou ? "pq-tag-azul" : "pq-tag-rosa"}">${acertou ? "✓ Acertou" : "✕ Errou"}</span>
-            <span class="pq-tag pq-tag-amarelo">${esc(q.area)} · ${esc(q.tema)}</span>
-          </div>
-          <p class="x-q-text"><b>${i + 1}.</b> ${esc(q.enunciado).replace(/\n/g, "<br>")}</p>
-          <div class="x-options">
-            ${q.alternativas.map((alt, oi) => {
-              const estilo = oi === q.correta ? ' style="background:#D8F2E6"'
-                : (oi === resp ? ' style="background:#FDE3E0"' : "");
-              const marca = oi === q.correta ? " ✓" : (oi === resp ? " ✕ (sua resposta)" : "");
-              return `<div class="x-option"${estilo}><b>${"ABCDE"[oi]})</b> ${esc(alt)}${marca}</div>`;
-            }).join("")}
-          </div>
-          <div class="quiz-feedback" style="display:block"><b>Gabarito: ${"ABCDE"[q.correta]}.</b> ${esc(q.gabarito)}<br><small>${esc(q.fonte)}</small></div>
-        </div>`;
-      }).join("")}`;
-  }
-
 
   // ---------- atividades de 1 folha por área (folha neutra, gabarito só na tela) ----------
   // Cada folha impressa é UMA área e UMA página A4 completa, com
@@ -380,7 +218,7 @@
     const filtrados = estado.eixo === "todos" ? itens : itens.filter(x => x.eixo === estado.eixo);
     return `<div class="pq-cab" style="margin-top:28px">
         <h2>Repertório de redação por eixo</h2>
-        <p>${totalItens} referências reais em ${eixos.length} eixos — lei, autor, obra e instituição, com o jeito de usar sem forçar. Copie e adapte com as suas palavras.</p>
+        <p>Referências reais — lei, autor, obra e instituição — com o jeito de usar sem forçar. Copie e adapte com as suas palavras.</p>
       </div>
       <div class="pq-filtros"><span class="pq-rotulo">Eixo</span>
         <button type="button" class="pq-chip" data-enem-treino-eixo="todos" aria-pressed="${estado.eixo === "todos"}">Todos <small>(${totalItens})</small></button>
@@ -409,17 +247,10 @@
 
   function htmlInterno() {
     if (!questoes().length && !repertorio().length) {
-      return `<div class="pq"><div class="pq-vazio"><b>Treino do ENEM ainda não carregado.</b><br>Recarregue a página em instantes.</div></div>`;
+      return `<div class="pq"><div class="pq-vazio"><b>Seção ENEM ainda não carregada.</b><br>Recarregue a página em instantes.</div></div>`;
     }
-    const tela = estado.fase === "treino" ? telaTreino()
-      : estado.fase === "resultado" ? telaResultado()
-      : estado.fase === "simulado" && estado.simulado ? telaSimulado()
-      : telaConfig();
+    const tela = estado.fase === "simulado" && estado.simulado ? telaSimulado() : "";
     return `<div class="pq" id="enem-treino-raiz">
-      <div class="pq-cab">
-        <h2>Treino de questões + repertório</h2>
-        <p>Questões originais no estilo ENEM, cronometradas como na prova, com gabarito que ensina — e o repertório de redação organizado por eixo.</p>
-      </div>
       <div id="enem-treino-tela">${tela}</div>
       <div id="enem-treino-repertorio">${telaRepertorio()}</div>
     </div>`;
@@ -427,49 +258,15 @@
 
   // ---------- ações ----------
   function rerender(parte) {
-    // re-renderiza só a parte que mudou (treino ou repertório),
+    // re-renderiza só a parte que mudou (simulado ou repertório),
     // para não recolapsar details abertos na outra parte
     const alvo = document.getElementById(
       parte === "repertorio" ? "enem-treino-repertorio" : "enem-treino-tela");
     if (!alvo) return;
     alvo.innerHTML = parte === "repertorio" ? telaRepertorio()
-      : estado.fase === "treino" ? telaTreino()
-      : estado.fase === "resultado" ? telaResultado()
-      : estado.fase === "simulado" && estado.simulado ? telaSimulado()
-      : telaConfig();
+      : estado.fase === "simulado" && estado.simulado ? telaSimulado() : "";
     bindInterno();
   }
-  function comeca() {
-    estado.questoes = sorteiaQuestoes();
-    if (!estado.questoes.length) { toast("Nenhuma questão disponível para esse filtro."); return; }
-    estado.respostas = estado.questoes.map(() => null);
-    estado.indice = 0;
-    estado.totalSeg = estado.questoes.length * MIN_POR_QUESTAO * 60;
-    estado.restanteSeg = estado.totalSeg;
-    estado.pausado = false;
-    estado.confirmarFim = false;
-    estado.fase = "treino";
-    rerender();
-    iniciaTimer();
-  }
-  function finaliza() {
-    paraTimer();
-    estado.fase = "resultado";
-    estado.confirmarFim = false;
-    const acertos = estado.questoes.filter((q, i) => estado.respostas[i] === q.correta).length;
-    const hoje = new Date();
-    salvaHistorico({
-      data: hoje.toLocaleDateString("pt-BR"),
-      area: estado.area === "todas" ? "Todas as áreas" : estado.area,
-      quantidade: estado.questoes.length,
-      acertos,
-      tempoSeg: estado.totalSeg - estado.restanteSeg
-    });
-    rerender();
-    const r = document.getElementById("enem-treino-resultado");
-    if (r) r.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
   function bindInterno() {
     const raiz = document.getElementById("enem-treino-raiz");
     if (!raiz) return;
@@ -479,16 +276,8 @@
       b._enemTreinoBound = true;
     });
     const jaLigado = b => b._enemTreinoJaLigado;
-    raiz.querySelectorAll("[data-enem-treino-area]").forEach(b => { if (jaLigado(b)) return;
-      b.addEventListener("click", () => { estado.area = b.getAttribute("data-enem-treino-area"); rerender(); }); });
-    raiz.querySelectorAll("[data-enem-treino-qtd]").forEach(b => { if (jaLigado(b)) return;
-      b.addEventListener("click", () => { estado.quantidade = Number(b.getAttribute("data-enem-treino-qtd")); rerender(); }); });
-    const comecar = document.getElementById("enem-treino-comecar");
-    if (comecar && !jaLigado(comecar)) comecar.addEventListener("click", comeca);
-    raiz.querySelectorAll("[data-enem-atividade-area]").forEach(b => { if (jaLigado(b)) return;
-      b.addEventListener("click", () => geraAtividade([b.getAttribute("data-enem-atividade-area")])); });
-    const todasAreas = document.getElementById("enem-atividade-todas");
-    if (todasAreas && !jaLigado(todasAreas)) todasAreas.addEventListener("click", () => geraAtividade(AREAS.slice()));
+    // botões de área moram no card do topo da página ENEM (fora desta raiz)
+    bindAtividades(document);
     const imprimir = document.getElementById("enem-simulado-imprimir");
     if (imprimir && !jaLigado(imprimir)) imprimir.addEventListener("click", imprimirSimulado);
     const gab = document.getElementById("enem-simulado-gabarito");
@@ -499,47 +288,10 @@
     if (novoSim && !jaLigado(novoSim)) novoSim.addEventListener("click", () => geraAtividade(estado.simulado.areas.slice()));
     const voltarSim = document.getElementById("enem-simulado-voltar");
     if (voltarSim && !jaLigado(voltarSim)) voltarSim.addEventListener("click", () => {
-      estado.fase = "config"; estado.mostrarGabarito = false; rerender();
+      estado.fase = "inicio"; estado.simulado = null; estado.mostrarGabarito = false; rerender();
+      const card = document.getElementById("atividades-imprimir");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    const limpar = document.getElementById("enem-treino-limpar-historico");
-    if (limpar && !jaLigado(limpar)) limpar.addEventListener("click", () => {
-      try { localStorage.removeItem(LS_HIST); } catch (e) {}
-      toast("Histórico apagado deste aparelho.");
-      rerender();
-    });
-
-    raiz.querySelectorAll("[data-enem-treino-opt]").forEach(b => { if (jaLigado(b)) return;
-      b.addEventListener("click", () => {
-        estado.respostas[estado.indice] = Number(b.getAttribute("data-enem-treino-opt"));
-        estado.confirmarFim = false;
-        rerender();
-      }); });
-    const anterior = document.getElementById("enem-treino-anterior");
-    if (anterior && !jaLigado(anterior)) anterior.addEventListener("click", () => {
-      estado.indice = Math.max(0, estado.indice - 1); estado.confirmarFim = false; rerender();
-    });
-    const proxima = document.getElementById("enem-treino-proxima");
-    if (proxima && !jaLigado(proxima)) proxima.addEventListener("click", () => {
-      estado.indice = Math.min(estado.questoes.length - 1, estado.indice + 1);
-      estado.confirmarFim = false; rerender();
-    });
-    const pausar = document.getElementById("enem-treino-pausar");
-    if (pausar && !jaLigado(pausar)) pausar.addEventListener("click", () => { estado.pausado = !estado.pausado; rerender(); });
-    const finalizar = document.getElementById("enem-treino-finalizar");
-    if (finalizar && !jaLigado(finalizar)) finalizar.addEventListener("click", () => {
-      const faltam = estado.respostas.filter(r => r === null || r === undefined).length;
-      if (faltam > 0 && !estado.confirmarFim) { estado.confirmarFim = true; rerender(); return; }
-      finaliza();
-    });
-    const abandonar = document.getElementById("enem-treino-abandonar");
-    if (abandonar && !jaLigado(abandonar)) abandonar.addEventListener("click", () => {
-      paraTimer(); estado.fase = "config"; estado.confirmarFim = false; rerender();
-    });
-    const refazer = document.getElementById("enem-treino-refazer");
-    if (refazer && !jaLigado(refazer)) refazer.addEventListener("click", comeca);
-    const novo = document.getElementById("enem-treino-novo");
-    if (novo && !jaLigado(novo)) novo.addEventListener("click", () => { estado.fase = "config"; rerender(); });
-
     raiz.querySelectorAll("[data-enem-treino-eixo]").forEach(b => { if (jaLigado(b)) return;
       b.addEventListener("click", () => { estado.eixo = b.getAttribute("data-enem-treino-eixo"); rerender("repertorio"); }); });
     raiz.querySelectorAll("[data-enem-treino-copiar-rep]").forEach(b => { if (jaLigado(b)) return;
@@ -557,8 +309,8 @@
   function view() { return htmlInterno(); }
   function bind() {
     bindInterno();
-    if (estado.fase === "treino") iniciaTimer();
+    bindAtividades(document);
   }
 
-  window.PACK_VIEWS.enemTreino = { view, bind };
+  window.PACK_VIEWS.enemTreino = { view, bind, atividadesHTML, bindAtividades };
 })();
