@@ -597,4 +597,12 @@ details.enem-details summary{cursor:pointer;font-weight:800;color:var(--indigo);
   .enem-cartao-linha span{width:18px;height:18px;font-size:11px}
   .enem-folha-enunciado{font-size:12.5px;line-height:1.38}
   .enem-folha-alternativas li{font-size:12px;line-height:1.32;margin-bottom:2px}
+  /* folha oficial: enunciados reais são longos — fonte um pouco menor,
+     ainda legível, para as 3 questões caberem em 1 página A4 */
+  .enem-folha-oficial .enem-folha-enunciado{font-size:11.5px;line-height:1.34}
+  .enem-folha-oficial .enem-folha-alternativas li{font-size:11px;line-height:1.3}
+  /* questão oficial longa pode continuar na outra coluna, como na prova
+     real; sem isso uma questão grande empurra a folha para 2 páginas */
+  .enem-folha-oficial .enem-folha-questao{break-inside:auto}
+  .enem-folha-oficial .enem-folha-alternativas{break-inside:avoid}
 }
