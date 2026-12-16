@@ -1550,40 +1550,27 @@
         </ul></div>`).join("")}`);
     }
     if (secao === "nota-1000") {
-      return enemPaginaHTML("Redações nota 1000", "", `      <p class="section-sub">Textos que tiraram nota máxima no Enem 2023, publicados pelo Inep na Cartilha do Participante 2024. Leia, repare na estrutura e copie o método — não o texto.</p>
+      const redacoes = (window.PACK_CONTEUDO && PACK_CONTEUDO.redacoesNota1000) || [];
+      let anoAtual = null;
+      const cards = redacoes.map((r, i) => {
+        const cab = r.ano !== anoAtual ? `<h2 class="section-title" style="margin:22px 0 10px">Enem ${r.ano}</h2><p class="section-sub">Tema: “${esc(r.tema)}”.</p>` : "";
+        anoAtual = r.ano;
+        return `${cab}<div class="card" style="margin-bottom:14px">
+        <span class="tag green">Nota 1000 · Enem ${r.ano}</span>
+        <h3 style="margin-top:8px">${esc(r.autor)}</h3>
+        <p>Tema: “${esc(r.tema)}”. Fonte: ${esc(r.fonte)}.</p>
+        <p><button type="button" class="btn btn-outline btn-sm btn-projetor" data-projetar-redacao="${i}">⛶ Projetar para a turma</button></p>
+        <details class="enem-details"><summary>Ler a redação completa</summary>
+        <div class="enem-essay" style="margin-top:10px">
+        ${r.paragrafos.map(p => `<p>${esc(p)}</p>`).join("")}
+        <p style="color:var(--muted);font-size:13.5px">Texto reproduzido como o Inep publicou, com os desvios de quem escreveu.</p>
+        </div></details>
+        <p style="margin-top:12px"><b>O que a banca destacou:</b> ${esc(r.banca)}</p>
+      </div>`;
+      }).join("");
+      return enemPaginaHTML("Redações nota 1000", "", `      <p class="section-sub">Textos reais que tiraram nota máxima no Enem, publicados pelo Inep nas Cartilhas do Participante. Projete para a turma e repare, trecho a trecho, nos detalhes que fazem uma redação nota mil. Copie o método — não o texto.</p>
       <div class="x-box-objective"><b>Como é uma redação nota 1000?</b> São 5 competências, cada uma valendo 200 pontos: (1) domínio da escrita formal; (2) compreensão da proposta e repertório; (3) seleção e organização dos argumentos; (4) coesão — os conectivos; (5) proposta de intervenção respeitando os direitos humanos. Nota 1000 é 200 em todas as cinco.</div>
-
-      <div class="card" style="margin-bottom:14px">
-        <span class="tag green">Nota 1000 · Enem 2023</span>
-        <h3 style="margin-top:8px">Amanda Teixeira Zampiris</h3>
-        <p>Tema: “Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil”. Fonte: Inep, <i>A redação no Enem 2024: cartilha do participante</i> (CC BY-NC).</p>
-        <p><button type="button" class="btn btn-outline btn-sm btn-projetor" data-projetar-redacao>⛶ Projetar para a turma</button></p>
-        <details class="enem-details"><summary>Ler a redação completa</summary>
-        <div class="enem-essay" style="margin-top:10px">
-        <p>Na obra intitulada “Brasil, País do Futuro”, Stefan Zweig, autor austríaco, em sua visita ao Brasil, defendeu a ideia de que o país estava destinado a ser um dos mais importantes países do mundo no futuro. No entanto, 80 anos depois, as previsões do autor ainda não se concretizaram e os desafios para enfrentar a invisibilidade do trabalho de cuidado — realizado por mulheres — são entraves para isso. Observa-se, assim, que isso ocorre porque a negligência governamental e a permanência histórica impedem a resolução da questão.</p>
-        <p>Sob este viés, é preciso atentar para a omissão estatal presente nessa problemática. Nessa perspectiva, o pensador Thomas Hobbes afirma que o Estado é responsável por garantir o bem-estar da população. Entretanto, isso não ocorre no Brasil, pois a falta de atuação das autoridades corrobora a permanência do trabalho de cuidado não remunerado e mal pago realizado, principalmente, por mulheres — que inclui cuidar de crianças e idosos, bem como os afazeres domésticos —, visto que o Governo não tem cumprido seu papel no sentido de assegurar os direitos básicos a esse grupo social, como o direito a um salário digno. Assim, as funções sociais e estatais são descumpridas, agravando o problema.</p>
-        <p>Outrossim, a permanência histórica é fator importante como constituinte desse imbróglio. Nesse sentido, consoante ao pensamento do antropólogo Claude Lévi-Strauss, só é possível compreender adequadamente as ações coletivas por meio do entendimento dos eventos históricos. Desse modo, a questão da invisibilidade do trabalho de cuidado feito por mulheres majoritariamente pobres e vítimas de discriminação de gênero, mesmo que fortemente presente no século XXI, apresenta raízes indissociáveis à história brasileira — que foi marcada pelo machismo e pelo patriarcado —, uma vez que as atividades domésticas não pagas ainda são delegadas às pessoas do sexo feminino de forma quase que exclusiva.</p>
-        <p>Faz-se necessário, portanto, que meios sejam criados para intervir nesse óbice. Logo, o Governo Federal — órgão responsável pela administração federal em todo território nacional — deve estabelecer políticas públicas que garantam a remuneração e a valorização do trabalho de cuidado, por meio da utilização de verbas governamentais para o pagamento de salários. Tal ação deve ser realizada com a finalidade de mitigar a invisibilidade dos afazeres domésticos realizados pela mulher na sociedade brasileira e, consequentemente, combater as raízes históricas presentes nessa questão. Dessarte, o Brasil poderá se tornar um “País do Futuro”, como defendido por Stefan Zweig.</p>
-        <p style="color:var(--muted);font-size:13.5px">Texto reproduzido como o Inep publicou, com os desvios da participante.</p>
-        </div></details>
-        <p style="margin-top:12px"><b>O que a banca destacou:</b> excelente domínio da escrita formal e do texto dissertativo-argumentativo; projeto de texto com duas causas (omissão estatal e permanência histórica) e proposta de intervenção econômica completa; um único desvio apontado, de regência (“consoante ao”).</p>
-      </div>
-
-      <div class="card" style="margin-bottom:14px">
-        <span class="tag green">Nota 1000 · Enem 2023</span>
-        <h3 style="margin-top:8px">Lucas Malta de Carvalho</h3>
-        <p>Tema: “Desafios para o enfrentamento da invisibilidade do trabalho de cuidado realizado pela mulher no Brasil”. Fonte: Inep, <i>A redação no Enem 2024: cartilha do participante</i> (CC BY-NC).</p>
-        <p><button type="button" class="btn btn-outline btn-sm btn-projetor" data-projetar-redacao>⛶ Projetar para a turma</button></p>
-        <details class="enem-details"><summary>Ler a redação completa</summary>
-        <div class="enem-essay" style="margin-top:10px">
-        <p>A Constituição Federal de 1988, documento jurídico mais importante do país, garante o trabalho remunerado e a dignidade humana como direitos de todo cidadão brasileiro, além de estabelecer a igualdade entre os gêneros masculino e feminino na sociedade. Entretanto, nota-se que tal prerrogativa não tem se reverberado na prática, visto que ainda há uma invisibilidade do trabalho de cuidado realizado pela mulher no Brasil, o qual, muitas vezes, não apresenta retorno financeiro. Portanto, faz-se necessária a análise dos principais fatores que contribuem para esse triste cenário: o machismo e o descaso estatal.</p>
-        <p>Em primeira análise, é importante destacar que a mulher ocupa uma posição subjugada na sociedade brasileira desde o período colonial, sendo encarregada dos afazeres domésticos e dos cuidados familiares. A partir desse contexto, após anos de inferiorização, as mulheres conquistaram diversos direitos sociopolíticos, como o direito ao voto e o trabalho remunerado. Todavia, mesmo com essas conquistas, ainda é notável que existe um machismo estrutural na sociedade contemporânea, já que, segundo o IBGE, as mulheres gastam o dobro de tempo com tarefas de cuidado, quando comparadas aos homens. Nesse sentido, por ser uma tradição enraizada na sociedade, o trabalho de cuidado realizado pela população feminina é ignorado por grande parte das pessoas.</p>
-        <p>Ademais, é imperioso ressaltar que a invisibilidade e a desvalorização desse tipo de trabalho resultam, em alguns casos, na falta de remuneração, o que contraria o direito estabelecido na Constituição. De acordo com o filósofo Nicolau Maquiavel, o principal objetivo do governante é a manutenção do poder, deixando em segundo plano a busca pelo bem comum. Assim, é evidente que o Estado não se preocupa com a garantia dos direitos das mulheres, o que reflete na ausência de políticas públicas que assegurem uma remuneração digna àquelas que trabalham. Dessa forma, as mulheres se encontram desamparadas, ao mesmo tempo, pela sociedade e pelo governo.</p>
-        <p>Portanto, é necessário promover ações concretas, as quais alterem o quadro de invisibilidade do trabalho de cuidado realizado pela população feminina. Logo, cabe às emissoras de TV, as quais são grandes formadoras de opinião da sociedade, realizar campanhas sobre a importância de lutar contra o machismo, por meio de anúncios publicitários, a fim de desconstruir ideias de subjugação presentes no Brasil contemporâneo. Além disso, o Governo Federal deve fiscalizar as relações de trabalho para garantir a remuneração feminina.</p>
-        <p style="color:var(--muted);font-size:13.5px">Texto reproduzido como o Inep publicou, com os desvios do participante.</p>
-        </div></details>
-        <p style="margin-top:12px"><b>O que a banca destacou:</b> domínio da escrita e da estrutura dissertativo-argumentativa; duas causas (machismo e descaso estatal) e duas propostas (campanhas na mídia e fiscalização do trabalho); pequenos desvios apontados (“se reverberar” e “Período Colonial” com maiúscula).</p>
-      </div>`);
+      ${cards}`);
     }
     if (secao === "repertorio") {
       return enemPaginaHTML("Repertório de redação", "",
@@ -1613,49 +1600,16 @@
       ${enemCardsHTML()}
     </main>${footer()}`;
   }
-  // Observações didáticas das redações nota 1000, na ordem dos cards,
-  // dos parágrafos e das telas de cada parágrafo: o que a turma deve
-  // reparar em cada trecho projetado.
-  const ENEM_REDACAO_OBS = [
-    [ // Amanda Teixeira Zampiris
-      ["Repertório de abertura: Stefan Zweig e o “Brasil, País do Futuro” — a redação começa com uma referência cultural, não com opinião solta.",
-       "O “No entanto” faz o contraste entre a promessa e a realidade. E a tese anuncia o projeto de texto: duas causas — negligência governamental e permanência histórica."],
-      ["Conectivo de abertura: “Sob este viés”. Repertório: Thomas Hobbes — o Estado é responsável pelo bem-estar da população.",
-       "O “Entretanto” confronta o repertório com a realidade brasileira: sem atuação do governo, o cuidado segue não remunerado. Repare no direito concreto citado: salário digno.",
-       "Fecho do parágrafo com “Assim”: retoma a causa 1 (omissão estatal) e mostra a consequência."],
-      ["Conectivo: “Outrossim” — entra a causa 2. Repertório: Lévi-Strauss — o presente se compreende pela história.",
-       "Recorte preciso: mulheres majoritariamente pobres. A raiz do problema é nomeada — machismo e patriarcado."],
-      ["O “portanto” anuncia a intervenção: meios precisam ser criados para resolver o problema.",
-       "Proposta de intervenção: agente (Governo Federal, com detalhamento do órgão) + ação (políticas de remuneração e valorização) + meio (verbas governamentais).",
-       "Finalidade explícita: mitigar a invisibilidade. E o fecho retoma Stefan Zweig da introdução — a redação fecha em círculo."]
-    ],
-    [ // Lucas Malta de Carvalho
-      ["Repertório jurídico: a Constituição de 1988 — trabalho remunerado, dignidade e igualdade entre os gêneros.",
-       "O “Entretanto” cria o contraste com a realidade. A tese anuncia duas causas: machismo e descaso estatal — uma para cada desenvolvimento."],
-      ["Conectivo: “Em primeira análise”. O argumento começa na história: a posição subjugada da mulher desde o período colonial.",
-       "O percurso histórico continua: as conquistas de direitos (voto, trabalho remunerado) entram antes do contraste.",
-       "O “Todavia” mostra o que persiste apesar das conquistas. E vem o dado concreto: IBGE — mulheres gastam o dobro de tempo em tarefas de cuidado.",
-       "Fecho do parágrafo: “Nesse sentido” amarra a causa — tradição enraizada faz o cuidado ser ignorado."],
-      ["Conectivo: “Ademais” — entra a causa 2. Repertório: Maquiavel — o governante prioriza manter o poder.",
-       "O “Assim” tira a consequência: sem políticas públicas, as mulheres ficam desamparadas pela sociedade e pelo governo."],
-      ["O “Portanto” anuncia a intervenção: ações concretas para mudar o quadro.",
-       "Proposta 1, contra o machismo: agente (emissoras de TV, com detalhamento) + ação (campanhas) + meio (anúncios) + finalidade (desconstruir a subjugação).",
-       "Proposta 2, contra o descaso estatal: Governo Federal fiscalizando as relações de trabalho. Duas propostas, uma para cada causa."]
-    ]
-  ];
   function projetarRedacao(btn) {
     if (!window.AppPC) return;
-    const card = btn.closest(".card");
-    if (!card) return;
-    const cards = [...document.querySelectorAll("[data-projetar-redacao]")].map(b => b.closest(".card"));
-    const obs = ENEM_REDACAO_OBS[cards.indexOf(card)] || [];
-    const autor = (card.querySelector("h3") || {}).textContent || "Redação nota 1000";
-    const ps = [...card.querySelectorAll(":scope > p")];
-    const tema = ps.length ? ps[0].textContent.trim() : "";
-    const banca = ps.length > 1 ? ps[ps.length - 1].textContent.trim() : "";
-    const paragrafos = [...card.querySelectorAll(".enem-essay p")]
-      .map(p => p.textContent.trim())
-      .filter(t => t && !t.startsWith("Texto reproduzido"));
+    const redacoes = (window.PACK_CONTEUDO && PACK_CONTEUDO.redacoesNota1000) || [];
+    const r = redacoes[Number(btn.getAttribute("data-projetar-redacao"))];
+    if (!r) return;
+    const obs = r.obs || [];
+    const autor = r.autor;
+    const tema = "Tema: “" + r.tema + "”. Fonte: " + r.fonte + ".";
+    const banca = "O que a banca destacou: " + r.banca;
+    const paragrafos = r.paragrafos;
     const rotulos = ["Introdução", "Desenvolvimento 1", "Desenvolvimento 2", "Conclusão"];
     // Parágrafo longo quebra em duas telas por frases, para a letra
     // continuar grande e legível do fundo da sala.
@@ -1669,7 +1623,7 @@
       if (atual.trim()) partes.push(atual.trim());
       return partes;
     };
-    const slides = [{ titulo: autor.trim(), texto: "Redação nota 1000 · Enem 2023\n\n" + tema,
+    const slides = [{ titulo: autor.trim(), texto: "Redação nota 1000 · Enem " + r.ano + "\n\n" + tema,
       nota: "Leia observando os detalhes: tese, repertório, conectivos e proposta de intervenção. É isso que faz uma redação nota mil." }];
     paragrafos.forEach((p, i) => {
       const partes = pedacos(p);
