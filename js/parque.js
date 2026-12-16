@@ -42,7 +42,7 @@
     colaboracao: "Colaboração", avaliacao: "Avaliação", fechamento: "Fechamento",
     criatividade: "Criatividade"
   };
-  const TIPO = { poesia: "Poesia", texto: "Texto", fabula: "Fábula", cronica: "Crônica", conto: "Conto", divulgacao: "Divulgação" };
+  const TIPO = { poesia: "Poesia", texto: "Texto", fabula: "Fábula", cronica: "Crônica", conto: "Conto", romance: "Romance", divulgacao: "Divulgação" };
   const ENERGIA = { baixa: "energia baixa", media: "energia média", alta: "energia alta" };
 
   function esc(s) {
