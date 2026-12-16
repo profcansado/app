@@ -77,7 +77,7 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button type="button" class="pq-btn pq-btn-amarelo" id="enem-atividade-todas" ${todas.length ? "" : "disabled"}>Gerar as 4 áreas de uma vez (4 folhas)</button>
       </div>
-      <p class="pq-contagem">Cada folha impressa é uma área e uma página. Novo sorteio troca as questões da folha.</p>
+      <p class="pq-contagem">Cada folha impressa é uma área e uma página. Gerar novo simulado troca as questões da folha.</p>
       <p class="pq-contagem">Quer as provas de verdade? <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">Baixe as provas e gabaritos oficiais do Inep →</a></p>
     </section>`;
   }
@@ -152,7 +152,7 @@
     return `<div class="pq-nao-imprime enem-simulado-controles" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
         <button type="button" class="btn btn-green" id="enem-simulado-imprimir">${n > 1 ? `Imprimir as ${n} folhas (1 por área)` : "Imprimir folha do aluno"}</button>
         <button type="button" class="pq-btn pq-btn-amarelo" id="enem-simulado-gabarito" aria-pressed="${estado.mostrarGabarito}">${estado.mostrarGabarito ? "Ocultar gabarito" : "Ver gabarito (só na tela)"}</button>
-        <button type="button" class="pq-btn" id="enem-simulado-novo">Novo sorteio</button>
+        <button type="button" class="pq-btn" id="enem-simulado-novo">Gerar novo simulado</button>
         <button type="button" class="pq-btn" id="enem-simulado-voltar">Voltar</button>
       </div>
       <p class="pq-contagem pq-nao-imprime">${n > 1
