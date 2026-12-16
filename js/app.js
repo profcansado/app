@@ -585,8 +585,6 @@
     const recentes = getRecentes();
     const favoritos = loadList(LS_FAV);
     const aplicadas = loadList(LS_APL);
-    const subs = subjects();
-    const levels = (D.manifest && D.manifest.levels) || [];
     return `${topbar("home")}<main class="wrap">
       ${onboardingHTML()}
       <div id="instalar-dica"></div>
@@ -607,33 +605,6 @@
         </div>
       </section>
 
-      <h2 class="section-title">Navegue por matéria</h2>
-      <p class="section-sub">Entre direto na matéria — todos os anos e níveis num só lugar.</p>
-      <div class="grid">${subs.map(s => `<a class="card subject-card" data-subject="${s.slug}" href="#/materia/${s.slug}">
-        <img class="subject-img" src="${subjectImg(s.slug)}" alt="Ilustração de ${esc(s.name)}" loading="lazy">
-        <h3>${esc(s.name)}</h3>
-        <p>${s.levels.map(l => LEVEL_LABEL[l] || l).join(" · ")}</p>
-        <div class="meta"><span><b>${s.vols}</b> volumes</span><span><b>${s.lessons}</b> planejamentos</span></div></a>`).join("")}</div>
-
-      <h2 class="section-title">Navegue por nível</h2>
-      <p class="section-sub">Escolha o nível, depois o ano e a matéria.</p>
-      <div class="grid">${levels.map(l => {
-        const n = vols.filter(v => v.level === l.id).length;
-        const lessonsL = vols.filter(v => v.level === l.id).reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
-        return `<a class="card level-${l.id}" href="#/nivel/${l.id}">
-          <span class="tag">${l.years.length} anos/séries</span>
-          <h3>${esc(l.label)}</h3>
-          <p>${l.years.map(y => y.label).join(" · ")}</p>
-          <div class="meta"><span><b>${n}</b> volumes</span><span><b>${lessonsL}</b> planejamentos</span></div></a>`;
-      }).join("")}</div>
-
-      <h2 class="section-title">Materiais extras</h2>
-      <p class="section-sub">Dinâmicas, avaliações, cadernos, prompts e o Kit Primeiras Semanas — tudo navegável e copiável.</p>
-      <div class="grid">${(D.extras || []).slice(0, 6).map(x => `<a class="card" href="#/extra/${x.id}">
-        <span class="tag green">${esc(KIND_LABEL[x.kind] || x.kind)}</span>
-        <h3>${esc(x.title)}</h3><p>${esc(x.desc || "")}</p>
-        <div class="meta">${(x.items && x.items.length) ? `<span><b>${x.items.length}</b> itens</span>` : `<span>Arquivo editável para download</span>`}<span>${x.pages ? x.pages + " páginas no PDF" : ""}</span></div></a>`).join("")}</div>
-      <p style="margin-top:14px"><a class="btn btn-outline btn-sm" href="#/extras">Ver todos os extras →</a></p>
       ${recentes.length ? `<h2 class="section-title">Continue de onde parou</h2>
       <p class="section-sub">Suas últimas aulas abertas.</p>
       <div class="lesson-list">${recentes.map(r => {
