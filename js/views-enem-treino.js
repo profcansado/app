@@ -22,7 +22,9 @@
     pausado: false,
     timer: null,
     eixo: "todos",
-    confirmarFim: false
+    confirmarFim: false,
+    simulado: null,            // {questoes, area} da folha imprimível
+    mostrarGabarito: false
   };
 
   function esc(s) {
@@ -149,9 +151,26 @@
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
         <button type="button" class="btn btn-green" id="enem-treino-comecar" ${todas.length ? "" : "disabled"}>Começar o treino</button>
       </div>
+
       ${hist.length ? `<p class="pq-rotulo" style="margin-top:18px">Seus últimos treinos neste aparelho</p>
         <ul>${hist.slice(0, 5).map(h => `<li>${esc(h.data)} — ${esc(h.area)} · ${h.acertos} de ${h.quantidade} acertos · ${formataTempo(h.tempoSeg)} usados</li>`).join("")}</ul>
         <button type="button" class="pq-btn pq-btn-sm" id="enem-treino-limpar-historico">Limpar histórico</button>` : ""}
+    </div>
+    <div class="card" style="padding:20px;margin-bottom:18px">
+      <p class="pq-rotulo">Para aplicar em sala · imprimir</p>
+      <h3>Atividades de 1 folha, por área</h3>
+      <p>Cada atividade é <b>uma folha A4 única de uma área só</b>, em formato de prova do ENEM: 5 questões, cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela. Toque na área:</p>
+      <div class="enem-atividade-areas">
+        ${AREAS.map(a => {
+          const n = todas.filter(q => q.area === a).length;
+          return `<button type="button" class="enem-atividade-area" data-enem-atividade-area="${esc(a)}" ${n ? "" : "disabled"}>
+            <b>${esc(a)}</b><span>1 folha · pronta para imprimir</span></button>`;
+        }).join("")}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+        <button type="button" class="pq-btn pq-btn-amarelo" id="enem-atividade-todas" ${todas.length ? "" : "disabled"}>Gerar as 4 áreas de uma vez (4 folhas)</button>
+      </div>
+      <p class="pq-contagem">Cada folha impressa é uma área e uma página. Novo sorteio troca as questões da folha.</p>
     </div>`;
   }
 
@@ -238,6 +257,120 @@
       }).join("")}`;
   }
 
+
+  // ---------- atividades de 1 folha por área (folha neutra, gabarito só na tela) ----------
+  // Cada folha impressa é UMA área e UMA página A4 completa, com
+  // cabeçalho, Nome/Turma/Data, instruções e cartão-resposta próprios.
+  // "Todas as áreas" gera 4 folhas, uma por área — nunca folha misturada.
+  const QUESTOES_POR_FOLHA = 5;
+  function tituloFolha(area) { return "ENEM · " + area; }
+  function tituloSimulado() {
+    const folhas = (estado.simulado && estado.simulado.folhas) || [];
+    return folhas.length === 1 ? tituloFolha(folhas[0].area) : "ENEM · Atividades por área";
+  }
+  function folhaSimulado(folha) {
+    const qs = folha.questoes;
+    return `<section class="pq-folha enem-simulado-folha" aria-label="Folha do aluno para imprimir — ${esc(folha.area)}">
+      <div class="enem-folha-topo">
+        <span class="enem-folha-kicker">ENEM · Atividade</span>
+        <span class="enem-folha-kicker">${esc(folha.area)}</span>
+      </div>
+      <h1>${esc(tituloFolha(folha.area))}</h1>
+      <div class="enem-folha-nome">
+        <span>Nome:<i></i></span><span>Turma:<i></i></span><span>Data:<i></i></span>
+      </div>
+      <p class="enem-folha-instrucoes">${qs.length} questões de múltipla escolha, no estilo do ENEM. Escolha uma alternativa por questão e marque no cartão-resposta. Tempo sugerido: ${qs.length * MIN_POR_QUESTAO} minutos.</p>
+      <div class="enem-folha-questoes">
+      ${qs.map((q, i) => `<article class="enem-folha-questao">
+        <p class="enem-folha-area">${esc(q.tema)}</p>
+        <p class="enem-folha-enunciado"><b>${i + 1}.</b> ${esc(q.enunciado).replace(/\n/g, "<br>")}</p>
+        <ol class="enem-folha-alternativas">
+          ${q.alternativas.map((alt, oi) => `<li><b>${"ABCDE"[oi]})</b> ${esc(alt)}</li>`).join("")}
+        </ol>
+      </article>`).join("")}
+      </div>
+      <div class="enem-cartao">
+        <h2>Cartão-resposta</h2>
+        <div class="enem-cartao-grade">
+          ${qs.map((q, i) => `<div class="enem-cartao-linha"><b>${i + 1}</b>${"ABCDE".split("").map(l => `<span>${l}</span>`).join("")}</div>`).join("")}
+        </div>
+      </div>
+    </section>`;
+  }
+  function gabaritoSimulado() {
+    if (!estado.mostrarGabarito) return "";
+    return `<section class="card enem-gabarito-tela" style="padding:20px;margin-top:18px" aria-label="Gabarito comentado, somente na tela">
+      <p class="pq-rotulo">Gabarito comentado · só na tela, não imprime</p>
+      ${estado.simulado.folhas.map(folha => `
+      <h3>${esc(tituloFolha(folha.area))} — respostas</h3>
+      ${folha.questoes.map((q, i) => `<div class="x-question">
+        <p class="x-q-text"><b>${i + 1}. ${"ABCDE"[q.correta]}</b> · ${esc(q.tema)}</p>
+        <div class="quiz-feedback" style="display:block">${esc(q.gabarito)}</div>
+      </div>`).join("")}`).join("")}
+    </section>`;
+  }
+  function telaSimulado() {
+    const n = estado.simulado.folhas.length;
+    return `<div class="pq-nao-imprime enem-simulado-controles" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+        <button type="button" class="btn btn-green" id="enem-simulado-imprimir">${n > 1 ? `Imprimir as ${n} folhas (1 por área)` : "Imprimir folha do aluno"}</button>
+        <button type="button" class="pq-btn pq-btn-amarelo" id="enem-simulado-gabarito" aria-pressed="${estado.mostrarGabarito}">${estado.mostrarGabarito ? "Ocultar gabarito" : "Ver gabarito (só na tela)"}</button>
+        <button type="button" class="pq-btn" id="enem-simulado-novo">Novo sorteio</button>
+        <button type="button" class="pq-btn" id="enem-simulado-voltar">Voltar</button>
+      </div>
+      <p class="pq-contagem pq-nao-imprime">${n > 1
+        ? `São ${n} folhas únicas A4, cada uma de uma área, completa com ${QUESTOES_POR_FOLHA} questões e cartão-resposta próprio.`
+        : `Folha única A4 de ${esc(estado.simulado.folhas[0].area)}, completa, com cartão-resposta no rodapé.`} Neutra, sem marca e sem gabarito, pensada para preto e branco. O gabarito comentado fica aqui no app.</p>
+      ${estado.simulado.folhas.map(folhaSimulado).join("")}
+      ${gabaritoSimulado()}`;
+  }
+  // Teto de tamanho para a folha caber em 1 página A4 em qualquer sorteio:
+  // questão longa demais para o conjunto troca por outra da mesma área.
+  const LIMITE_CARACTERES_FOLHA = 1950;
+  function tamanhoQuestao(q) {
+    return q.enunciado.length + q.alternativas.join("").length;
+  }
+  function sorteiaFolha(area) {
+    const pilha = embaralha(questoes().filter(q => q.area === area));
+    const escolhidas = [];
+    let total = 0;
+    for (const q of pilha) {
+      if (escolhidas.length >= QUESTOES_POR_FOLHA) break;
+      if (total + tamanhoQuestao(q) <= LIMITE_CARACTERES_FOLHA) {
+        escolhidas.push(q); total += tamanhoQuestao(q);
+      }
+    }
+    // banco curto ou só questões longas: completa com as menores restantes
+    if (escolhidas.length < QUESTOES_POR_FOLHA) {
+      pilha.filter(q => !escolhidas.includes(q))
+        .sort((a, b) => tamanhoQuestao(a) - tamanhoQuestao(b))
+        .forEach(q => { if (escolhidas.length < QUESTOES_POR_FOLHA) escolhidas.push(q); });
+    }
+    return { area, questoes: escolhidas };
+  }
+  function geraAtividade(areas) {
+    const folhas = areas.map(sorteiaFolha).filter(f => f.questoes.length);
+    if (!folhas.length) { toast("Nenhuma questão disponível para essa área."); return; }
+    estado.simulado = { folhas, areas };
+    estado.mostrarGabarito = false;
+    estado.fase = "simulado";
+    rerender();
+    const f = document.querySelector(".enem-simulado-folha");
+    if (f) f.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function imprimirSimulado() {
+    const tituloAntes = document.title;
+    document.title = tituloSimulado();
+    document.body.classList.add("pq-imprimindo", "enem-imprimindo-simulado");
+    const limpa = () => {
+      document.body.classList.remove("pq-imprimindo", "enem-imprimindo-simulado");
+      document.title = tituloAntes;
+      window.removeEventListener("afterprint", limpa);
+    };
+    window.addEventListener("afterprint", limpa);
+    window.print();
+    setTimeout(limpa, 1500);
+  }
+
   function telaRepertorio() {
     const eixos = repertorio();
     if (!eixos.length) return "";
@@ -280,6 +413,7 @@
     }
     const tela = estado.fase === "treino" ? telaTreino()
       : estado.fase === "resultado" ? telaResultado()
+      : estado.fase === "simulado" && estado.simulado ? telaSimulado()
       : telaConfig();
     return `<div class="pq" id="enem-treino-raiz">
       <div class="pq-cab">
@@ -301,6 +435,7 @@
     alvo.innerHTML = parte === "repertorio" ? telaRepertorio()
       : estado.fase === "treino" ? telaTreino()
       : estado.fase === "resultado" ? telaResultado()
+      : estado.fase === "simulado" && estado.simulado ? telaSimulado()
       : telaConfig();
     bindInterno();
   }
@@ -350,6 +485,22 @@
       b.addEventListener("click", () => { estado.quantidade = Number(b.getAttribute("data-enem-treino-qtd")); rerender(); }); });
     const comecar = document.getElementById("enem-treino-comecar");
     if (comecar && !jaLigado(comecar)) comecar.addEventListener("click", comeca);
+    raiz.querySelectorAll("[data-enem-atividade-area]").forEach(b => { if (jaLigado(b)) return;
+      b.addEventListener("click", () => geraAtividade([b.getAttribute("data-enem-atividade-area")])); });
+    const todasAreas = document.getElementById("enem-atividade-todas");
+    if (todasAreas && !jaLigado(todasAreas)) todasAreas.addEventListener("click", () => geraAtividade(AREAS.slice()));
+    const imprimir = document.getElementById("enem-simulado-imprimir");
+    if (imprimir && !jaLigado(imprimir)) imprimir.addEventListener("click", imprimirSimulado);
+    const gab = document.getElementById("enem-simulado-gabarito");
+    if (gab && !jaLigado(gab)) gab.addEventListener("click", () => {
+      estado.mostrarGabarito = !estado.mostrarGabarito; rerender();
+    });
+    const novoSim = document.getElementById("enem-simulado-novo");
+    if (novoSim && !jaLigado(novoSim)) novoSim.addEventListener("click", () => geraAtividade(estado.simulado.areas.slice()));
+    const voltarSim = document.getElementById("enem-simulado-voltar");
+    if (voltarSim && !jaLigado(voltarSim)) voltarSim.addEventListener("click", () => {
+      estado.fase = "config"; estado.mostrarGabarito = false; rerender();
+    });
     const limpar = document.getElementById("enem-treino-limpar-historico");
     if (limpar && !jaLigado(limpar)) limpar.addEventListener("click", () => {
       try { localStorage.removeItem(LS_HIST); } catch (e) {}
