@@ -354,12 +354,12 @@
     <div class="pq pq-mundos" aria-label="Áreas do app">
       <a class="pq-mundo pq-m-azul" href="#/materias"><span class="pq-mundo-num" aria-hidden="true">1</span>
         <span class="pq-mundo-tag">Pack de Planejamentos</span><h3>Terra do Planejamento</h3>
-        <p>Os 142 volumes e 3.560 aulas BNCC do Pack, dentro do app.</p></a>
+        <p>Escolha a matéria e o ano, abra a aula pronta e copie o diário.</p></a>
       <a class="pq-mundo pq-m-vermelho" href="#/dinamicas"><span class="pq-mundo-num" aria-hidden="true">2</span>
-        <span class="pq-mundo-tag">${P.dinamicas.length} dinâmicas</span><h3>Terra das Dinâmicas</h3>
+        <span class="pq-mundo-tag">Turma agitada?</span><h3>Terra das Dinâmicas</h3>
         <p>Atividade lúdica para qualquer situação e tempo.</p></a>
       <a class="pq-mundo pq-m-amarelo" href="#/biblioteca"><span class="pq-mundo-num" aria-hidden="true">3</span>
-        <span class="pq-mundo-tag">${P.textos.length} textos A4</span><h3>Biblioteca Viva</h3>
+        <span class="pq-mundo-tag">Imprimir e aplicar</span><h3>Biblioteca Viva</h3>
         <p>Poesia, texto de 1 página e leituras ilustradas de arte e patrimônio regional.</p></a>
       <a class="pq-mundo pq-m-verde" href="#/ferramentas"><span class="pq-mundo-num" aria-hidden="true">4</span>
         <span class="pq-mundo-tag">Usar na hora</span><h3>Ferramentas da Sala</h3>
@@ -368,13 +368,13 @@
         <span class="pq-mundo-tag">Reta final</span><h3>Terra do ENEM</h3>
         <p>Temas, simulado e redações nota 1000.</p></a>
       <a class="pq-mundo pq-m-azul" href="#/sequencias"><span class="pq-mundo-num" aria-hidden="true">6</span>
-        <span class="pq-mundo-tag">${(C.sequencias||[]).length} sequências</span><h3>Minha Semana Resolvida</h3>
+        <span class="pq-mundo-tag">Aulas encadeadas</span><h3>Minha Semana Resolvida</h3>
         <p>Aulas encadeadas por tema: abertura, dinâmica, texto e fechamento.</p></a>
       <a class="pq-mundo pq-m-verde" href="#/avaliacao"><span class="pq-mundo-num" aria-hidden="true">7</span>
-        <span class="pq-mundo-tag">${((C.avaliacao||{}).questoes||[]).length} questões</span><h3>Avaliação sem Sofrimento</h3>
+        <span class="pq-mundo-tag">Prova montada</span><h3>Avaliação sem Sofrimento</h3>
         <p>Questões por habilidade, rubricas, recuperação e frases prontas.</p></a>
       <a class="pq-mundo pq-m-vermelho" href="#/gestao"><span class="pq-mundo-num" aria-hidden="true">8</span>
-        <span class="pq-mundo-tag">${(C.gestao||[]).length} roteiros</span><h3>Gestão de Turma</h3>
+        <span class="pq-mundo-tag">Na hora do aperto</span><h3>Gestão de Turma</h3>
         <p>O que dizer e fazer: conflito, celular, indisciplina e pais.</p></a>
       <a class="pq-mundo pq-m-amarelo" href="#/turmas"><span class="pq-mundo-num" aria-hidden="true">9</span>
         <span class="pq-mundo-tag">Do seu jeito</span><h3>Minhas Turmas</h3>
@@ -463,7 +463,7 @@
         <a class="pq-btn pq-btn-sm pq-btn-amarelo" href="#/texto/${esc(tex.id)}">Ver e imprimir</a>
         ${btnFav("texto", tex.id)}</div>` : ""}
       <div class="pq-pacote-item"><span class="pq-passo">3 · Planejamento BNCC relacionado</span>
-        <b>Buscar “${esc(din.busca)}” nos 3.560 planejamentos do Pack</b>
+        <b>Buscar “${esc(din.busca)}” nos planejamentos do Pack</b>
         <p>Aula completa de 50 minutos, com atividade, avaliação e diário.</p>
         <a class="pq-btn pq-btn-sm pq-btn-azul" href="#/busca?q=${encodeURIComponent(din.busca)}">Buscar planejamento</a>
         <button class="pq-btn pq-btn-sm" data-pq-copy="${esc(din.diario)}" data-pq-msg="Texto do diário copiado! ✓">Copiar texto do diário</button></div>
@@ -748,7 +748,7 @@
         </button>`;
     return `<div class="pq">
       <div class="pq-cab"><h1>Biblioteca <span class="pq-marcado">Viva</span></h1>
-      <p>${P.textos.length} textos para imprimir — poesia clássica e texto de 1 página A4 de todas as matérias, e leituras ilustradas de arte e patrimônio regional, com atividade pronta. Abra, imprima, aplique.</p></div>
+      <p>Texto pronto pra imprimir e aplicar, de todas as matérias — poesia clássica, literatura brasileira, ciência e leituras ilustradas de arte e patrimônio regional, com atividade pronta. Abra, imprima, aplique.</p></div>
       <div class="pq-etapas" role="group" aria-label="Selecionar textos por etapa">
         <span class="pq-rotulo pq-etapas-rotulo">Para qual etapa?</span>
         <div class="pq-etapas-grade">
@@ -925,7 +925,7 @@
       <p>Para usar na hora da aula, projetando ou no celular: dinâmicas, tempo, sorteio, barulho, grupos sem papelzinho perdido — e o gerador de prompt com IA gratuita, logo abaixo.</p></div>
       <section class="pq-dinamicas-destaque" aria-label="Dinâmicas">
         <div class="pq-dd-texto">
-          <span class="pq-dd-selo">${P.dinamicas.length} dinâmicas</span>
+          <span class="pq-dd-selo">Turma agitada?</span>
           <h2>Terra das <span class="pq-dd-marcado">Dinâmicas</span></h2>
           <p>Atividade lúdica para qualquer situação e tempo: escolha pela situação da turma e aplique agora.</p>
           <div class="pq-dd-acoes">

@@ -86,7 +86,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       </div>`;
     return `<div class="pq">
       <div class="pq-cab"><h1>Sequências prontas</h1>
-      <p>${todas.length} sequências de aulas encadeadas, ligando dinâmicas e textos que você já tem no app. Abra, siga aula a aula e imprima o plano completo.</p></div>
+      <p>A semana encadeada, sem montar do zero: sequências ligando dinâmicas e textos que você já tem no app. Abra, siga aula a aula e imprima o plano completo.</p></div>
       ${grupo("Etapa", "etapa", etapa, [["fi", "Fund. I"], ["fii", "Fund. II"], ["em", "Médio"]])}
       ${grupo("Matéria", "materia", materia, materias.map(m => [m, m]))}
       <p class="pq-contagem">${lista.length} de ${todas.length} sequência(s)${(etapa || materia) ? ` para esse filtro <a class="pq-btn pq-btn-sm" href="#/sequencias" style="margin-left:6px">Limpar filtros</a>` : ""}</p>

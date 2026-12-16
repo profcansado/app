@@ -104,7 +104,7 @@
     return `<div class="pq">
       <div class="pq-cab pq-nao-imprime">
         <h1>Gestão de turma</h1>
-        <p>${todos.length} roteiros práticos para as situações que travam a aula: o que dizer, o que fazer e o que evitar — sem sermão e sem expor aluno.</p>
+        <p>Roteiros práticos para as situações que travam a aula: o que dizer, o que fazer e o que evitar — sem sermão e sem expor aluno.</p>
       </div>
       <div class="pq-filtros pq-nao-imprime"><span class="pq-rotulo">Situação</span>
         <a class="pq-chip" href="#/gestao" aria-pressed="${!valida}">Todas <small>(${todos.length})</small></a>

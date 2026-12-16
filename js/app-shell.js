@@ -196,7 +196,7 @@
         `<span><b>${esc(titulo)}</b><small>${esc(sub)}</small></span></a>`;
       let html = "";
       if (aulas === null) {
-        html += `<div class="busca-grupo">Planejamentos</div><div class="busca-vazia">Carregando os 3.560 planejamentos… (só na primeira busca)</div>`;
+        html += `<div class="busca-grupo">Planejamentos</div><div class="busca-vazia">Carregando os planejamentos… (só na primeira busca)</div>`;
       } else if (aulas.length) {
         html += `<div class="busca-grupo">Planejamentos BNCC</div>` + aulas.map((r) =>
           item(`#/aula/${r.vol}/${r.n}`, "Aula", "selo-aula", r.title, `${r.yearLabel || ""} · ${r.subject || ""} · Aula ${r.n}`)).join("");

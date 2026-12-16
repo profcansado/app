@@ -237,7 +237,7 @@
       <h2>Mais no app</h2>
       <p class="mais-sub">O Pack de Planejamentos e o resto do parque, num toque.</p>
       <div class="mais-grade">
-        <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>142 volumes · 3.560 aulas BNCC</small></a>
+        <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>Aula pronta da sua matéria e do seu ano</small></a>
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
         <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
         <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
@@ -258,7 +258,7 @@
     const vols = (D.manifest && D.manifest.volumes) || [];
     const lessons = vols.reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     const extras = (D.extras || []).length;
-    return `<footer class="footer"><b>App Professor Cansado</b> · inclui o <b>Pack de Planejamentos</b> (${vols.length || 142} volumes · ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC) · ${extras || 16} materiais extras<br>
+    return `<footer class="footer"><b>App Professor Cansado</b> · inclui o <b>Pack de Planejamentos</b> e os materiais extras — aula pronta, sem domingo planejando<br>
     Feito para professores — abra, leia, copie e aplique.<br>
     <a class="footer-blog" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">Blog Professor Cansado — dinâmicas, jogos e ferramentas gratuitas ↗</a><br>
     <a href="#/" id="footer-tour">Como funciona o app</a> · Precisa de ajuda? <a href="https://www.instagram.com/profcansado/" target="_blank" rel="noopener">Instagram @profcansado</a></footer>`;
@@ -328,8 +328,8 @@
       <h1>App Professor Cansado</h1>
       <p>Entre com o e-mail da sua compra para abrir o app inteiro: o Pack de Planejamentos completo — e muito mais: dinâmicas, textos para imprimir, ferramentas de sala e ENEM.</p>
       <ul class="login-facts">
-        <li><b>O Pack de Planejamentos completo: ${(lessons || 3560).toLocaleString('pt-BR')} aulas BNCC</b> prontas de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
-        <li><b>${((window.PACK_PARQUE && PACK_PARQUE.dinamicas) || []).length || 316} dinâmicas</b> para qualquer situação e <b>${((window.PACK_PARQUE && PACK_PARQUE.textos) || []).length || 94} textos para imprimir</b>, incluindo leituras ilustradas de arte e patrimônio regional</li>
+        <li><b>O Pack de Planejamentos completo: aula BNCC pronta</b> de 50 minutos, do 1º ano ao Ensino Médio — copie a aula e o texto do diário</li>
+        <li><b>Dinâmicas para qualquer situação da turma</b> e <b>textos prontos pra imprimir e aplicar</b>, incluindo literatura brasileira e leituras ilustradas de arte e patrimônio regional</li>
         <li>Busque por tema, matéria, código BNCC — ou conte a situação da turma e receba a ideia</li>
       </ul>
       <div class="login-tabs" role="tablist" aria-label="Como você quer entrar">
@@ -769,7 +769,7 @@
           ${series.map(sr => `<a class="estante-chip" data-level="em" href="#/colecao/${col.id}?serie=${encodeURIComponent(sr)}" aria-label="${esc(col.nome)}, ${esc(sr)}">${esc(sr.replace(" série", ""))}</a>`).join("")}
         </div>
       </div>
-      <a class="estante-abrir" href="#/colecao/${col.id}">Ver os ${col.planos.length} planos <span aria-hidden="true">→</span></a>
+      <a class="estante-abrir" href="#/colecao/${col.id}">Ver os planos <span aria-hidden="true">→</span></a>
     </article>`;
   }
 
@@ -781,9 +781,9 @@
     return `<article class="estante-card${destaque ? " estante-destaque" : ""}" data-subject="${s.slug}" data-levels="${etapas.join(" ")}" style="--gestalt-fundo:${fundo};--gestalt-texto:${texto}">
       <span class="gestalt-simbolo" aria-hidden="true">${GESTALT_SIMBOLOS[s.slug] || ""}</span>
       <span class="gestalt-etapa">${esc(etapaTxt)}</span>
-      <a class="estante-main" href="#/materia/${s.slug}" aria-label="Abrir ${esc(s.name)}: ${s.vols} volumes, ${s.lessons} aulas">
+      <a class="estante-main" href="#/materia/${s.slug}" aria-label="Abrir ${esc(s.name)}">
         <span class="estante-nome">${esc(s.name)}</span>
-        <span class="estante-meta"><b>${s.vols}</b> volumes · <b>${s.lessons}</b> aulas BNCC</span>
+        <span class="estante-meta">Aula pronta · diário pra copiar</span>
       </a>
       <div class="estante-anos">
         <span class="estante-anos-rotulo" id="anos-${s.slug}">Ir direto ao ano</span>
@@ -824,7 +824,7 @@
       <div class="crumbs"><a href="#/">Início</a> › Aulas</div>
       <header class="estante-topo">
         <h1>Aulas</h1>
-        <p class="estante-contagem" id="estante-contagem" aria-live="polite">${subs.length} matérias${totalColecoes ? ` · ${totalColecoes} coleções especiais` : ""} · ${lessons.toLocaleString("pt-BR")} aulas BNCC</p>
+        <p class="estante-contagem" id="estante-contagem" aria-live="polite">Escolha a matéria e o ano — a aula já vem pronta, com o diário pra copiar.</p>
         <div class="estante-filtros" role="group" aria-label="Filtrar matérias por etapa">
           ${filtros.map(([v, r]) => `<button type="button" class="pq-chip" data-estante-filtro="${v}" aria-pressed="${v === ""}">${r}</button>`).join("")}
         </div>
@@ -836,7 +836,7 @@
           <span class="estante-num" style="--area-cor:${a.cor}" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
           <div class="estante-area-tit">
             <h2>${esc(a.nome)}</h2>
-            <p>${a.materias.length} ${a.materias.length === 1 ? "matéria" : "matérias"} · ${aulas.toLocaleString("pt-BR")} aulas${a.colecoes.length ? ` + ${a.colecoes.length} coleções · ${a.colecoes.reduce((u, c) => u + c.planos.length, 0)} planos` : ""}</p>
+            <p>${a.colecoes.length ? "Matérias e coleções especiais desta área" : "Matérias desta área"}</p>
           </div>
           <span class="estante-regua" style="background:${a.cor}" aria-hidden="true"></span>
         </div>
@@ -889,7 +889,7 @@
       <div class="page-head subject-head">
         <img class="subject-head-img" src="${subjectImg(s.slug)}" alt="Ilustração de ${esc(s.name)}">
         <div><h1>${esc(s.name)}</h1>
-        <p>${s.vols} volumes · ${s.lessons} planejamentos de 50 minutos · ${s.levels.map(l => LEVEL_LABEL[l] || l).join(" · ")}</p></div>
+        <p>Aula pronta de 50 minutos · ${s.levels.map(l => LEVEL_LABEL[l] || l).join(" · ")}</p></div>
       </div>
       ${["fi", "fii", "em"].filter(l => byLevel[l]).map(l => `
         <h2 class="section-title">${esc(LEVEL_LABEL[l] || l)}</h2>
@@ -908,7 +908,7 @@
     return `${topbar()}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › ${esc(level.label)}</div>
       <div class="page-head"><h1>${esc(level.label)}</h1>
-      <p>${vols.length} volumes · ${lessons} planejamentos de 50 minutos</p></div>
+      <p>Aula pronta de 50 minutos para cada matéria e ano</p></div>
       <div class="grid">${level.years.map(y => {
         const yearVols = vols.filter(v => v.year === y.id);
         const n = yearVols.length;
@@ -930,7 +930,7 @@
     return `${topbar()}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › <a href="#/nivel/${levelId}">${esc(level.label)}</a> › ${esc(year.label)}</div>
       <div class="page-head"><h1>${esc(year.label)} — ${esc(level.label)}</h1>
-      <p>${vols.length} matérias · ${lessons} planejamentos</p></div>
+      <p>Escolha a matéria — a aula já vem pronta</p></div>
       <div class="grid">${vols.map(v => `<a class="card vol-card level-${levelId}" href="#/volume/${v.id}">
         <span class="tag">${v.pages ? v.pages + " páginas" : "Volume"}</span>
         <h3>${esc(v.subject)}</h3><p>${(v.lessons || []).length} planejamentos prontos para aplicar</p>
@@ -1096,7 +1096,7 @@
     return `${topbar("extras")}<main class="wrap">
       <div class="crumbs"><a href="#/">Início</a> › Materiais extras</div>
       <div class="page-head"><h1>Materiais extras</h1>
-      <p>${all.length} materiais · ${all.reduce((a, x) => a + (x.items || []).length, 0)} itens navegáveis — abra, leia e copie.</p></div>
+      <p>PDFs e cadernos do Pack, navegáveis no app — abra, leia e copie.</p></div>
       <div class="filters">
         <button class="filter-btn ${!filter ? "active" : ""}" data-kind="">Todos</button>
         ${kinds.map(k => `<button class="filter-btn ${filter === k ? "active" : ""}" data-kind="${k}">${esc(KIND_LABEL[k] || k)}</button>`).join("")}
@@ -1748,7 +1748,7 @@
     if (r === "extra") { app.innerHTML = viewExtra(a); bindExtra(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "busca") {
       if (!D.searchIndex) {
-        app.innerHTML = viewLoading("Carregando o índice de busca (3.560 planejamentos) — na primeira vez pode demorar um pouco no 4G. Depois fica rápido."); bindChrome();
+        app.innerHTML = viewLoading("Carregando o índice de busca — na primeira vez pode demorar um pouco no 4G. Depois fica rápido."); bindChrome();
         const h0 = location.hash;
         PackData.loadSearch().then(() => { if (location.hash === h0) render(); })
           .catch(() => { if (location.hash === h0) { app.innerHTML = viewError("Não consegui carregar o índice de busca. Confira a conexão e tente de novo."); bindChrome(); } });

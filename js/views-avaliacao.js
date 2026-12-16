@@ -87,7 +87,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     const d = dados();
     return `<div class="pq-cab"><h1>Avaliação sem sofrimento</h1><p>${texto}</p></div>
       ${abas(aba)}
-      <p class="pq-contagem">${d.questoes.length} questões com gabarito comentado · ${d.rubricas.length} rubricas · ${d.recuperacao.length} modelos de recuperação · ${d.frases.conselho.length + d.frases.relatorios.length} frases prontas</p>`;
+      <p class="pq-contagem">Questões com gabarito comentado, rubricas, recuperação e frases prontas — prova montada sem virar a noite.</p>`;
   }
 
   // ---------- Questões ----------
