@@ -65,7 +65,7 @@
     const todas = questoes();
     return `<section class="card enem-atividades-destaque" id="atividades-imprimir" aria-label="Atividades de 1 folha por área, prontas para imprimir">
       <p class="pq-rotulo">Para aplicar em sala · imprimir</p>
-      <h2>Simulados para imprimir — 1 folha por área</h2>
+      <h2>1 folha por área</h2>
       <p>Cada simulado é <b>uma folha A4 única de uma área só</b>, em formato de prova do ENEM: questões com cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela. Toque na sua área:</p>
       <div class="enem-atividade-areas">
         ${AREAS.map(a => {
@@ -216,8 +216,7 @@
     const itens = [];
     eixos.forEach(e => e.itens.forEach(item => itens.push({ eixo: e.eixo, item })));
     const filtrados = estado.eixo === "todos" ? itens : itens.filter(x => x.eixo === estado.eixo);
-    return `<div class="pq-cab" style="margin-top:28px">
-        <h2>Repertório de redação por eixo</h2>
+    return `<div class="pq-cab">
         <p>Referências reais — lei, autor, obra e instituição — com o jeito de usar sem forçar. Copie e adapte com as suas palavras.</p>
       </div>
       <div class="pq-filtros"><span class="pq-rotulo">Eixo</span>
@@ -245,10 +244,25 @@
       </div>`;
   }
 
+  function vazioHTML() {
+    return `<div class="pq"><div class="pq-vazio"><b>Seção ENEM ainda não carregada.</b><br>Recarregue a página em instantes.</div></div>`;
+  }
+  // Cada conteúdo na sua página: simulados e repertório separados.
+  function simuladosHTML() {
+    if (!questoes().length) return vazioHTML();
+    const tela = estado.fase === "simulado" && estado.simulado ? telaSimulado() : "";
+    return `<div class="pq" id="enem-treino-raiz">
+      <div id="enem-treino-tela">${tela}</div>
+    </div>`;
+  }
+  function repertorioHTML() {
+    if (!repertorio().length) return vazioHTML();
+    return `<div class="pq" id="enem-treino-raiz">
+      <div id="enem-treino-repertorio">${telaRepertorio()}</div>
+    </div>`;
+  }
   function htmlInterno() {
-    if (!questoes().length && !repertorio().length) {
-      return `<div class="pq"><div class="pq-vazio"><b>Seção ENEM ainda não carregada.</b><br>Recarregue a página em instantes.</div></div>`;
-    }
+    if (!questoes().length && !repertorio().length) return vazioHTML();
     const tela = estado.fase === "simulado" && estado.simulado ? telaSimulado() : "";
     return `<div class="pq" id="enem-treino-raiz">
       <div id="enem-treino-tela">${tela}</div>
@@ -312,5 +326,5 @@
     bindAtividades(document);
   }
 
-  window.PACK_VIEWS.enemTreino = { view, bind, atividadesHTML, bindAtividades };
+  window.PACK_VIEWS.enemTreino = { view, bind, atividadesHTML, bindAtividades, simuladosHTML, repertorioHTML };
 })();

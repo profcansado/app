@@ -1464,9 +1464,25 @@
     { n: 2, theme: "Os impactos do consumo de alimentos ultraprocessados na saúde dos brasileiros", t1: "Biscoitos recheados, refrigerantes, salgadinhos e macarrão instantâneo ocupam cada vez mais espaço no prato dos brasileiros. São baratos, práticos e feitos para viciar — e o preço aparece depois, na saúde.", t2: "O Guia Alimentar para a População Brasileira classifica os alimentos pelo grau de processamento e recomenda que os ultraprocessados sejam evitados, dando preferência a alimentos in natura e minimamente processados.", estrutura: "1) Introdução: apresente o problema e sua tese — o ultraprocessado virou base da alimentação. 2) Desenvolvimento 1: as causas (preço baixo, praticidade, publicidade). 3) Desenvolvimento 2: as consequências (obesidade, diabetes e doenças do coração). 4) Conclusão: proposta de intervenção — rotulagem clara, taxação e alimentação saudável nas escolas." },
     { n: 3, theme: "Desafios para a preservação das línguas indígenas no Brasil", t1: "Centenas de línguas indígenas são faladas no Brasil, e muitas delas têm poucos falantes, quase sempre idosos. Quando uma língua some, some junto um modo inteiro de ver o mundo.", t2: "A Constituição de 1988 reconhece aos povos indígenas o direito de manter suas línguas, costumes e tradições, e garante o ensino fundamental também na língua materna indígena.", estrutura: "1) Introdução: apresente o problema e sua tese — cada língua que some é uma perda cultural. 2) Desenvolvimento 1: as causas (falta de registro e de ensino, pressão do português). 3) Desenvolvimento 2: as consequências (perda de saberes tradicionais e de identidade). 4) Conclusão: proposta de intervenção — escolas indígenas bilíngues, registro das línguas e produção de materiais didáticos." }
   ];
-  function viewEnem() {
-    return `${topbar("enem")}<main class="wrap enem-page">
-      <section class="hero enem-hero">
+  // ENEM organizado como Ferramentas: hero rosa intocado + grade de
+  // cards; cada conteúdo mora na sua página (#/enem/<secao>), com
+  // voltar para a Terra do ENEM. Nada de conteúdo embolado embaixo.
+  const ENEM_SECOES = [
+    { slug: "simulados", cor: "verde", tag: "Imprimir e aplicar", titulo: "Simulados para imprimir",
+      texto: "Folha única por área, pronta pra imprimir e aplicar na sala. Gabarito comentado só na tela." },
+    { slug: "temas", cor: "azul", tag: "Redação", titulo: "Temas de redação",
+      texto: "Os temas oficiais do Enem, cada um com uma ideia de como abordar." },
+    { slug: "treino-redacao", cor: "vermelho", tag: "Praticar", titulo: "Treino de redação",
+      texto: "Propostas de treino com textos motivadores, estrutura sugerida e checklist das competências." },
+    { slug: "nota-1000", cor: "amarelo", tag: "Projetar pra turma", titulo: "Redações nota 1000",
+      texto: "Textos nota máxima de verdade, com projeção e observações do que faz a nota mil." },
+    { slug: "repertorio", cor: "rosa", tag: "Redação", titulo: "Repertório de redação",
+      texto: "Referências reais por eixo, com o jeito de usar sem forçar. Copie e adapte." },
+    { slug: "o-que-mais-cai", cor: "creme", tag: "Priorizar", titulo: "O que mais cai",
+      texto: "O assunto mais frequente de cada disciplina, para priorizar a revisão." }
+  ];
+  function enemHeroHTML() {
+    return `      <section class="hero enem-hero">
         <div class="enem-formas" aria-hidden="true">
           <span class="enem-circ" style="width:130px;height:130px;background:var(--pq-amarelo);right:-36px;top:-48px"></span>
           <span class="enem-circ" style="width:52px;height:52px;background:var(--pq-azul);right:130px;bottom:-20px"></span>
@@ -1477,25 +1493,45 @@
         <h1>ENEM — <em>tudo para o exame</em> num só lugar.</h1>
         <p>Simulado de 1 folha por área, pronto pra imprimir e aplicar na sala — e ainda temas, treino de redação e redações nota 1000 de verdade.</p>
         <div class="quick-chips enem-chips">
-          <button type="button" class="chip enem-chip-verde" data-scroll="atividades-imprimir">Simulado</button>
-          <button type="button" class="chip enem-chip-azul" data-scroll="temas">Temas de redação</button>
-          <button type="button" class="chip enem-chip-vermelho" data-scroll="treino">Treino de redação</button>
-          <button type="button" class="chip enem-chip-amarelo" data-scroll="nota1000">Redações nota 1000</button>
+          <a class="chip enem-chip-verde" href="#/enem/simulados">Simulado</a>
+          <a class="chip enem-chip-azul" href="#/enem/temas">Temas de redação</a>
+          <a class="chip enem-chip-vermelho" href="#/enem/treino-redacao">Treino de redação</a>
+          <a class="chip enem-chip-amarelo" href="#/enem/nota-1000">Redações nota 1000</a>
         </div>
         </div>
-      </section>
-
-      ${window.PACK_VIEWS && PACK_VIEWS.enemTreino && PACK_VIEWS.enemTreino.atividadesHTML ? PACK_VIEWS.enemTreino.atividadesHTML() : ""}
-
-      <h2 class="section-title" id="temas">Temas de redação — 2015 a 2026</h2>
-      <p class="section-sub">Os temas oficiais do Enem, do mais recente ao mais antigo, cada um com uma ideia de como abordar.</p>
+      </section>`;
+  }
+  function enemCardsHTML() {
+    return `<div class="pq pq-mundos enem-cards" aria-label="Conteúdos do ENEM">
+      ${ENEM_SECOES.map((c, i) => `<a class="pq-mundo pq-m-${c.cor}" href="#/enem/${c.slug}"><span class="pq-mundo-num" aria-hidden="true">${i + 1}</span>
+        <span class="pq-mundo-tag">${c.tag}</span><h3>${c.titulo}</h3>
+        <p>${c.texto}</p></a>`).join("")}
+    </div>`;
+  }
+  function enemPaginaHTML(titulo, sub, corpo) {
+    return `${topbar("enem")}<main class="wrap enem-page">
+      <p class="enem-voltar"><a class="pq-btn pq-btn-sm" href="#/enem">← Voltar à Terra do ENEM</a></p>
+      <h1 class="section-title enem-pagina-titulo">${titulo}</h1>
+      ${sub ? `<p class="section-sub">${sub}</p>` : ""}
+      ${corpo}
+    </main>${footer()}`;
+  }
+  function viewEnem(secao) {
+    const treino = window.PACK_VIEWS && PACK_VIEWS.enemTreino;
+    if (secao === "simulados") {
+      return enemPaginaHTML("Simulados para imprimir", "",
+        `${treino && treino.atividadesHTML ? treino.atividadesHTML() : ""}
+         ${treino && treino.simuladosHTML ? treino.simuladosHTML() : ""}`);
+    }
+    if (secao === "temas") {
+      return enemPaginaHTML("Temas de redação", "", `      <p class="section-sub">Os temas oficiais do Enem, do mais recente ao mais antigo, cada um com uma ideia de como abordar.</p>
       <div class="grid">${ENEM_THEMES.map(t => `<article class="card" id="tema-${t.year}">
         <span class="tag">Enem ${t.year}</span>
         <h3>${esc(t.theme)}</h3>
-        <p><b>Como abordar:</b> ${esc(t.abordagem)}</p></article>`).join("")}</div>
-
-      <h2 class="section-title" id="treino">Treino de redação</h2>
-      <p class="section-sub">Propostas de treino criadas para praticar — <b>não são temas oficiais de prova</b>. Escreva em até 30 linhas e confira com a checklist das 5 competências.</p>
+        <p><b>Como abordar:</b> ${esc(t.abordagem)}</p></article>`).join("")}</div>`);
+    }
+    if (secao === "treino-redacao") {
+      return enemPaginaHTML("Treino de redação", "", `      <p class="section-sub">Propostas de treino criadas para praticar — <b>não são temas oficiais de prova</b>. Escreva em até 30 linhas e confira com a checklist das 5 competências.</p>
       ${ENEM_TREINO.map(p => `<div class="card" style="margin-bottom:14px">
         <span class="tag yellow">Proposta de treino ${p.n}</span>
         <h3 style="margin-top:8px">${esc(p.theme)}</h3>
@@ -1511,10 +1547,10 @@
           <li><b>Competência 3:</b> argumentos com repertório (lei, dado, autor, fato histórico).</li>
           <li><b>Competência 4:</b> conectivos ligando as partes do texto.</li>
           <li><b>Competência 5:</b> proposta com agente, ação, meio e finalidade, respeitando os direitos humanos.</li>
-        </ul></div>`).join("")}
-
-      <h2 class="section-title" id="nota1000">Redações nota 1000 — de verdade</h2>
-      <p class="section-sub">Textos que tiraram nota máxima no Enem 2023, publicados pelo Inep na Cartilha do Participante 2024. Leia, repare na estrutura e copie o método — não o texto.</p>
+        </ul></div>`).join("")}`);
+    }
+    if (secao === "nota-1000") {
+      return enemPaginaHTML("Redações nota 1000", "", `      <p class="section-sub">Textos que tiraram nota máxima no Enem 2023, publicados pelo Inep na Cartilha do Participante 2024. Leia, repare na estrutura e copie o método — não o texto.</p>
       <div class="x-box-objective"><b>Como é uma redação nota 1000?</b> São 5 competências, cada uma valendo 200 pontos: (1) domínio da escrita formal; (2) compreensão da proposta e repertório; (3) seleção e organização dos argumentos; (4) coesão — os conectivos; (5) proposta de intervenção respeitando os direitos humanos. Nota 1000 é 200 em todas as cinco.</div>
 
       <div class="card" style="margin-bottom:14px">
@@ -1547,12 +1583,14 @@
         <p style="color:var(--muted);font-size:13.5px">Texto reproduzido como o Inep publicou, com os desvios do participante.</p>
         </div></details>
         <p style="margin-top:12px"><b>O que a banca destacou:</b> domínio da escrita e da estrutura dissertativo-argumentativa; duas causas (machismo e descaso estatal) e duas propostas (campanhas na mídia e fiscalização do trabalho); pequenos desvios apontados (“se reverberar” e “Período Colonial” com maiúscula).</p>
-      </div>
-
-      ${window.PACK_VIEWS && PACK_VIEWS.enemTreino ? PACK_VIEWS.enemTreino.view(new URLSearchParams()) : ""}
-
-      <h2 class="section-title" id="o-que-mais-cai">O que mais cai</h2>
-      <p class="section-sub">O assunto mais frequente de cada disciplina, segundo o levantamento Raio-X Enem do SAS Educação, com as provas de 2009 a 2025. O Inep não divulga ranking oficial — os percentuais são calculados dentro de cada disciplina, por isso não servem para comparar uma com a outra.</p>
+      </div>`);
+    }
+    if (secao === "repertorio") {
+      return enemPaginaHTML("Repertório de redação", "",
+        `${treino && treino.repertorioHTML ? treino.repertorioHTML() : ""}`);
+    }
+    if (secao === "o-que-mais-cai") {
+      return enemPaginaHTML("O que mais cai", "", `      <p class="section-sub">O assunto mais frequente de cada disciplina, segundo o levantamento Raio-X Enem do SAS Educação, com as provas de 2009 a 2025. O Inep não divulga ranking oficial — os percentuais são calculados dentro de cada disciplina, por isso não servem para comparar uma com a outra.</p>
       <div class="enem-table-wrap"><table class="enem-table">
         <thead><tr><th>Disciplina</th><th>Assunto mais frequente</th><th>% na disciplina</th></tr></thead>
         <tbody>
@@ -1568,7 +1606,11 @@
           <tr><td>Filosofia</td><td>Filosofia política</td><td>12,8%</td></tr>
         </tbody>
       </table></div>
-      <p style="color:var(--muted);font-size:14px">Dica de priorização: em Matemática, proporcionalidade e estatística, juntas, somam 27,4% das questões da disciplina. Em Língua Portuguesa, quase metade da prova é competência leitora — ler bem vale mais do que decorar regra.</p>
+      <p style="color:var(--muted);font-size:14px">Dica de priorização: em Matemática, proporcionalidade e estatística, juntas, somam 27,4% das questões da disciplina. Em Língua Portuguesa, quase metade da prova é competência leitora — ler bem vale mais do que decorar regra.</p>`);
+    }
+    return `${topbar("enem")}<main class="wrap enem-page">
+      ${enemHeroHTML()}
+      ${enemCardsHTML()}
     </main>${footer()}`;
   }
   // Observações didáticas das redações nota 1000, na ordem dos cards,
@@ -1649,10 +1691,6 @@
     }
     document.querySelectorAll("[data-projetar-redacao]").forEach(b =>
       b.addEventListener("click", () => projetarRedacao(b)));
-    document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
-      const el = document.getElementById(b.dataset.scroll);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }));
   }
   function viewNotFound() {
     return `${topbar()}<main class="wrap"><div class="empty"><h2 style="margin-top:0">Página não encontrada</h2>
@@ -1757,7 +1795,8 @@
       app.innerHTML = viewBusca(query.get("q") || "", query); bindBusca(); bindChrome(); window.scrollTo(0, 0); return;
     }
     if (r === "enem") {
-      app.innerHTML = viewEnem(); bindEnem(); bindChrome();
+      const secao = a === "tema" ? "temas" : a;
+      app.innerHTML = viewEnem(secao); bindEnem(); bindChrome();
       if (a === "tema" && b) { const el = document.getElementById("tema-" + b); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); }
       else window.scrollTo(0, 0);
       return;
