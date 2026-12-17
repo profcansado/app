@@ -6,16 +6,23 @@
   window.PACK_VIEWS = window.PACK_VIEWS || {};
 
   const AREAS = ["Linguagens", "Matemática", "Ciências da Natureza", "Ciências Humanas"];
+  // Matérias de cada área, na ordem em que o professor procura.
+  const MATERIAS_POR_AREA = {
+    "Linguagens": ["Língua Portuguesa", "Literatura", "Inglês", "Espanhol", "Arte", "Educação Física", "Tecnologias"],
+    "Matemática": ["Matemática"],
+    "Ciências da Natureza": ["Biologia", "Química", "Física"],
+    "Ciências Humanas": ["História", "Geografia", "Filosofia", "Sociologia"]
+  };
   const MIN_POR_QUESTAO = 3;
 
   // estado em memória (sobrevive a re-render da página ENEM)
   const estado = {
     fase: "inicio",            // inicio | simulado
     eixo: "todos",
-    simulado: null,            // {folhas, areas, fonte, ano} da folha imprimível
+    simulado: null,            // {folhas, escolhas} da folha imprimível
     mostrarGabarito: false,
-    fonte: "oficial",          // oficial (Inep) | original (no estilo)
-    ano: "todos"               // filtro de edição das questões oficiais
+    area: "Linguagens",        // área escolhida no seletor
+    materia: "todas"           // "todas" | matéria da área escolhida
   };
 
   function esc(s) {
@@ -52,17 +59,20 @@
   function questoesOficiais() {
     return (window.PACK_CONTEUDO && window.PACK_CONTEUDO.enemOficial && window.PACK_CONTEUDO.enemOficial.questoes) || [];
   }
-  // Banco ativo conforme a escolha do professor na tela (nunca na folha):
-  // "oficial" = questão real de prova passada do Inep; "original" = questão
-  // do app, escrita no estilo do exame.
-  function bancoAtivo() {
-    if (estado.fonte !== "oficial") return questoes();
-    const oficiais = questoesOficiais();
-    return estado.ano === "todos" ? oficiais
-      : oficiais.filter(q => String(q.ano) === String(estado.ano));
+  // Banco único misturado (decisão de Igor, 2026-12-16): questões reais
+  // de provas passadas do Inep + questões originais do app no estilo do
+  // exame, juntas. O professor não escolhe fonte — só área e matéria.
+  // A origem de cada questão continua identificada no gabarito da tela.
+  function banco() {
+    return questoesOficiais().concat(questoes());
   }
-  function anosOficiais() {
-    return [...new Set(questoesOficiais().map(q => q.ano))].sort((a, b) => b - a);
+  function origemQuestao(q) {
+    return q.ano ? "Enem " + q.ano + " · Inep" : "Questão original do app";
+  }
+  // Questões de uma área (e matéria, se escolhida) no banco misturado.
+  function poolDe(area, materia) {
+    return banco().filter(q => q.area === area &&
+      (!materia || materia === "todas" || q.materia === materia));
   }
   function repertorio() {
     return (window.PACK_CONTEUDO && window.PACK_CONTEUDO.enem && window.PACK_CONTEUDO.enem.repertorio) || [];
@@ -79,70 +89,89 @@
   // (app.js chama atividadesHTML logo depois do hero), para o professor
   // achar em 1 toque ao clicar na seção — não escondido dentro do treino.
   function atividadesHTML() {
-    const banco = bancoAtivo();
-    const oficial = estado.fonte === "oficial";
-    return `<section class="card enem-atividades-destaque" id="atividades-imprimir" aria-label="Atividades de 1 folha por área, prontas para imprimir">
+    const area = estado.area;
+    const materia = estado.materia;
+    const pool = poolDe(area, materia);
+    const nomeFolha = materia === "todas" ? area : materia;
+    // Direto ao ponto: área -> matéria -> gerar. Banco misturado, sem
+    // escolha de fonte. A folha se preenche na medida de 1 página A4.
+    let acao = "";
+    if (pool.length >= 3) {
+      acao = `<div class="enem-atividade-acao">
+        <button type="button" class="btn btn-green" id="enem-atividade-gerar">Gerar folha de ${esc(nomeFolha)}</button>
+        <span>1 página A4 · cartão-resposta no rodapé · gabarito só na tela</span>
+      </div>`;
+    } else {
+      acao = `<div class="enem-atividade-aviso" role="status">
+        <p><b>Ainda não há questões suficientes de ${esc(nomeFolha)} para montar uma folha.</b></p>
+        <div class="enem-atividade-acao">
+          ${materia !== "todas" ? `<button type="button" class="pq-btn" data-enem-ir-todas>Todas as matérias de ${esc(area)}</button>` : ""}
+        </div>
+      </div>`;
+    }
+    return `<section class="card enem-atividades-destaque" id="atividades-imprimir" aria-label="Atividades de 1 folha por matéria, prontas para imprimir">
       <p class="pq-rotulo">Para aplicar em sala · imprimir</p>
-      <h2>1 folha por área</h2>
-      <p>Cada simulado é <b>uma folha A4 única de uma área só</b>, com cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela.</p>
-      <div class="pq-filtros" role="group" aria-label="Tipo de questão">
-        <span class="pq-rotulo">Questões</span>
-        <button type="button" class="pq-chip" data-enem-fonte="oficial" aria-pressed="${oficial}">Oficiais do Inep</button>
-        <button type="button" class="pq-chip" data-enem-fonte="original" aria-pressed="${!oficial}">Originais no estilo ENEM</button>
+      <h2>1 folha, na sua matéria</h2>
+      <p>Escolha a <b>área</b> e a <b>matéria</b> e gere: cada simulado é <b>uma folha A4 única</b>, com cartão-resposta no rodapé, folha neutra sem marca e sem gabarito. O gabarito comentado você vê aqui no app, só na tela.</p>
+      <p class="pq-rotulo enem-atividade-passo">1 · Área</p>
+      <div class="enem-atividade-areas" role="group" aria-label="Área do simulado">
+        ${AREAS.map(a => `<button type="button" class="enem-atividade-area" data-enem-atividade-area="${esc(a)}" aria-pressed="${a === area}">
+            <b>${esc(a)}</b><span>${esc(MATERIAS_POR_AREA[a].join(" · "))}</span></button>`).join("")}
       </div>
-      ${oficial ? `<div class="pq-filtros" role="group" aria-label="Edição da prova oficial">
-        <span class="pq-rotulo">Edição</span>
-        <button type="button" class="pq-chip" data-enem-ano="todos" aria-pressed="${estado.ano === "todos"}">Todas</button>
-        ${anosOficiais().map(a => `<button type="button" class="pq-chip" data-enem-ano="${a}" aria-pressed="${String(estado.ano) === String(a)}">Enem ${a}</button>`).join("")}
-      </div>
-      <p class="pq-contagem">Questões reais de provas passadas do Inep, com gabarito oficial conferido. Como são mais longas, cada folha oficial traz ${QUESTOES_POR_FOLHA_OFICIAL} questões para caber em 1 página legível.</p>`
-      : `<p class="pq-contagem">Questões escritas pelo app no estilo do exame — não são questões oficiais de prova. Cada folha traz ${QUESTOES_POR_FOLHA} questões.</p>`}
-      <div class="enem-atividade-areas">
-        ${AREAS.map(a => {
-          const n = banco.filter(q => q.area === a).length;
-          return `<button type="button" class="enem-atividade-area" data-enem-atividade-area="${esc(a)}" ${n ? "" : "disabled"}>
-            <b>${esc(a)}</b><span>1 folha · pronta para imprimir</span></button>`;
+      <p class="pq-rotulo enem-atividade-passo">2 · Matéria de ${esc(area)}</p>
+      <div class="pq-filtros enem-atividade-materias" role="group" aria-label="Matéria do simulado">
+        <button type="button" class="pq-chip" data-enem-materia="todas" aria-pressed="${materia === "todas"}">Todas as matérias <small>(${poolDe(area, "todas").length})</small></button>
+        ${MATERIAS_POR_AREA[area].map(m => {
+          const n = poolDe(area, m).length;
+          return `<button type="button" class="pq-chip" data-enem-materia="${esc(m)}" aria-pressed="${materia === m}" ${n ? "" : "disabled"}>${esc(m)} <small>(${n})</small></button>`;
         }).join("")}
       </div>
+      ${acao}
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-        <button type="button" class="pq-btn pq-btn-amarelo" id="enem-atividade-todas" ${banco.length ? "" : "disabled"}>Gerar as 4 áreas de uma vez (4 folhas)</button>
+        <button type="button" class="pq-btn pq-btn-amarelo" id="enem-atividade-todas" ${banco().length ? "" : "disabled"}>Gerar as 4 áreas de uma vez (4 folhas)</button>
       </div>
-      <p class="pq-contagem">Cada folha impressa é uma área e uma página. Gerar novo simulado troca as questões da folha.</p>
+      <p class="pq-contagem">Nas 4 áreas, cada folha mistura as matérias da área. Gerar novo simulado troca as questões da folha, na mesma matéria.</p>
       <p class="pq-contagem">Provas completas e gabaritos: <a href="https://www.gov.br/inep/pt-br/areas-de-atuacao/avaliacao-e-exames-educacionais/enem/provas-e-gabaritos" target="_blank" rel="noopener">página oficial do Inep →</a></p>
     </section>`;
   }
   // Liga os botões de área onde quer que o card esteja (topo da página ENEM).
   function bindAtividades(escopo) {
     const raiz = escopo || document;
-    raiz.querySelectorAll("[data-enem-fonte]").forEach(b => {
-      if (b._enemFonteBound) return;
-      b._enemFonteBound = true;
-      b.addEventListener("click", () => {
-        estado.fonte = b.getAttribute("data-enem-fonte");
-        if (estado.fonte !== "oficial") estado.ano = "todos";
-        trocaCardAtividades();
-      });
-    });
-    raiz.querySelectorAll("[data-enem-ano]").forEach(b => {
-      if (b._enemAnoBound) return;
-      b._enemAnoBound = true;
-      b.addEventListener("click", () => {
-        estado.ano = b.getAttribute("data-enem-ano");
-        trocaCardAtividades();
-      });
-    });
     raiz.querySelectorAll("[data-enem-atividade-area]").forEach(b => {
       if (b._enemAtividadeBound) return;
       b._enemAtividadeBound = true;
-      b.addEventListener("click", () => geraAtividade([b.getAttribute("data-enem-atividade-area")]));
+      b.addEventListener("click", () => {
+        estado.area = b.getAttribute("data-enem-atividade-area");
+        estado.materia = "todas";
+        trocaCardAtividades();
+      });
+    });
+    raiz.querySelectorAll("[data-enem-materia]").forEach(b => {
+      if (b._enemMateriaBound) return;
+      b._enemMateriaBound = true;
+      b.addEventListener("click", () => {
+        estado.materia = b.getAttribute("data-enem-materia");
+        trocaCardAtividades();
+      });
+    });
+    const gerar = raiz.querySelector ? raiz.querySelector("#enem-atividade-gerar") : null;
+    if (gerar && !gerar._enemAtividadeBound) {
+      gerar._enemAtividadeBound = true;
+      gerar.addEventListener("click", () =>
+        geraAtividade([{ area: estado.area, materia: estado.materia }]));
+    }
+    raiz.querySelectorAll("[data-enem-ir-todas]").forEach(b => {
+      if (b._enemIrTodasBound) return;
+      b._enemIrTodasBound = true;
+      b.addEventListener("click", () => { estado.materia = "todas"; trocaCardAtividades(); });
     });
     const todasAreas = raiz.querySelector ? raiz.querySelector("#enem-atividade-todas") : null;
     if (todasAreas && !todasAreas._enemAtividadeBound) {
       todasAreas._enemAtividadeBound = true;
-      todasAreas.addEventListener("click", () => geraAtividade(AREAS.slice()));
+      todasAreas.addEventListener("click", () => geraAtividade(AREAS.map(a => ({ area: a, materia: "todas" }))));
     }
   }
-  // Troca o card inteiro ao mudar fonte/edição (botões novos, sem ligação dupla).
+  // Troca o card inteiro ao mudar área/matéria (botões novos, sem ligação dupla).
   function trocaCardAtividades() {
     const card = document.getElementById("atividades-imprimir");
     if (!card) return;
@@ -156,26 +185,36 @@
   // Cada folha impressa é UMA área e UMA página A4 completa, com
   // cabeçalho, Nome/Turma/Data, instruções e cartão-resposta próprios.
   // "Todas as áreas" gera 4 folhas, uma por área — nunca folha misturada.
-  const QUESTOES_POR_FOLHA = 5;
-  const QUESTOES_POR_FOLHA_OFICIAL = 3; // questão oficial é longa: 3 cabem legíveis em 1 página
-  function tituloFolha(area) { return "ENEM · " + area; }
+  // Folha mista: preenche até ocupar bem 1 página A4 (geralmente 4-6
+  // questões; matéria de questão curta, como Matemática, chega a 8;
+  // folha só de questões muito longas pode fechar com 3, bem ocupada).
+  const MIN_QUESTOES_FOLHA = 4;
+  const MAX_QUESTOES_FOLHA = 8;
+  // custo estimado na página: texto + respiro de cada questão (tema,
+  // alternativas em linhas próprias, espaçamento). Calibrado em PDF A4:
+  // acima do teto o cartão-resposta cai para a 2ª página.
+  const CUSTO_POR_QUESTAO = 200;
+  const ALVO_CARACTERES_FOLHA = 3200;
+  // Folha de matéria: "ENEM · Biologia"; folha da área: "ENEM · Ciências da Natureza".
+  function tituloFolha(folha) {
+    return "ENEM · " + (folha.materia && folha.materia !== "todas" ? folha.materia : folha.area);
+  }
   function tituloSimulado() {
     const folhas = (estado.simulado && estado.simulado.folhas) || [];
-    return folhas.length === 1 ? tituloFolha(folhas[0].area) : "ENEM · Atividades por área";
+    return folhas.length === 1 ? tituloFolha(folhas[0]) : "ENEM · Atividades por área";
   }
   function folhaSimulado(folha) {
     const qs = folha.questoes;
-    const oficial = estado.simulado && estado.simulado.fonte === "oficial";
-    return `<section class="pq-folha enem-simulado-folha${oficial ? " enem-folha-oficial" : ""}" aria-label="Folha do aluno para imprimir — ${esc(folha.area)}">
+    return `<section class="pq-folha enem-simulado-folha enem-folha-compacta" aria-label="Folha do aluno para imprimir — ${esc(folha.materia && folha.materia !== "todas" ? folha.materia : folha.area)}">
       <div class="enem-folha-topo">
         <span class="enem-folha-kicker">ENEM · Atividade</span>
-        <span class="enem-folha-kicker">${esc(folha.area)}</span>
+        <span class="enem-folha-kicker">${esc(folha.materia && folha.materia !== "todas" ? folha.area + " · " + folha.materia : folha.area)}</span>
       </div>
-      <h1>${esc(tituloFolha(folha.area))}</h1>
+      <h1>${esc(tituloFolha(folha))}</h1>
       <div class="enem-folha-nome">
         <span>Nome:<i></i></span><span>Turma:<i></i></span><span>Data:<i></i></span>
       </div>
-      <p class="enem-folha-instrucoes">${qs.length} questões de múltipla escolha ${oficial ? "do ENEM" : "no estilo do ENEM"}. Escolha uma alternativa por questão e marque no cartão-resposta. Tempo sugerido: ${qs.length * MIN_POR_QUESTAO} minutos.</p>
+      <p class="enem-folha-instrucoes">${qs.length} questões de múltipla escolha no estilo do ENEM. Escolha uma alternativa por questão e marque no cartão-resposta. Tempo sugerido: ${qs.length * MIN_POR_QUESTAO} minutos.</p>
       <div class="enem-folha-questoes">
       ${qs.map((q, i) => `<article class="enem-folha-questao">
         <p class="enem-folha-area">${esc(q.tema)}</p>
@@ -191,6 +230,7 @@
           ${qs.map((q, i) => `<div class="enem-cartao-linha"><b>${i + 1}</b>${"ABCDE".split("").map(l => `<span>${l}</span>`).join("")}</div>`).join("")}
         </div>
       </div>
+      <p class="enem-folha-fonte">Questões de provas do Enem (Inep) e questões no estilo do exame.</p>
     </section>`;
   }
   function gabaritoSimulado() {
@@ -198,9 +238,9 @@
     return `<section class="card enem-gabarito-tela" style="padding:20px;margin-top:18px" aria-label="Gabarito comentado, somente na tela">
       <p class="pq-rotulo">Gabarito comentado · só na tela, não imprime</p>
       ${estado.simulado.folhas.map(folha => `
-      <h3>${esc(tituloFolha(folha.area))} — respostas</h3>
+      <h3>${esc(tituloFolha(folha))} — respostas</h3>
       ${folha.questoes.map((q, i) => `<div class="x-question">
-        <p class="x-q-text"><b>${i + 1}. ${"ABCDE"[q.correta]}</b> · ${esc(q.tema)}</p>
+        <p class="x-q-text"><b>${i + 1}. ${"ABCDE"[q.correta]}</b> · ${esc(q.tema)} · <span class="pq-contagem">${esc(origemQuestao(q))}</span></p>
         <div class="quiz-feedback" style="display:block">${esc(q.gabarito)}</div>
         ${q.fonte ? `<p class="pq-contagem">${esc(q.fonte)}${q.habilidade ? " · " + esc(q.habilidade) : ""}</p>` : ""}
       </div>`).join("")}`).join("")}
@@ -214,48 +254,58 @@
         <button type="button" class="pq-btn" id="enem-simulado-novo">Gerar novo simulado</button>
         <button type="button" class="pq-btn" id="enem-simulado-voltar">Voltar</button>
       </div>
-      <p class="pq-contagem pq-nao-imprime">${estado.simulado.fonte === "oficial"
-        ? "Questões oficiais de prova passada do Inep" + (estado.simulado.ano !== "todos" ? " (Enem " + esc(estado.simulado.ano) + ")" : "") + ", com gabarito oficial conferido."
-        : "Questões originais do app, no estilo do ENEM (não são questões oficiais)."} ${n > 1
+      <p class="pq-contagem pq-nao-imprime">Questões de provas do Enem (Inep) misturadas com questões originais do app no estilo do exame — a origem de cada uma aparece no gabarito. ${n > 1
         ? `São ${n} folhas únicas A4, cada uma de uma área, com cartão-resposta próprio.`
-        : `Folha única A4 de ${esc(estado.simulado.folhas[0].area)}, com cartão-resposta no rodapé.`} Neutra, sem marca e sem gabarito, pensada para preto e branco. O gabarito comentado fica aqui no app.</p>
+        : `Folha única A4 de ${esc(estado.simulado.folhas[0].materia && estado.simulado.folhas[0].materia !== "todas" ? estado.simulado.folhas[0].materia : estado.simulado.folhas[0].area)}, com cartão-resposta no rodapé.`} Neutra, sem marca e sem gabarito, pensada para preto e branco. O gabarito comentado fica aqui no app.</p>
       ${estado.simulado.folhas.map(folhaSimulado).join("")}
       ${gabaritoSimulado()}`;
   }
   // Teto de tamanho para a folha caber em 1 página A4 em qualquer sorteio:
   // questão longa demais para o conjunto troca por outra da mesma área.
-  const LIMITE_CARACTERES_FOLHA = 1950;
-  const LIMITE_CARACTERES_FOLHA_OFICIAL = 3600;
+  const LIMITE_CARACTERES_FOLHA = 3900;
   function tamanhoQuestao(q) {
-    return q.enunciado.length + q.alternativas.join("").length;
+    // quebra de linha (verso de poema/canção) ocupa uma linha inteira
+    // na folha: conta como ~20 caracteres a mais por quebra
+    const quebras = (q.enunciado.match(/\n/g) || []).length;
+    return q.enunciado.length + q.alternativas.join("").length + quebras * 20;
   }
-  function sorteiaFolha(area) {
-    const oficial = estado.fonte === "oficial";
-    const porFolha = oficial ? QUESTOES_POR_FOLHA_OFICIAL : QUESTOES_POR_FOLHA;
-    const limite = oficial ? LIMITE_CARACTERES_FOLHA_OFICIAL : LIMITE_CARACTERES_FOLHA;
-    const pool = bancoAtivo().filter(q => q.area === area);
-    // Tenta conjuntos embaralhados que caibam em 1 página; questão oficial
-    // longa demais para o conjunto fica para outro sorteio.
+  // escolha: {area, materia} — materia "todas" mistura as matérias da área.
+  // Banco misturado: sorteia do conjunto inteiro, sem repetir questão,
+  // preenchendo até ocupar bem a página sem passar do teto de tamanho
+  // que garante 1 página A4 legível.
+  function sorteiaFolha(escolha) {
+    const pool = poolDe(escolha.area, escolha.materia);
+    let melhor = null;
     for (let tentativa = 0; tentativa < 200; tentativa++) {
       const pilha = embaralha(pool);
       const escolhidas = [];
       let total = 0;
       for (const q of pilha) {
-        if (escolhidas.length >= porFolha) break;
-        if (total + tamanhoQuestao(q) <= limite) {
-          escolhidas.push(q); total += tamanhoQuestao(q);
+        if (escolhidas.length >= MAX_QUESTOES_FOLHA) break;
+        if (escolhidas.length >= MIN_QUESTOES_FOLHA && total >= ALVO_CARACTERES_FOLHA) break;
+        const custo = tamanhoQuestao(q) + CUSTO_POR_QUESTAO;
+        if (total + custo <= LIMITE_CARACTERES_FOLHA) {
+          escolhidas.push(q); total += custo;
         }
       }
-      if (escolhidas.length >= porFolha) return { area, questoes: escolhidas };
+      if (escolhidas.length >= MIN_QUESTOES_FOLHA && total >= ALVO_CARACTERES_FOLHA) {
+        return { area: escolha.area, materia: escolha.materia, questoes: escolhidas };
+      }
+      if (!melhor || escolhidas.length > melhor.questoes.length ||
+          (escolhidas.length === melhor.questoes.length && total > melhor.total)) {
+        melhor = { questoes: escolhidas, total };
+      }
     }
-    // banco curto ou só questões longas: completa com as menores
+    if (melhor && melhor.questoes.length >= 3) {
+      return { area: escolha.area, materia: escolha.materia, questoes: melhor.questoes };
+    }
     const menores = pool.slice().sort((a, b) => tamanhoQuestao(a) - tamanhoQuestao(b));
-    return { area, questoes: menores.slice(0, porFolha) };
+    return { area: escolha.area, materia: escolha.materia, questoes: menores.slice(0, Math.min(3, pool.length)) };
   }
-  function geraAtividade(areas) {
-    const folhas = areas.map(sorteiaFolha).filter(f => f.questoes.length);
-    if (!folhas.length) { toast("Nenhuma questão disponível para essa área."); return; }
-    estado.simulado = { folhas, areas, fonte: estado.fonte, ano: estado.ano };
+  function geraAtividade(escolhas) {
+    const folhas = escolhas.map(sorteiaFolha).filter(f => f.questoes.length);
+    if (!folhas.length) { toast("Nenhuma questão disponível para essa escolha."); return; }
+    estado.simulado = { folhas, escolhas };
     estado.mostrarGabarito = false;
     estado.fase = "simulado";
     rerender();
@@ -367,8 +417,7 @@
     });
     const novoSim = document.getElementById("enem-simulado-novo");
     if (novoSim && !jaLigado(novoSim)) novoSim.addEventListener("click", () => {
-      estado.fonte = estado.simulado.fonte; estado.ano = estado.simulado.ano;
-      geraAtividade(estado.simulado.areas.slice());
+      geraAtividade(estado.simulado.escolhas.slice());
     });
     const voltarSim = document.getElementById("enem-simulado-voltar");
     if (voltarSim && !jaLigado(voltarSim)) voltarSim.addEventListener("click", () => {

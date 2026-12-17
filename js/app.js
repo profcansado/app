@@ -222,6 +222,7 @@
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
       <button class="btn-instalar" id="btn-instalar" type="button" title="Instalar o app na tela inicial">⬇ Instalar app</button>
+      <button class="btn-tema" type="button" onclick="alternarTema()" aria-label="Alternar modo noturno" title="Modo noturno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button class="btn-logout" id="btn-logout" aria-label="Sair" title="Sair">${NAV_ICONS.logout}</button>
     </div></header>
     <nav class="bottomnav" aria-label="Navegação do app">
@@ -323,7 +324,7 @@
     const vols = (D.manifest && D.manifest.volumes) || [];
     const lessons = vols.reduce((a, v) => a + (v.lessons ? v.lessons.length : 0), 0);
     const unconfigured = !PackAuth.configured();
-    return `<div class="login-screen"><div class="login-card">
+    return `<div class="login-screen"><button class="btn-tema login-tema" type="button" onclick="alternarTema()" aria-label="Alternar modo noturno" title="Modo noturno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button><div class="login-card">
       <div class="brand-mark">P</div>
       <h1>App Professor Cansado</h1>
       <p>Entre com o e-mail da sua compra para abrir o app inteiro: o Pack de Planejamentos completo — e muito mais: dinâmicas, textos para imprimir, ferramentas de sala e ENEM.</p>
@@ -1464,21 +1465,21 @@
     { n: 2, theme: "Os impactos do consumo de alimentos ultraprocessados na saúde dos brasileiros", t1: "Biscoitos recheados, refrigerantes, salgadinhos e macarrão instantâneo ocupam cada vez mais espaço no prato dos brasileiros. São baratos, práticos e feitos para viciar — e o preço aparece depois, na saúde.", t2: "O Guia Alimentar para a População Brasileira classifica os alimentos pelo grau de processamento e recomenda que os ultraprocessados sejam evitados, dando preferência a alimentos in natura e minimamente processados.", estrutura: "1) Introdução: apresente o problema e sua tese — o ultraprocessado virou base da alimentação. 2) Desenvolvimento 1: as causas (preço baixo, praticidade, publicidade). 3) Desenvolvimento 2: as consequências (obesidade, diabetes e doenças do coração). 4) Conclusão: proposta de intervenção — rotulagem clara, taxação e alimentação saudável nas escolas." },
     { n: 3, theme: "Desafios para a preservação das línguas indígenas no Brasil", t1: "Centenas de línguas indígenas são faladas no Brasil, e muitas delas têm poucos falantes, quase sempre idosos. Quando uma língua some, some junto um modo inteiro de ver o mundo.", t2: "A Constituição de 1988 reconhece aos povos indígenas o direito de manter suas línguas, costumes e tradições, e garante o ensino fundamental também na língua materna indígena.", estrutura: "1) Introdução: apresente o problema e sua tese — cada língua que some é uma perda cultural. 2) Desenvolvimento 1: as causas (falta de registro e de ensino, pressão do português). 3) Desenvolvimento 2: as consequências (perda de saberes tradicionais e de identidade). 4) Conclusão: proposta de intervenção — escolas indígenas bilíngues, registro das línguas e produção de materiais didáticos." }
   ];
-  // ENEM organizado como Ferramentas: hero rosa intocado + grade de
-  // cards; cada conteúdo mora na sua página (#/enem/<secao>), com
-  // voltar para a Terra do ENEM. Nada de conteúdo embolado embaixo.
+  // ENEM organizado como Ferramentas: hero rosa limpo (sem chips, a
+  // pedido de Igor) + menu único da seção + grade de cards; cada
+  // conteúdo mora na sua página (#/enem/<secao>).
   const ENEM_SECOES = [
-    { slug: "simulados", cor: "verde", tag: "Imprimir e aplicar", titulo: "Simulados para imprimir",
+    { slug: "simulados", menu: "Simulados", cor: "verde", tag: "Imprimir e aplicar", titulo: "Simulados para imprimir",
       texto: "Folha única por área, pronta pra imprimir e aplicar na sala. Gabarito comentado só na tela." },
-    { slug: "temas", cor: "azul", tag: "Redação", titulo: "Temas de redação",
+    { slug: "temas", menu: "Temas", cor: "azul", tag: "Redação", titulo: "Temas de redação",
       texto: "Os temas oficiais do Enem, cada um com uma ideia de como abordar." },
-    { slug: "treino-redacao", cor: "vermelho", tag: "Praticar", titulo: "Treino de redação",
+    { slug: "treino-redacao", menu: "Treino de redação", cor: "vermelho", tag: "Praticar", titulo: "Treino de redação",
       texto: "Propostas de treino com textos motivadores, estrutura sugerida e checklist das competências." },
-    { slug: "nota-1000", cor: "amarelo", tag: "Projetar pra turma", titulo: "Redações nota 1000",
+    { slug: "nota-1000", menu: "Nota 1000", cor: "amarelo", tag: "Projetar pra turma", titulo: "Redações nota 1000",
       texto: "Textos nota máxima de verdade, com projeção e observações do que faz a nota mil." },
-    { slug: "repertorio", cor: "rosa", tag: "Redação", titulo: "Repertório de redação",
+    { slug: "repertorio", menu: "Repertório", cor: "rosa", tag: "Redação", titulo: "Repertório de redação",
       texto: "Referências reais por eixo, com o jeito de usar sem forçar. Copie e adapte." },
-    { slug: "o-que-mais-cai", cor: "creme", tag: "Priorizar", titulo: "O que mais cai",
+    { slug: "o-que-mais-cai", menu: "O que mais cai", cor: "creme", tag: "Priorizar", titulo: "O que mais cai",
       texto: "O assunto mais frequente de cada disciplina, para priorizar a revisão." }
   ];
   function enemHeroHTML() {
@@ -1492,12 +1493,6 @@
         <span class="enem-kicker">Terra do ENEM · reta final</span>
         <h1>ENEM — <em>tudo para o exame</em> num só lugar.</h1>
         <p>Simulado de 1 folha por área, pronto pra imprimir e aplicar na sala — e ainda temas, treino de redação e redações nota 1000 de verdade.</p>
-        <div class="quick-chips enem-chips">
-          <a class="chip enem-chip-verde" href="#/enem/simulados">Simulado</a>
-          <a class="chip enem-chip-azul" href="#/enem/temas">Temas de redação</a>
-          <a class="chip enem-chip-vermelho" href="#/enem/treino-redacao">Treino de redação</a>
-          <a class="chip enem-chip-amarelo" href="#/enem/nota-1000">Redações nota 1000</a>
-        </div>
         </div>
       </section>`;
   }
@@ -1508,9 +1503,19 @@
         <p>${c.texto}</p></a>`).join("")}
     </div>`;
   }
+  // Menu único da seção (pedido de Igor, 2026-12-16): substitui os
+  // chips do hero e o "voltar" sozinho — presente na página do ENEM
+  // e em toda subpágina, seção atual marcada, troca sem voltar.
+  function enemMenuHTML(ativa) {
+    return `<nav class="enem-menu" aria-label="Seções do ENEM">
+      <a class="enem-menu-item enem-menu-inicio${ativa ? "" : " ativa"}" href="#/enem"${ativa ? "" : ' aria-current="page"'}>Terra do ENEM</a>
+      ${ENEM_SECOES.map((c, i) => `<a class="enem-menu-item enem-menu-${c.cor}${ativa === c.slug ? " ativa" : ""}" href="#/enem/${c.slug}"${ativa === c.slug ? ' aria-current="page"' : ""}><span class="enem-menu-num" aria-hidden="true">${i + 1}</span>${c.menu}</a>`).join("")}
+    </nav>`;
+  }
   function enemPaginaHTML(titulo, sub, corpo) {
+    const atual = (ENEM_SECOES.find(c => c.titulo === titulo) || {}).slug;
     return `${topbar("enem")}<main class="wrap enem-page">
-      <p class="enem-voltar"><a class="pq-btn pq-btn-sm" href="#/enem">← Voltar à Terra do ENEM</a></p>
+      ${enemMenuHTML(atual)}
       <h1 class="section-title enem-pagina-titulo">${titulo}</h1>
       ${sub ? `<p class="section-sub">${sub}</p>` : ""}
       ${corpo}
@@ -1597,6 +1602,7 @@
     }
     return `${topbar("enem")}<main class="wrap enem-page">
       ${enemHeroHTML()}
+      ${enemMenuHTML(null)}
       ${enemCardsHTML()}
     </main>${footer()}`;
   }
@@ -1639,6 +1645,10 @@
     AppPC.abrirProjetor({ kicker: "ENEM · Redação nota 1000", titulo: autor.trim(), slides });
   }
   function bindEnem() {
+    // menu rola até a seção atual ficar visível (sem rolar a página)
+    const menu = document.querySelector(".enem-menu");
+    const ativa = menu && menu.querySelector(".enem-menu-item.ativa");
+    if (menu && ativa) menu.scrollLeft = Math.max(0, ativa.offsetLeft - (menu.clientWidth - ativa.offsetWidth) / 2);
     if (window.PACK_VIEWS && PACK_VIEWS.enemTreino) {
       PACK_VIEWS.enemTreino.bind(new URLSearchParams());
       if (PACK_VIEWS.enemTreino.bindAtividades) PACK_VIEWS.enemTreino.bindAtividades(document);
