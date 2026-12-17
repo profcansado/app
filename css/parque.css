@@ -528,18 +528,6 @@ form.search-big{border:var(--pq-borda)!important;box-shadow:5px 5px 0 var(--pq-t
 .enem-formas{position:absolute;inset:0;pointer-events:none}
 .enem-circ{position:absolute;border:var(--pq-borda);border-radius:50%}
 .enem-hero .hero-text{position:relative;z-index:1}
-.enem-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.enem-chips .chip{min-height:48px;border:var(--pq-borda);border-radius:999px;
-  font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;
-  padding:10px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--pq-tinta);color:var(--pq-tinta);
-  transition:transform .12s}
-.enem-chips .chip:hover{transform:translate(-2px,-2px)}
-.enem-chips .chip:active{transform:translate(3px,3px);box-shadow:none}
-.enem-chip-azul{background:var(--pq-azul);color:#fff!important}
-.enem-chip-vermelho{background:var(--pq-vermelho);color:#fff!important}
-.enem-chip-amarelo{background:var(--pq-amarelo)}
-.enem-chip-verde{background:var(--pq-verde);color:#fff!important}
-.enem-chip-rosa{background:#fff}
 .enem-page .section-title{font-family:'Archivo',Arial,sans-serif;text-transform:uppercase;
   font-size:clamp(24px,4vw,34px);scroll-margin-top:110px}
 .enem-page .card{background:#fff;border:var(--pq-borda);border-radius:20px;
@@ -564,12 +552,11 @@ form.search-big{border:var(--pq-borda)!important;box-shadow:5px 5px 0 var(--pq-t
   .onboarding-steps{grid-template-columns:1fr}
   .onboarding{padding:18px}
   .enem-hero{padding:24px 18px}
-  .enem-chips .chip{flex:1 1 44%;justify-content:center}
-  .login-card{padding:26px 20px}
+    .login-card{padding:26px 20px}
 }
 @media(prefers-reduced-motion:reduce){
-  .enem-chips .chip,.enem-page .quiz-option{transition:none}
-  .enem-chips .chip:hover,.enem-page .quiz-option:hover{transform:none}
+  .enem-page .quiz-option{transition:none}
+  .enem-page .quiz-option:hover{transform:none}
 }
 .login-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 4px}
 .login-tabs button{min-height:52px;border:var(--pq-borda);border-radius:14px;background:#fff;
@@ -946,9 +933,41 @@ body.pq-imprimindo .col-folha{display:block}
   .col-leitor{padding:20px 18px;font-size:15.5px}
 }
 
-/* ENEM organizado: hero rosa intocado + grade de cards; cada
-   conteúdo na sua página, como Ferramentas (2026-12-16) */
-.enem-chips a.chip{display:inline-flex;align-items:center;text-decoration:none}
-.enem-cards{margin-top:26px}
-.enem-voltar{margin:0 0 6px}
-.enem-pagina-titulo{margin-top:10px}
+/* ENEM organizado: hero rosa limpo + menu único da seção + grade
+   de cards; cada conteúdo na sua página (2026-12-16). Menu em
+   pílulas numeradas nas cores dos cards; no celular rola na
+   horizontal sem quebrar, seção atual preenchida da cor dela. */
+.enem-hero{margin-bottom:22px}
+.enem-menu{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;padding:4px 4px 12px;margin:0 -4px}
+.enem-menu::-webkit-scrollbar{display:none}
+.enem-menu-item{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  min-height:48px;padding:9px 18px;border:var(--pq-borda);border-radius:999px;
+  background:var(--pq-branco);color:var(--pq-tinta);text-decoration:none;
+  font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;
+  box-shadow:4px 4px 0 var(--pq-tinta);transition:transform .12s}
+.enem-menu-item:hover{transform:translate(-2px,-2px)}
+.enem-menu-item:active{transform:translate(3px,3px);box-shadow:none}
+.enem-menu-num{display:inline-flex;align-items:center;justify-content:center;
+  width:24px;height:24px;border:2px solid var(--pq-tinta);border-radius:50%;
+  font-size:13px;background:var(--pq-creme);color:var(--pq-tinta)}
+.enem-menu-verde .enem-menu-num{background:var(--pq-verde);color:#fff}
+.enem-menu-azul .enem-menu-num{background:var(--pq-azul);color:#fff}
+.enem-menu-vermelho .enem-menu-num{background:var(--pq-vermelho);color:#fff}
+.enem-menu-amarelo .enem-menu-num{background:var(--pq-amarelo)}
+.enem-menu-rosa .enem-menu-num{background:var(--pq-rosa)}
+.enem-menu-item.ativa{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pq-tinta)}
+.enem-menu-inicio.ativa{background:var(--pq-tinta);color:var(--pq-creme)}
+.enem-menu-verde.ativa{background:var(--pq-verde);color:#fff}
+.enem-menu-azul.ativa{background:var(--pq-azul);color:#fff}
+.enem-menu-vermelho.ativa{background:var(--pq-vermelho);color:#fff}
+.enem-menu-amarelo.ativa{background:var(--pq-amarelo);color:#17203A}
+.enem-menu-rosa.ativa{background:var(--pq-rosa);color:#17203A}
+.enem-menu-creme.ativa{background:var(--pq-tinta);color:var(--pq-creme)}
+.enem-menu-item.ativa .enem-menu-num{background:#fff;color:#17203A}
+.enem-cards{margin-top:14px}
+.enem-pagina-titulo{margin-top:8px}
+@media(prefers-reduced-motion:reduce){
+  .enem-menu-item{transition:none}
+  .enem-menu-item:hover{transform:none}
+}

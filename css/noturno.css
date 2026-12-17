@@ -1,0 +1,169 @@
+/* App Professor Cansado — modo noturno (pedido de Igor, 2026-12-16).
+   Só TELA: impressão não muda (folha neutra continua branca em
+   qualquer tema) e o projetor continua como está.
+   Ativado por html[data-tema="noturno"], definido antes da primeira
+   pintura pelo script inline do index.html (sem piscar). */
+@media screen{
+
+html[data-tema="noturno"]{
+  color-scheme:dark;
+  --indigo:#171E47; --indigo-2:#A9BEFF; --indigo-soft:#232A4D;
+  --subj-tint:#232A4D;
+  --ink:#F4F1E6; --muted:#AFB6D2; --line:#323B63;
+  --bg:#0F1220; --card:#1C2138; --danger:#FF8A7A;
+  --shadow:0 2px 10px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.4);
+  --pq-creme:#191E33; --pq-tinta:#F0EDDF; --pq-branco:#21273F;
+  --pq-azul:#2E63E7; --pq-vermelho:#E8442F; --pq-verde:#17A673;
+  --pq-borda:2.5px solid #4A5484; --pq-sombra:6px 6px 0 rgba(0,0,0,.55);
+
+html[data-tema="noturno"] .brand{color:#fff}
+html[data-tema="noturno"] .btn-logout{background:transparent;color:#fff}
+html[data-tema="noturno"] .onboarding{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .onboarding-steps li{color:#17203A;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .onboarding-x{color:#17203A;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .pq-mundo h3,
+html[data-tema="noturno"] .pq-mundo p{color:inherit}
+html[data-tema="noturno"] .pq-m-azul,
+html[data-tema="noturno"] .pq-m-vermelho,
+html[data-tema="noturno"] .pq-m-verde{color:#fff}
+html[data-tema="noturno"] .enem-hero{color:#17203A}
+html[data-tema="noturno"] .enem-hero .pq-saudacao{background:#17203A;color:#FFF6E9}
+html[data-tema="noturno"] .instalar-dica{background:#262C47;color:var(--ink)}
+html[data-tema="noturno"] .login-help p{color:var(--ink)}
+html[data-tema="noturno"] .footer a{color:var(--indigo-2)}
+}
+html[data-tema="noturno"] body{background:var(--bg);color:var(--ink)}
+html[data-tema="noturno"] a{color:var(--indigo-2)}
+
+/* topo e navegação */
+html[data-tema="noturno"] .topbar{background:#12173A}
+html[data-tema="noturno"] .topbar-search input{background:#232A4D;color:var(--ink)}
+html[data-tema="noturno"] .topbar-search input::placeholder{color:#8E97BC}
+html[data-tema="noturno"] .bottomnav{background:#141936;border-top-color:#2C3460}
+html[data-tema="noturno"] .mais-folha{background:#171C33;color:var(--ink)}
+html[data-tema="noturno"] .mais-item{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .mais-item small{color:var(--muted)}
+html[data-tema="noturno"] .mais-item.m-creme{background:#262C47}
+html[data-tema="noturno"] .footer{color:var(--muted)}
+
+/* splash e abertura */
+html[data-tema="noturno"] #app-splash{background:#0F1220;color:var(--ink)}
+html[data-tema="noturno"] .splash-trilho{background:#232A4D}
+
+/* superfícies claras -> noite (folha de imprimir fica branca: .pq-folha,
+   .imp-folha, .adp-folha e folhas do ENEM NÃO entram aqui) */
+html[data-tema="noturno"] .pq-hero{background:var(--pq-creme);color:var(--ink)}
+html[data-tema="noturno"] .pq-painel{background:var(--pq-branco);color:var(--ink)}
+html[data-tema="noturno"] .pq-ideia{background:#262C47;color:var(--ink)}
+html[data-tema="noturno"] .pq-chip{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .pq-chip:hover{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .pq-chip[aria-pressed="true"]{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .pq-m-creme{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .pq-m-amarelo,
+html[data-tema="noturno"] .pq-m-rosa{color:#17203A}
+html[data-tema="noturno"] .pq-mundo .pq-mundo-tag{background:#141936;color:#F4F1E6}
+html[data-tema="noturno"] .pq-card{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .pq-vazio{background:#191E33;color:var(--muted)}
+html[data-tema="noturno"] .pack-area{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .busca-resultados{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .busca-item:hover,
+html[data-tema="noturno"] .busca-item:focus{background:#262C47}
+html[data-tema="noturno"] .minhas-aulas{background:#191E33}
+html[data-tema="noturno"] .minha-aula-card{background:#21273F;color:var(--ink)}
+
+/* cartões e listas do style.css */
+html[data-tema="noturno"] .card,
+html[data-tema="noturno"] .lesson-item,
+html[data-tema="noturno"] .result-item,
+html[data-tema="noturno"] .extra-item,
+html[data-tema="noturno"] .prompt-card,
+html[data-tema="noturno"] .gen-box,
+html[data-tema="noturno"] .enem-essay,
+html[data-tema="noturno"] .materials-box,
+html[data-tema="noturno"] .lesson-callout{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-tema="noturno"] .empty{background:#191E33;color:var(--muted);border-color:var(--line)}
+html[data-tema="noturno"] .filter-btn{background:#21273F;color:var(--ink);border-color:var(--line)}
+html[data-tema="noturno"] .btn-outline{background:transparent;color:var(--indigo-2);border-color:var(--line)}
+html[data-tema="noturno"] .copybar{background:#232A4D;color:var(--ink)}
+
+/* formulários */
+html[data-tema="noturno"] input,
+html[data-tema="noturno"] select,
+html[data-tema="noturno"] textarea{background:#141936;color:var(--ink);border-color:var(--line)}
+html[data-tema="noturno"] input::placeholder,
+html[data-tema="noturno"] textarea::placeholder{color:#8E97BC}
+html[data-tema="noturno"] .pq-select,
+html[data-tema="noturno"] .search-big input,
+html[data-tema="noturno"] .prompt-search input{background:#141936;color:var(--ink)}
+
+/* login */
+html[data-tema="noturno"] .login-screen{background:#0F1220}
+html[data-tema="noturno"] .login-card{background:#1C2138;color:var(--ink);border-color:var(--line)}
+html[data-tema="noturno"] .login-card input{background:#141936;color:var(--ink);border-color:var(--line)}
+
+/* botão de alternar tema (topo e login), no padrão da casa */
+.btn-tema{grid-area:tema;flex:0 0 auto;width:44px;height:44px;border:var(--pq-borda);border-radius:11px;
+  padding:0;background:#fff;color:var(--pq-tinta);box-shadow:3px 3px 0 var(--pq-tinta);
+  display:flex;align-items:center;justify-content:center;cursor:pointer}
+.btn-tema svg{width:20px;height:20px}
+.btn-tema:hover{background:var(--pq-amarelo)}
+.topbar-inner{grid-template-columns:auto minmax(180px,1fr) auto auto auto;
+  grid-template-areas:"brand search instalar tema sair" "nav nav nav nav nav"}
+@media(max-width:760px){
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"brand tema sair" "search search search"}
+  .topbar-home .topbar-inner{grid-template-areas:"brand tema sair"}
+}
+html[data-tema="noturno"] .btn-tema{background:#21273F;color:#FFC400;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .btn-tema:hover{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .topbar{background:#12173A;border-bottom-color:#2C3460}
+html[data-tema="noturno"] .brand{color:var(--ink)}
+html[data-tema="noturno"] .brand-name small{color:#8E97BC}
+html[data-tema="noturno"] .topbar nav a{background:#21273F;color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .topbar nav a:hover{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .topbar nav a.active{background:var(--pq-azul);color:#fff}
+html[data-tema="noturno"] .btn-logout{background:#21273F;color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .topbar-search{background:#141936;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.login-tema{position:absolute;top:14px;right:14px;border-color:var(--line);color:var(--ink);background:var(--card)}
+.login-screen{position:relative}
+
+
+html[data-tema="noturno"] .brand{color:#fff}
+html[data-tema="noturno"] .btn-logout{background:transparent;color:#fff}
+html[data-tema="noturno"] .onboarding{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .onboarding-steps li{color:#17203A;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .onboarding-x{color:#17203A;box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .pq-mundo h3,
+html[data-tema="noturno"] .pq-mundo p{color:inherit}
+html[data-tema="noturno"] .pq-m-azul,
+html[data-tema="noturno"] .pq-m-vermelho,
+html[data-tema="noturno"] .pq-m-verde{color:#fff}
+html[data-tema="noturno"] .enem-hero{color:#17203A}
+html[data-tema="noturno"] .enem-hero .pq-saudacao{background:#17203A;color:#FFF6E9}
+html[data-tema="noturno"] .instalar-dica{background:#262C47;color:var(--ink)}
+html[data-tema="noturno"] .login-help p{color:var(--ink)}
+html[data-tema="noturno"] .footer a{color:var(--indigo-2)}
+
+html[data-tema="noturno"] .login-card .brand-mark{color:#17203A;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .login-tabs button{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .login-tabs button.ativa{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .login-show{background:#262C47;color:var(--ink)}
+html[data-tema="noturno"] .pq-hero .pq-azul{color:#7FA8FF}
+html[data-tema="noturno"] details{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .pq-mais-filtros summary{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .enem-hero h1{color:#17203A}
+html[data-tema="noturno"] .enem-hero p{color:#17203A}
+html[data-tema="noturno"] .pq-chip-colecao{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .pq-chip-colecao[aria-pressed="true"]{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .enem-menu-item{background:#21273F;color:var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .enem-menu-num{border-color:#4A5484}
+html[data-tema="noturno"] .enem-menu-inicio.ativa{background:#F0EDDF;color:#17203A}
+html[data-tema="noturno"] .enem-menu-creme.ativa{background:#F0EDDF;color:#17203A}
+html[data-tema="noturno"] .enem-menu-amarelo.ativa,
+html[data-tema="noturno"] .enem-menu-rosa.ativa{color:#17203A}
+html[data-tema="noturno"] .enem-menu-verde.ativa{background:var(--pq-verde);color:#fff}
+html[data-tema="noturno"] .enem-menu-azul.ativa{background:var(--pq-azul);color:#fff}
+html[data-tema="noturno"] .enem-menu-vermelho.ativa{background:var(--pq-vermelho);color:#fff}
+html[data-tema="noturno"] .enem-menu-amarelo.ativa{background:var(--pq-amarelo)}
+html[data-tema="noturno"] .enem-menu-rosa.ativa{background:var(--pq-rosa)}
+}

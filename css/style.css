@@ -550,6 +550,14 @@ details.enem-details summary{cursor:pointer;font-weight:800;color:var(--indigo);
 .enem-atividade-area:nth-child(3){background:#C9F2D8}
 .enem-atividade-area:nth-child(4){background:#FFD9C7}
 .enem-atividade-area:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #17203A}
+.enem-atividade-area[aria-pressed="true"]{outline:3px solid #17203A;outline-offset:2px}
+.enem-atividade-area[aria-pressed="false"]{opacity:.72}
+.enem-atividade-passo{margin:18px 0 0}
+.enem-atividade-materias{margin-top:8px}
+.enem-atividade-acao{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.enem-atividade-acao span{font-size:13.5px;font-weight:700;color:#3C465E}
+.enem-atividade-aviso{background:#fff;border:2.5px solid #17203A;border-radius:16px;box-shadow:4px 4px 0 #17203A;padding:14px 16px;margin-top:14px}
+.enem-atividade-aviso p{margin:0}
 @media(max-width:700px){.enem-atividade-areas{grid-template-columns:1fr}.enem-folha-questoes{column-count:1}}
 .enem-simulado-folha{color:#17203A;margin-bottom:22px}
 .enem-folha-topo{display:flex;justify-content:space-between;gap:14px;border-bottom:3px solid #17203A;padding-bottom:6px;margin-bottom:8px}
@@ -569,6 +577,7 @@ details.enem-details summary{cursor:pointer;font-weight:800;color:var(--indigo);
 .enem-cartao{break-inside:avoid;border:2px solid #17203A;border-radius:10px;padding:9px 14px;margin-top:12px}
 .enem-cartao h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;margin:0 0 7px}
 .enem-cartao-grade{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
+.enem-folha-fonte{font-size:9.5px;color:#8A93B2;margin:6px 0 0;text-align:right}
 .enem-cartao-linha{display:flex;align-items:center;gap:4px;font-size:12.5px}
 .enem-cartao-linha b{width:20px;text-align:right}
 .enem-cartao-linha span{width:22px;height:22px;border:1.5px solid #17203A;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
@@ -591,18 +600,19 @@ details.enem-details summary{cursor:pointer;font-weight:800;color:var(--indigo);
   .enem-folha-questao{padding:7px 0 3px}
   .enem-cartao{padding:7px 12px;margin-top:8px}
   .enem-cartao h2{margin-bottom:5px}
-  .enem-cartao-grade{gap:4px 10px;flex-wrap:nowrap}
+  .enem-cartao-grade{gap:4px 12px;flex-wrap:wrap;justify-content:flex-start}
   .enem-cartao-linha{gap:3px}
   .enem-cartao-linha b{width:16px}
   .enem-cartao-linha span{width:18px;height:18px;font-size:11px}
   .enem-folha-enunciado{font-size:12.5px;line-height:1.38}
   .enem-folha-alternativas li{font-size:12px;line-height:1.32;margin-bottom:2px}
-  /* folha oficial: enunciados reais são longos — fonte um pouco menor,
-     ainda legível, para as 3 questões caberem em 1 página A4 */
-  .enem-folha-oficial .enem-folha-enunciado{font-size:11.5px;line-height:1.34}
-  .enem-folha-oficial .enem-folha-alternativas li{font-size:11px;line-height:1.3}
-  /* questão oficial longa pode continuar na outra coluna, como na prova
+  /* folha mista: enunciados reais são longos — fonte um pouco menor,
+     ainda legível, para a folha caber em 1 página A4 */
+  .enem-folha-compacta .enem-folha-enunciado{font-size:11px;line-height:1.3}
+  .enem-folha-compacta .enem-folha-alternativas li{font-size:10.5px;line-height:1.28}
+  /* questão longa pode continuar na outra coluna, como na prova
      real; sem isso uma questão grande empurra a folha para 2 páginas */
-  .enem-folha-oficial .enem-folha-questao{break-inside:auto}
-  .enem-folha-oficial .enem-folha-alternativas{break-inside:avoid}
+  .enem-folha-compacta .enem-folha-questao{break-inside:auto}
+  .enem-folha-area{break-after:avoid}
+  .enem-folha-compacta .enem-folha-alternativas{break-inside:avoid}
 }
