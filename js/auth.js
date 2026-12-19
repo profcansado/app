@@ -13,30 +13,12 @@
 const PackAuth = (function () {
   "use strict";
   const KEY = "pack-auth-session";
-  // Acesso temporário de teste para a reunião de professores
-  // (pedido de Igor em 2026-12-14): login simples de compartilhar,
-  // válido só até o fim de 21/12/2026 (America/Sao_Paulo). Não é
-  // conta de comprador, não toca no Supabase nem em webhooks; ao
-  // expirar, login e sessão param de valer. Para revogar antes,
-  // basta remover este bloco e publicar (ou antecipar a data).
-  const TRIAL_IDS = ["profcansado", "teste@profcansado.app"];
-  const TRIAL_PASS = "profcansado";
-  const TRIAL_EXPIRES_AT = Date.parse("2026-12-21T23:59:59-03:00");
+  // O acesso temporário de teste foi removido em 2026-12-19
+  // (Igor abortou o teste). Sessões antigas desse acesso que
+  // ainda estejam guardadas no aparelho são descartadas na
+  // leitura, para não continuarem válidas.
   function isTrialSession(s) {
     return !!(s && s.user && s.user.trial === true);
-  }
-  function trialSession() {
-    return {
-      access_token: "acesso-teste-temporario",
-      refresh_token: "",
-      expires_at: TRIAL_EXPIRES_AT,
-      user: {
-        id: "teste-temporario",
-        email: "teste@profcansado.app",
-        trial: true,
-        trial_expires_at: new Date(TRIAL_EXPIRES_AT).toISOString()
-      }
-    };
   }
   const cfg = function () { return window.PACK_CONFIG || {}; };
   const base = function () { return String(cfg().SUPABASE_URL || "").replace(/\/$/, ""); };
@@ -52,6 +34,7 @@ const PackAuth = (function () {
       const raw = localStorage.getItem(KEY);
       if (!raw) return null;
       const s = JSON.parse(raw);
+      if (isTrialSession(s)) { saveSession(null); return null; }
       return s && s.access_token ? s : null;
     } catch (e) { return null; }
   }
@@ -94,7 +77,6 @@ const PackAuth = (function () {
     // é conferida em segundo plano por validateSession().
     isLoggedIn: function () {
       const s = loadSession();
-      if (isTrialSession(s)) return Date.now() < TRIAL_EXPIRES_AT;
       return !!s && s.expires_at > Date.now() + 30000;
     },
 
@@ -105,7 +87,6 @@ const PackAuth = (function () {
 
     getAccessToken: function () {
       const s = loadSession();
-      if (isTrialSession(s)) return "";
       return s ? s.access_token : "";
     },
 
@@ -115,11 +96,6 @@ const PackAuth = (function () {
     // segundo plano, sem travar a tela.
     validateSession: async function () {
       const s = loadSession();
-      if (isTrialSession(s)) {
-        if (Date.now() < TRIAL_EXPIRES_AT) return true;
-        saveSession(null);
-        return false;
-      }
       if (typeof fetch !== "function" || !configured()) return true;
       if (!s) return false;
       let r;
@@ -141,7 +117,6 @@ const PackAuth = (function () {
     // ou refresh inválido); "error" = rede/outro (mantém a sessão).
     refresh: async function () {
       const s = loadSession();
-      if (isTrialSession(s)) return Date.now() < TRIAL_EXPIRES_AT ? "ok" : "rejected";
       if (!configured()) return "error";
       if (!s || !s.refresh_token) return "rejected";
       try {
@@ -161,11 +136,6 @@ const PackAuth = (function () {
     // Tenta aproveitar uma sessão guardada (válida ou renovável).
     ensureSession: async function () {
       const s = loadSession();
-      if (isTrialSession(s)) {
-        if (Date.now() < TRIAL_EXPIRES_AT) return true;
-        saveSession(null);
-        return false;
-      }
       if (!configured()) return false;
       if (!s) return false;
       if (s.expires_at > Date.now() + 30000) return true;
@@ -173,13 +143,6 @@ const PackAuth = (function () {
     },
 
     login: async function (email, pass) {
-      const id = String(email || "").trim().toLowerCase();
-      if (TRIAL_IDS.indexOf(id) !== -1 && String(pass || "") === TRIAL_PASS) {
-        if (Date.now() >= TRIAL_EXPIRES_AT) return { ok: false, error: "trial_expired" };
-        const session = trialSession();
-        saveSession(session);
-        return { ok: true, user: session.user };
-      }
       if (!configured()) return { ok: false, error: "unconfigured" };
       try {
         const r = await authFetch("/auth/v1/token?grant_type=password", {
@@ -199,7 +162,7 @@ const PackAuth = (function () {
     logout: async function () {
       const s = loadSession();
       saveSession(null);
-      if (s && !isTrialSession(s) && configured() && typeof fetch === "function") {
+      if (s && configured() && typeof fetch === "function") {
         try {
           await authFetch("/auth/v1/logout", {
             method: "POST",
