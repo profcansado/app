@@ -1,0 +1,230 @@
+/* App Professor Cansado — movimento e limpeza (Igor, 2026-12-23).
+   Mesma sensação do Meu horário: síntese, respiro, movimento discreto
+   com propósito. Camada por cima das folhas antigas (style/parque/app),
+   sem mudar estrutura nem conteúdo.
+
+   Regras desta folha:
+   - SÓ TELA: tudo dentro de @media screen. Impressão intocada — a
+     folha neutra continua branca e igual em qualquer tema.
+   - Só transform/opacity animados (celular simples não sofre);
+     sombra muda só no hover/active, sem transição de layout.
+   - prefers-reduced-motion desliga entrada, hover e toque.
+   - Claro e noturno pelo mecanismo da casa: html[data-tema].
+   - Não toca: semana/horário/calendário (aprovados), hero rosa do
+     ENEM (cor/borda/sombra intactas), folhas de imprimir
+     (.pq-folha, .imp-folha, .adp-folha, .pb-folha, .col-folha),
+     projetor e splash.
+   - Cards enumerados da home (.pq-mundo + .pq-mundo-num) preservados:
+     mesma cor, mesmo número gigante; só sombra mais curta e resposta
+     ao toque mais suave.
+   Carregar DEPOIS de css/noturno.css (última folha). */
+@media screen{
+
+:root{
+  --mv-sombra:3px 3px 0 rgba(23,32,58,.88);
+  --mv-sombra-hover:5px 5px 0 rgba(23,32,58,.88);
+  --mv-sombra-btn:3px 3px 0 rgba(23,32,58,.88);
+  --mv-foco:#1649C8;
+  --mv-ease:cubic-bezier(.22,.9,.32,1);
+}
+html[data-tema="noturno"]{
+  --mv-sombra:3px 3px 0 rgba(0,0,0,.5);
+  --mv-sombra-hover:5px 5px 0 rgba(0,0,0,.5);
+  --mv-sombra-btn:3px 3px 0 rgba(0,0,0,.5);
+  --mv-foco:#FFC400;
+}
+
+/* ---------- limpeza: menos ruído de fundo e de moldura ---------- */
+/* pontinhos do fundo bem mais leves (claro); noturno já é liso */
+body{background-image:radial-gradient(rgba(23,32,58,.055) 1.2px,transparent 1.3px);
+  background-size:30px 30px}
+.login-screen{background-image:radial-gradient(rgba(23,32,58,.055) 1.2px,transparent 1.3px);
+  background-size:30px 30px}
+html[data-tema="noturno"] body,html[data-tema="noturno"] .login-screen{background-image:none}
+/* molduras do topo e da barra inferior na mesma espessura da casa */
+.topbar{border-bottom-width:2.5px}
+.bottomnav{border-top-width:2.5px}
+
+/* superfícies secundárias: borda 2px e sombra curta.
+   Protagonistas (hero da home, mundos, hero ENEM, faixa de hoje)
+   mantêm a presença; o resto para de gritar junto. */
+.pq-card,.card,.lesson-item,.result-item,.extra-item,.pq-painel,.pack-area,
+.minhas-aulas,.lesson-body,.materials-box,.gen-box,.enem-essay,.empty,
+.pq-vazio,.onboarding,.mais-item,.col-leitor,.col-cab,.estante-card,
+.dor-card,.minha-aula-card,.page-head.subject-head,.page-head .intro,
+.lesson-hero,.diary-box,.enem-table-wrap,.enem-page .card,
+.enem-page .x-question,.prompt-card{
+  border-width:2px;box-shadow:var(--mv-sombra)}
+.login-card{border-width:2px;box-shadow:6px 6px 0 rgba(23,32,58,.88)}
+html[data-tema="noturno"] .login-card{box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+/* dentro de card, sem sombra nova: aninhado é ruído */
+.pq-ideia,.pq-pacote-item,.pq-grupo{border-width:1.5px;box-shadow:none}
+.lesson-callout{box-shadow:none;border-width:1.5px;border-left-width:6px}
+.copybar{border-width:2px;box-shadow:var(--mv-sombra)}
+/* círculos decorativos de Minhas aulas recuam */
+.minhas-aulas::before,.minhas-aulas::after{opacity:.45}
+
+/* respiro: um pouco mais de ar entre itens que se repetem */
+.grid{gap:16px}
+.lesson-list{gap:14px}
+.card{padding:20px}
+.lesson-item{padding:18px}
+.section-title{margin-top:34px}
+
+/* ---------- entrada de tela: cascata discreta ----------
+   O #app.tela-entra>main de app.css já traz a tela; aqui os blocos
+   e os primeiros cards entram escalonados (35ms), só transform e
+   opacity, e param no 8º item — lista longa não vira desfile.
+   Busca instantânea e quiz ficam fora: re-render a cada tecla/
+   resposta não pode piscar. */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes mv-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .pq-hero,.enem-hero,.lesson-hero,.page-head.subject-head,.col-cab,
+  .login-card,.onboarding,.pack-area,.minhas-aulas{
+    animation:mv-entra .32s var(--mv-ease) both}
+  .pq-mundos>*:nth-child(-n+8),.pq-grade>*:nth-child(-n+8),
+  .grid>*:nth-child(-n+8),.lesson-list>*:nth-child(-n+8),
+  .estante-grade>*:nth-child(-n+8),.col-grade>*:nth-child(-n+8),
+  .mais-folha.aberta .mais-item:nth-child(-n+8){
+    animation:mv-entra .34s var(--mv-ease) both}
+  .pq-mundos>*:nth-child(2),.pq-grade>*:nth-child(2),.grid>*:nth-child(2),
+  .lesson-list>*:nth-child(2),.estante-grade>*:nth-child(2),
+  .col-grade>*:nth-child(2),.mais-folha.aberta .mais-item:nth-child(2){animation-delay:35ms}
+  .pq-mundos>*:nth-child(3),.pq-grade>*:nth-child(3),.grid>*:nth-child(3),
+  .lesson-list>*:nth-child(3),.estante-grade>*:nth-child(3),
+  .col-grade>*:nth-child(3),.mais-folha.aberta .mais-item:nth-child(3){animation-delay:70ms}
+  .pq-mundos>*:nth-child(4),.pq-grade>*:nth-child(4),.grid>*:nth-child(4),
+  .lesson-list>*:nth-child(4),.estante-grade>*:nth-child(4),
+  .col-grade>*:nth-child(4),.mais-folha.aberta .mais-item:nth-child(4){animation-delay:105ms}
+  .pq-mundos>*:nth-child(5),.pq-grade>*:nth-child(5),.grid>*:nth-child(5),
+  .lesson-list>*:nth-child(5),.estante-grade>*:nth-child(5),
+  .col-grade>*:nth-child(5),.mais-folha.aberta .mais-item:nth-child(5){animation-delay:140ms}
+  .pq-mundos>*:nth-child(6),.pq-grade>*:nth-child(6),.grid>*:nth-child(6),
+  .lesson-list>*:nth-child(6),.estante-grade>*:nth-child(6),
+  .col-grade>*:nth-child(6),.mais-folha.aberta .mais-item:nth-child(6){animation-delay:175ms}
+  .pq-mundos>*:nth-child(7),.pq-grade>*:nth-child(7),.grid>*:nth-child(7),
+  .lesson-list>*:nth-child(7),.estante-grade>*:nth-child(7),
+  .col-grade>*:nth-child(7),.mais-folha.aberta .mais-item:nth-child(7){animation-delay:210ms}
+  .pq-mundos>*:nth-child(8),.pq-grade>*:nth-child(8),.grid>*:nth-child(8),
+  .lesson-list>*:nth-child(8),.estante-grade>*:nth-child(8),
+  .col-grade>*:nth-child(8),.mais-folha.aberta .mais-item:nth-child(8){animation-delay:245ms}
+  /* dropdown da busca: surge uma vez ao abrir, não a cada tecla */
+  .busca-resultados{animation:mv-entra .18s var(--mv-ease) both}
+}
+
+/* ---------- resposta ao toque e ao mouse ----------
+   Hover levanta só onde há mouse de verdade (no toque não gruda);
+   active afunda em qualquer aparelho. Sem rotação: o "tortinho"
+   antigo sai, a síntese fica. */
+.pq-mundo,.pq-card,a.card,.lesson-item,.result-item,.estante-card,
+.pq-mini,.mais-item,.minha-aula-card,.estante-sua,.pq-etapa-btn{
+  transition:transform .16s var(--mv-ease),box-shadow .16s var(--mv-ease)}
+.btn,.pq-btn,.pq-chip,.chip,.filter-btn,.topbar nav a,.btn-tema,
+.btn-logout,.btn-instalar,.enem-menu-item,.quiz-option,.estante-chip,
+.estante-abrir,.bottomnav a,.bottomnav button{
+  transition:transform .14s var(--mv-ease),box-shadow .14s var(--mv-ease),
+    background-color .14s ease,color .14s ease}
+.btn,.pq-btn{box-shadow:var(--mv-sombra-btn)}
+.pq-chip,.chip,.filter-btn,.quiz-option{box-shadow:var(--mv-sombra-btn)}
+
+@media (hover:hover) and (pointer:fine){
+  .pq-mundo:hover,.pq-card:hover,a.card:hover,.lesson-item:hover,
+  .result-item:hover,.estante-card:hover{
+    transform:translate(-2px,-2px);box-shadow:var(--mv-sombra-hover)}
+  .pq-mini:hover,.estante-sua:hover,.pq-etapa-btn:hover{
+    transform:translate(-1px,-1px);box-shadow:var(--mv-sombra-hover)}
+  .btn:hover,.pq-btn:hover{transform:translate(-1px,-1px);
+    box-shadow:4px 4px 0 rgba(23,32,58,.88)}
+  html[data-tema="noturno"] .btn:hover,
+  html[data-tema="noturno"] .pq-btn:hover{box-shadow:4px 4px 0 rgba(0,0,0,.5)}
+  .pq-chip:hover,.chip:hover,.topbar nav a:hover,.enem-menu-item:hover,
+  .estante-chip:hover,.estante-abrir:hover{transform:translate(-1px,-1px)}
+  .quiz-option:hover:not(:disabled){transform:translate(-1px,-1px)}
+}
+/* sem mouse: hover não deixa card levantado depois do toque */
+@media (hover:none){
+  .pq-mundo:hover,.pq-card:hover,a.card:hover,.lesson-item:hover,
+  .result-item:hover,.estante-card:hover,.pq-mini:hover,
+  .btn:hover,.pq-btn:hover,.pq-chip:hover,.chip:hover,
+  .enem-menu-item:hover,.quiz-option:hover{transform:none}
+}
+.pq-mundo:active,.pq-card:active,a.card:active,.lesson-item:active,
+.result-item:active,.estante-card:active,.mais-item:active,
+.minha-aula-card:active{
+  transform:translate(1px,1px) scale(.995);box-shadow:1px 1px 0 rgba(23,32,58,.88)}
+html[data-tema="noturno"] .pq-mundo:active,
+html[data-tema="noturno"] .pq-card:active,
+html[data-tema="noturno"] a.card:active,
+html[data-tema="noturno"] .lesson-item:active,
+html[data-tema="noturno"] .result-item:active,
+html[data-tema="noturno"] .estante-card:active,
+html[data-tema="noturno"] .mais-item:active,
+html[data-tema="noturno"] .minha-aula-card:active{
+  box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.btn:active,.pq-btn:active,.pq-chip:active,.chip:active,
+.filter-btn:active,.topbar nav a:active,.btn-tema:active,
+.btn-logout:active,.enem-menu-item:active,.estante-chip:active,
+.estante-abrir:active,.pq-etapa-btn:active{
+  transform:translate(2px,2px);box-shadow:1px 1px 0 rgba(23,32,58,.88)}
+html[data-tema="noturno"] .btn:active,
+html[data-tema="noturno"] .pq-btn:active,
+html[data-tema="noturno"] .pq-chip:active,
+html[data-tema="noturno"] .chip:active,
+html[data-tema="noturno"] .filter-btn:active,
+html[data-tema="noturno"] .topbar nav a:active,
+html[data-tema="noturno"] .btn-tema:active,
+html[data-tema="noturno"] .btn-logout:active,
+html[data-tema="noturno"] .enem-menu-item:active,
+html[data-tema="noturno"] .estante-chip:active,
+html[data-tema="noturno"] .estante-abrir:active,
+html[data-tema="noturno"] .pq-etapa-btn:active{
+  box-shadow:1px 1px 0 rgba(0,0,0,.5)}
+.quiz-option:active:not(:disabled){transform:translate(1px,1px) scale(.995)}
+.bottomnav a:active,.bottomnav button:active{transform:scale(.96)}
+.bottomnav svg{transition:transform .16s var(--mv-ease)}
+.busca-item{transition:background-color .12s ease}
+.busca-item:active{background:var(--pq-amarelo)}
+
+/* ---------- foco visível (teclado) ---------- */
+:focus-visible{outline:3px solid var(--mv-foco);outline-offset:3px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--mv-foco);outline-offset:1px}
+.pq-busca:focus-within{outline-color:var(--mv-foco)}
+
+/* ---------- alvos de toque >= 44px onde faltava ---------- */
+.pq-chip,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.estante-chip{min-height:44px}
+.crumbs a{min-height:44px}
+.minha-aula-remover{width:44px;height:44px}
+.quiz-option{min-height:48px}
+.extra-item summary{min-height:44px;display:flex;align-items:center}
+.footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* ---------- movimento reduzido: desliga tudo desta folha ---------- */
+@media (prefers-reduced-motion:reduce){
+  .pq-hero,.enem-hero,.lesson-hero,.page-head.subject-head,.col-cab,
+  .login-card,.onboarding,.pack-area,.minhas-aulas,.busca-resultados,
+  .pq-mundos>*,.pq-grade>*,.grid>*,.lesson-list>*,.estante-grade>*,
+  .col-grade>*,.mais-item{animation:none!important}
+  .pq-mundo,.pq-card,a.card,.lesson-item,.result-item,.estante-card,
+  .pq-mini,.mais-item,.minha-aula-card,.estante-sua,.pq-etapa-btn,
+  .btn,.pq-btn,.pq-chip,.chip,.filter-btn,.topbar nav a,.btn-tema,
+  .btn-logout,.btn-instalar,.enem-menu-item,.quiz-option,.estante-chip,
+  .estante-abrir,.bottomnav a,.bottomnav button,.bottomnav svg,
+  .busca-item{transition:none!important}
+  .pq-mundo:hover,.pq-card:hover,a.card:hover,.lesson-item:hover,
+  .result-item:hover,.estante-card:hover,.pq-mini:hover,.mais-item:hover,
+  .btn:hover,.pq-btn:hover,.pq-chip:hover,.chip:hover,.filter-btn:hover,
+  .topbar nav a:hover,.enem-menu-item:hover,.quiz-option:hover,
+  .estante-chip:hover,.estante-abrir:hover,.estante-sua:hover,
+  .pq-etapa-btn:hover,
+  .pq-mundo:active,.pq-card:active,a.card:active,.lesson-item:active,
+  .result-item:active,.estante-card:active,.mais-item:active,
+  .minha-aula-card:active,.btn:active,.pq-btn:active,.pq-chip:active,
+  .chip:active,.filter-btn:active,.topbar nav a:active,.btn-tema:active,
+  .btn-logout:active,.enem-menu-item:active,.quiz-option:active,
+  .estante-chip:active,.estante-abrir:active,.pq-etapa-btn:active,
+  .bottomnav a:active,.bottomnav button:active{transform:none!important}
+}
+
+}
