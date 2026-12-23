@@ -1830,11 +1830,11 @@
       else window.scrollTo(0, 0);
       return;
     }
-    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "semana" || r === "meu-horario" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao")) {
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "semana" || r === "meu-horario" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao" || r === "prova" || r === "correcao")) {
       const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r === "colecao" ? "colecoes" : (r === "semana" || r === "meu-horario") ? "semana" : r;
       const mod = PACK_VIEWS[nome];
       if (mod) {
-        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : r === "colecao" ? "materias" : (r === "semana" || r === "meu-horario") ? "meu-horario" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
+        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" || r === "prova" || r === "correcao" ? "ferramentas" : r === "colecao" ? "materias" : (r === "semana" || r === "meu-horario") ? "meu-horario" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
         mod.bind(query, (r === "sequencia" || r === "colecao") ? a : undefined);
         bindChrome(); window.scrollTo(0, 0); return;
       }
