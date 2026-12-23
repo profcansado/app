@@ -1,0 +1,177 @@
+/* Prova pronta + Correção rápida (2026-12-23)
+   Folha no esquema das folhas do ENEM: neutra, sem marca, limpa —
+   sempre frente e verso (uma folha A4, dois lados). */
+.prova-entrada{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 26px}
+.prova-card-entrada{position:relative;display:block;text-decoration:none;color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:24px;box-shadow:var(--pq-sombra);padding:24px;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease}
+.prova-card-entrada:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pq-tinta)}
+.prova-card-entrada:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pq-tinta)}
+.prova-card-entrada .prova-num{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:64px;
+  line-height:.9;opacity:.16;position:absolute;right:16px;top:8px}
+.prova-card-entrada h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.5px;font-size:clamp(24px,4vw,34px);line-height:1.02;margin:6px 0 8px}
+.prova-card-entrada p{margin:0;font-weight:600;max-width:34ch}
+.prova-card-prova{background:var(--pq-amarelo)}
+.prova-card-correcao{background:var(--pq-verde);color:#fff}
+.prova-selo{display:inline-block;background:var(--pq-tinta);color:var(--pq-creme);font-weight:800;
+  font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.prova-card-correcao .prova-selo{background:#fff;color:var(--pq-tinta)}
+@media(max-width:700px){.prova-entrada{grid-template-columns:1fr}}
+
+.prova-painel{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:22px;margin-bottom:24px;color:var(--pq-tinta)}
+.prova-painel h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.4px;margin:0 0 6px;font-size:clamp(20px,3.4vw,28px)}
+.prova-painel .prova-sub{font-weight:600;margin:0 0 14px;color:#5A6484}
+.prova-grupo{margin:0 0 16px}
+.prova-grupo>span{display:block;font-weight:900;text-transform:uppercase;letter-spacing:1px;
+  font-size:12px;margin-bottom:8px}
+.prova-chips{display:flex;flex-wrap:wrap;gap:8px}
+.prova-chip{font:inherit;font-weight:800;cursor:pointer;background:var(--pq-creme);color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:999px;padding:9px 16px;min-height:44px;
+  transition:transform .15s ease,background .15s ease}
+.prova-chip:hover{transform:translateY(-1px)}
+.prova-chip:active{transform:translateY(1px)}
+.prova-chip[aria-pressed="true"]{background:var(--pq-tinta);color:var(--pq-creme)}
+.prova-chip-cor[aria-pressed="true"]{background:var(--chip-cor,var(--pq-tinta));color:#fff}
+.prova-aviso{font-weight:700;background:var(--pq-creme);border:2px dashed var(--pq-tinta);
+  border-radius:14px;padding:12px 16px;margin:0 0 16px}
+.prova-acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.prova-btn{font:inherit;font-weight:900;cursor:pointer;border:var(--pq-borda);border-radius:999px;
+  padding:13px 24px;min-height:48px;background:var(--pq-branco);color:var(--pq-tinta);
+  box-shadow:4px 4px 0 var(--pq-tinta);transition:transform .15s ease,box-shadow .15s ease;text-decoration:none;display:inline-block}
+.prova-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pq-tinta)}
+.prova-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.prova-btn-vermelho{background:var(--pq-vermelho);color:#fff}
+.prova-btn-verde{background:var(--pq-verde);color:#fff}
+.prova-btn-azul{background:var(--pq-azul);color:#fff}
+.prova-btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+
+/* ---------- folha frente e verso (esquema ENEM, sem marca) ---------- */
+.prova-lado-rotulo{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:1.4px;font-size:13px;margin:22px 0 8px;color:#5A6484}
+.prova-pagina{background:#fff;color:#17203A;width:min(210mm,100%);margin:0 auto;
+  border:var(--pq-borda);border-radius:6px;box-shadow:10px 10px 0 var(--pq-tinta);
+  padding:13mm 13mm 11mm;display:flex;flex-direction:column;box-sizing:border-box}
+.prova-topo{display:flex;justify-content:space-between;gap:14px;border-bottom:3px solid #17203A;
+  padding-bottom:6px;margin-bottom:8px}
+.prova-kicker{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:12px;letter-spacing:1.5px;color:#5A6484}
+.prova-pagina h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:23px;margin:0 0 8px;letter-spacing:-.3px}
+.prova-nome{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;font-size:13.5px;margin-bottom:10px}
+.prova-nome span{display:flex;align-items:flex-end;gap:6px;flex:1 1 130px}
+.prova-nome span:first-child{flex:2 1 220px}
+.prova-nome i{flex:1;border-bottom:2px dotted #8A93B2;height:1em}
+.prova-instrucoes{font-size:12.5px;line-height:1.45;color:#3C465E;border:1.5px solid #17203A;
+  border-radius:8px;padding:7px 11px;margin:0 0 10px}
+.prova-questoes{column-count:2;column-gap:30px;column-rule:1px solid #D8DCEA}
+.prova-pagina.prova-fi .prova-questoes{column-count:1}
+.prova-questao{break-inside:avoid;border-top:1.5px solid #D8DCEA;padding:9px 0 4px}
+.prova-q-area{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:1.1px;color:#5A6484;margin:0 0 3px}
+.prova-q-enunciado{font-size:14px;line-height:1.5;margin:0 0 5px}
+.prova-pagina.prova-fi .prova-q-enunciado{font-size:15.5px}
+.prova-alternativas{list-style:none;margin:0 0 4px;padding:0 0 0 16px}
+.prova-alternativas li{font-size:13.5px;line-height:1.42;margin:0 0 3px}
+.prova-pagina.prova-densa .prova-q-enunciado{font-size:12.5px;line-height:1.42}
+.prova-pagina.prova-densa .prova-alternativas li{font-size:12px;line-height:1.36}
+.prova-pagina.prova-densa .prova-questao{padding:6px 0 3px}
+.prova-continue{margin-top:auto;padding-top:10px;font-size:11px;font-weight:900;letter-spacing:1.2px;
+  text-transform:uppercase;color:#5A6484;text-align:right}
+.prova-rascunho{margin-top:14px}
+.prova-rascunho b{font-size:11px;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;color:#5A6484}
+.prova-rascunho i{display:block;height:9mm;border-bottom:1px solid #D8DCEA}
+.prova-cartao{margin-top:auto;border:2px solid #17203A;border-radius:10px;padding:10px 14px 12px}
+.prova-cartao h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:14px;margin:0 0 2px;
+  text-transform:uppercase;letter-spacing:1px}
+.prova-cartao p{font-size:11.5px;color:#3C465E;margin:0 0 8px}
+.prova-cartao-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:5px 18px}
+.prova-cartao-linha{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700}
+.prova-cartao-linha b{width:20px;text-align:right}
+.prova-bolha{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;
+  border:1.6px solid #17203A;border-radius:50%;font-size:10.5px;font-weight:800}
+@media(max-width:700px){.prova-questoes{column-count:1}.prova-pagina{padding:9mm 6mm}}
+
+/* gabarito só na tela */
+.prova-gabarito{background:var(--pq-creme);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:22px;margin:24px 0;color:var(--pq-tinta)}
+.prova-gabarito h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;margin:0 0 4px}
+.prova-gab-item{border-top:2px solid rgba(23,32,58,.18);padding:12px 0}
+.prova-gab-item .prova-gab-letra{display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;background:var(--pq-verde);color:#fff;font-weight:900;margin-right:8px}
+.prova-gab-item p{margin:6px 0 0;font-weight:600}
+.prova-gab-meta{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#5A6484}
+
+/* ---------- correção rápida ---------- */
+.prova-corr-topo{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.prova-campo{display:flex;flex-direction:column;gap:6px;font-weight:900;text-transform:uppercase;
+  letter-spacing:1px;font-size:12px}
+.prova-campo input,.prova-campo select{font:inherit;font-weight:700;text-transform:none;letter-spacing:0;
+  border:var(--pq-borda);border-radius:14px;padding:12px 16px;min-height:48px;background:var(--pq-creme);color:var(--pq-tinta)}
+.prova-nota{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:56px;line-height:1;text-align:right}
+.prova-nota small{display:block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#5A6484}
+.prova-corr-grade{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.prova-corr-linha{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prova-corr-linha>b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:20px;width:34px;text-align:right}
+.prova-corr-linha .prova-corr-conteudo{font-size:12px;font-weight:800;color:#5A6484;flex:1 1 84px;min-width:0}
+.prova-letra{font:inherit;font-weight:900;cursor:pointer;width:47px;height:47px;flex:0 0 auto;border-radius:50%;
+  border:var(--pq-borda);background:var(--pq-branco);color:var(--pq-tinta);font-size:18px;
+  transition:transform .12s ease,background .12s ease}
+.prova-letra:hover{transform:scale(1.07)}
+.prova-letra:active{transform:scale(.94)}
+.prova-letra.certa-marcada{background:var(--pq-verde);color:#fff}
+.prova-letra.errada-marcada{background:var(--pq-vermelho);color:#fff}
+.prova-letra.certa-contorno{box-shadow:0 0 0 3px var(--pq-branco),0 0 0 6px var(--pq-verde)}
+.prova-alunos{list-style:none;margin:0;padding:0}
+.prova-alunos li{display:flex;justify-content:space-between;gap:12px;align-items:center;
+  border-top:2px solid rgba(23,32,58,.15);padding:10px 0;font-weight:700}
+.prova-alunos .prova-aluno-nota{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:22px}
+.prova-mapa-linha{margin:0 0 14px}
+.prova-mapa-linha .prova-mapa-rotulo{display:flex;justify-content:space-between;gap:10px;font-weight:800;margin-bottom:5px}
+.prova-mapa-barra{height:20px;border:var(--pq-borda);border-radius:999px;overflow:hidden;background:var(--pq-branco)}
+.prova-mapa-barra i{display:block;height:100%;transition:width .5s ease}
+.prova-retomada{background:var(--pq-amarelo);border:var(--pq-borda);border-radius:18px;padding:16px 18px;
+  font-weight:700;margin-top:16px;color:var(--pq-tinta)}
+
+/* noturno: painéis acompanham, folha continua branca */
+html[data-tema="noturno"] .prova-painel,html[data-tema="noturno"] .prova-gabarito{
+  background:#1C2138;color:#F2EFE6;border-color:#F2EFE6;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .prova-painel .prova-sub,html[data-tema="noturno"] .prova-gab-meta,
+html[data-tema="noturno"] .prova-corr-linha .prova-corr-conteudo,html[data-tema="noturno"] .prova-nota small{color:#A9B2CC}
+html[data-tema="noturno"] .prova-chip{background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+html[data-tema="noturno"] .prova-chip[aria-pressed="true"]{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .prova-aviso{background:#262C47;border-color:#FFC400}
+html[data-tema="noturno"] .prova-btn{background:#262C47;color:#F2EFE6;border-color:#F2EFE6;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .prova-btn-vermelho{background:#E63B2E;color:#fff}
+html[data-tema="noturno"] .prova-btn-verde{background:#159A6C;color:#fff}
+html[data-tema="noturno"] .prova-btn-azul{background:#1649C8;color:#fff}
+html[data-tema="noturno"] .prova-campo input,html[data-tema="noturno"] .prova-campo select{
+  background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+html[data-tema="noturno"] .prova-letra{background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+html[data-tema="noturno"] .prova-letra.certa-marcada{background:#159A6C;color:#fff}
+html[data-tema="noturno"] .prova-letra.errada-marcada{background:#E63B2E;color:#fff}
+html[data-tema="noturno"] .prova-letra.certa-contorno{box-shadow:0 0 0 3px #1C2138,0 0 0 6px #159A6C}
+html[data-tema="noturno"] .prova-card-entrada{border-color:#F2EFE6;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .prova-mapa-barra{background:#262C47;border-color:#F2EFE6}
+html[data-tema="noturno"] .prova-alunos li{border-top-color:rgba(242,239,230,.2)}
+html[data-tema="noturno"] .prova-gab-item{border-top-color:rgba(242,239,230,.2)}
+
+@media(prefers-reduced-motion:reduce){
+  .prova-card-entrada,.prova-chip,.prova-btn,.prova-letra,.prova-mapa-barra i{transition:none}
+}
+
+/* ---------- impressão: só a folha, frente e verso ---------- */
+@media print{
+  body.prova-imprimindo .topbar,body.prova-imprimindo .bottomnav,body.prova-imprimindo .footer,
+  body.prova-imprimindo .prova-nao-imprime{display:none!important}
+  body.prova-imprimindo .wrap{padding:0;max-width:none}
+  body.prova-imprimindo .prova-pagina{border:0;box-shadow:none;border-radius:0;width:100%;
+    height:276mm;overflow:hidden;padding:2mm 1mm;break-inside:avoid;break-after:page;color:#000}
+  body.prova-imprimindo .prova-pagina:last-of-type{break-after:auto}
+  body.prova-imprimindo .prova-questoes{column-count:2}
+  body.prova-imprimindo .prova-pagina.prova-fi .prova-questoes{column-count:1}
+  body.prova-imprimindo .prova-kicker,body.prova-imprimindo .prova-q-area,
+  body.prova-imprimindo .prova-continue,body.prova-imprimindo .prova-rascunho b{color:#444}
+  body.prova-imprimindo .prova-instrucoes{color:#000}
+  @page{size:A4;margin:10mm}
+}
