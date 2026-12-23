@@ -348,3 +348,25 @@ form.busca-viva{overflow:visible!important}
 }
 .projetor-regua{position:relative;height:30px;border:3px solid var(--pq-creme);border-radius:999px;margin:34px auto 6px;max-width:900px;width:100%;background:linear-gradient(90deg,#159A6C 0 36%,#FFC400 36% 57%,#E63B2E 57% 100%)}
 .projetor-regua span{position:absolute;top:-12px;width:10px;height:48px;background:var(--pq-creme);border:3px solid var(--pq-tinta);border-radius:5px;transform:translateX(-50%)}
+
+/* imprimir em um toque: folha do aluno / gabarito (2026-12-23) */
+#folha-aula-print{display:none}
+@media print{
+  body.imprimindo-folha-aula #app,body.imprimindo-folha-aula .bottomnav,
+  body.imprimindo-folha-aula .mais-folha,body.imprimindo-folha-aula .mais-fundo{display:none!important}
+  body.imprimindo-folha-aula #folha-aula-print{display:block!important}
+  .folha-aula{color:#000;font-family:'Inter',Arial,sans-serif;padding:4mm 2mm}
+  .folha-aula-area{font-weight:900;text-transform:uppercase;letter-spacing:1.6px;font-size:12px;color:#444;margin:0 0 10px;border-bottom:2.5px solid #000;padding-bottom:8px}
+  .folha-aula-nome{font-size:14px;margin:0 0 14px}
+  .folha-aula h1{font-size:26px;margin:0 0 12px;line-height:1.15}
+  .folha-aula h2{font-size:17px;margin:16px 0 6px}
+  .folha-aula-corpo{font-size:15.5px;line-height:1.65}
+  .folha-aula-guia{background:#fff;border:2px solid #000;border-radius:10px;padding:10px 14px}
+  .folha-aula-linhas{margin-top:18px}
+  .folha-aula-linhas span{display:block;border-bottom:1.5px solid #999;height:34px}
+}
+@media print{
+  .enem-redacao-linha{height:8.1mm;border-bottom:1px solid #999;position:relative}
+  .enem-redacao-linha span{position:absolute;left:-14px;bottom:1px;font-size:9px;color:#888}
+  .enem-redacao-linhas{margin-left:14px}
+}

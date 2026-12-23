@@ -1,0 +1,106 @@
+/* Semana do professor na home (2026-12-23) — bloco Hoje, convite e
+   página de montar a grade. Identidade da casa: borda 2.5px, sombra
+   dura, Archivo+Inter, cores vivas. Impressão intocada: o bloco da
+   home não imprime (pq-nao-imprime + regra abaixo). */
+.semana-hoje,.semana-convite{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:22px;margin-bottom:26px;color:var(--pq-tinta)}
+.semana-convite{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  background:var(--pq-amarelo)}
+.semana-tag{display:inline-block;background:var(--pq-tinta);color:var(--pq-creme);font-weight:800;
+  font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 12px;margin-bottom:8px}
+.semana-convite h2,.semana-hoje h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  letter-spacing:-.5px;line-height:1.08;margin:0 0 6px;font-size:clamp(22px,4vw,30px);text-transform:uppercase}
+.semana-convite p{margin:0;font-weight:600;max-width:52ch}
+.semana-convite-texto{flex:1 1 260px}
+.semana-convite-acoes{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.semana-dispensar{background:none;border:none;font:inherit;font-weight:700;font-size:14px;
+  color:var(--pq-tinta);cursor:pointer;padding:6px;text-decoration:underline}
+.semana-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.semana-recado{font-size:16.5px;font-weight:600;margin:8px 0 4px;max-width:58ch}
+.semana-lista{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.semana-aula{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--pq-creme);
+  border:var(--pq-borda);border-radius:16px;padding:14px 16px}
+.semana-aula-destaque{background:var(--pq-amarelo);box-shadow:5px 5px 0 var(--pq-tinta)}
+.semana-aula-foi{opacity:.55}
+.semana-hora{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:74px}
+.semana-hora b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:24px;line-height:1}
+.semana-selo{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  border:var(--pq-borda);border-radius:999px;padding:2px 9px;background:var(--pq-branco);color:var(--pq-tinta)}
+.semana-selo-agora{background:var(--pq-vermelho);color:#fff}
+.semana-selo-proxima{background:var(--pq-verde);color:#fff}
+.semana-aula-texto{flex:1 1 160px}
+.semana-aula-texto h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;margin:0;font-size:20px}
+.semana-aula-texto p{margin:2px 0 0;font-weight:700;color:#5A6484}
+.semana-aula-acoes{display:flex;gap:8px;flex-wrap:wrap}
+.semana-faixa{display:flex;gap:8px;margin-top:16px}
+.semana-dia{flex:1;text-align:center;border:var(--pq-borda);border-radius:12px;padding:7px 2px;
+  background:var(--pq-branco);display:flex;flex-direction:column;gap:1px}
+.semana-dia b{font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.semana-dia small{font-size:10px;line-height:1.2;color:var(--pq-vermelho)}
+.semana-dia-hoje{background:var(--pq-tinta);color:var(--pq-creme)}
+.semana-dia-hoje small{color:var(--pq-amarelo)}
+
+/* página #/semana */
+.semana-nova{margin-bottom:24px}
+.semana-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:18px}
+.semana-turma{background:var(--pq-branco);border:var(--pq-borda);border-radius:20px;
+  box-shadow:var(--pq-sombra);padding:18px;color:var(--pq-tinta);border-top:12px solid var(--pq-azul)}
+.semana-turma-vermelho{border-top-color:var(--pq-vermelho)}
+.semana-turma-amarelo{border-top-color:var(--pq-amarelo)}
+.semana-turma-verde{border-top-color:var(--pq-verde)}
+.semana-turma-rosa{border-top-color:var(--pq-rosa)}
+.semana-turma-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.semana-turma-cab h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;margin:0;font-size:21px}
+.semana-turma-cab p{margin:2px 0 0;font-weight:700;color:#5A6484;font-size:14px}
+.semana-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.semana-chip{display:inline-flex;align-items:center;gap:6px;background:var(--pq-creme);
+  border:var(--pq-borda);border-radius:999px;padding:5px 6px 5px 13px;font-weight:800;font-size:14.5px}
+.semana-chip button{border:none;background:var(--pq-tinta);color:var(--pq-creme);border-radius:50%;
+  width:24px;height:24px;font-size:12px;cursor:pointer;line-height:1}
+.semana-sem-horario{font-weight:600;color:#5A6484;margin:14px 0}
+.semana-add{display:flex;flex-direction:column;gap:12px;border-top:2px dashed #C9CFE0;padding-top:14px}
+.semana-dias{display:flex;gap:6px}
+.semana-dia-btn{flex:1;font:inherit;font-weight:800;font-size:14px;text-transform:uppercase;
+  background:var(--pq-branco);color:var(--pq-tinta);border:var(--pq-borda);border-radius:11px;
+  padding:11px 2px;cursor:pointer;box-shadow:3px 3px 0 var(--pq-tinta)}
+.semana-dia-btn[aria-pressed="true"]{background:var(--pq-amarelo)}
+.semana-hora-label{font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px}
+.semana-hora-label input{font:inherit;font-weight:800;font-size:17px;border:var(--pq-borda);
+  border-radius:11px;padding:9px 12px;background:var(--pq-branco);color:var(--pq-tinta)}
+.semana-add .pq-btn{align-self:flex-start}
+.semana-pronto{font-weight:700;font-size:16px}
+
+@media(max-width:560px){
+  .semana-hoje,.semana-convite{padding:18px}
+  .semana-aula{gap:10px}
+  .semana-aula-acoes{width:100%}
+  .semana-aula-acoes .pq-btn{flex:1}
+  .semana-convite-acoes{width:100%}
+}
+
+/* noturno: superfícies viram noite, cores vivas continuam */
+@media screen{
+html[data-tema="noturno"] .semana-hoje{background:#1C2138;color:var(--ink)}
+html[data-tema="noturno"] .semana-convite{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .semana-convite .semana-tag{background:#17203A;color:#FFF6E9}
+html[data-tema="noturno"] .semana-aula{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .semana-aula-destaque{background:var(--pq-amarelo);color:#17203A;
+  box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .semana-aula-texto p{color:var(--muted)}
+html[data-tema="noturno"] .semana-aula-destaque .semana-aula-texto p{color:#3D4666}
+html[data-tema="noturno"] .semana-dia{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .semana-dia-hoje{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .semana-dia-hoje small{color:#17203A}
+html[data-tema="noturno"] .semana-turma{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .semana-turma-cab p,html[data-tema="noturno"] .semana-sem-horario{color:var(--muted)}
+html[data-tema="noturno"] .semana-chip{background:#141936;color:var(--ink)}
+html[data-tema="noturno"] .semana-dia-btn{background:#141936;color:var(--ink);
+  box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .semana-dia-btn[aria-pressed="true"]{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .semana-hora-label input{background:#141936;color:var(--ink)}
+html[data-tema="noturno"] .semana-add{border-top-color:#323B63}
+}
+
+@media print{
+  .semana-hoje,.semana-convite{display:none!important}
+}
