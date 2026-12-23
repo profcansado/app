@@ -1,6 +1,8 @@
 // App Professor Cansado — Semana do professor na home (2026-12-23).
 // A grade vive nas turmas que já existem ("pq-turmas", Minhas Turmas):
-// cada turma ganha `horarios: [{dia:1..6, hora:"07:30"}]` (1=segunda).
+// cada turma ganha `horarios: [{dia:1..6, turno, periodo}]` (1=segunda);
+// `hora` só existe se o professor informar o início do turno — nenhum
+// horário de relógio é chutado (escola começa 7:30, 7:45, 8:00...).
 // Sem grade, a home mostra só um convite leve; com grade, o bloco
 // "Hoje" abre a home: aulas do dia em ordem, agora/próxima em destaque,
 // cada uma ligando para as aulas prontas da matéria/ano e para a folha
@@ -11,6 +13,7 @@
 
   const LS_TURMAS = "pq-turmas";
   const LS_CONVITE = "pq-semana-convite-dispensado";
+  const LS_HORARIO = "pq-horario-semanal";
   const DURACAO_MIN = 50; // aula padrão: "agora" vale por 50 min do início
   const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   const DIAS_CURTO = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -53,8 +56,10 @@
   // ---------- grade (lógica pura, testável) ----------
   function horariosValidos(turma) {
     return (Array.isArray(turma && turma.horarios) ? turma.horarios : [])
-      .filter(h => h && h.dia >= 1 && h.dia <= 6 && /^\d{2}:\d{2}$/.test(h.hora || ""));
+      .filter(h => h && h.dia >= 1 && h.dia <= 6 &&
+        (/^\d{2}:\d{2}$/.test(h.hora || "") || (h.turno && h.periodo >= 1)));
   }
+  const ORDEM_TURNO = { manha: 0, tarde: 1, noite: 2 };
   function turmas() { return lsGet(LS_TURMAS).filter(t => t && t.id && t.nome); }
   function temGrade(lista) {
     return (lista || turmas()).some(t => horariosValidos(t).length);
@@ -63,8 +68,11 @@
   function aulasDaSemana(lista) {
     const saida = [];
     (lista || []).forEach(t => horariosValidos(t).forEach(h =>
-      saida.push({ turma: t, dia: h.dia, hora: h.hora })));
-    return saida.sort((a, b) => a.dia - b.dia || a.hora.localeCompare(b.hora));
+      saida.push({ turma: t, dia: h.dia, hora: h.hora || null, turno: h.turno || null, periodo: h.periodo || null })));
+    return saida.sort((a, b) => a.dia - b.dia ||
+      (ORDEM_TURNO[a.turno] ?? 3) - (ORDEM_TURNO[b.turno] ?? 3) ||
+      (a.periodo || 99) - (b.periodo || 99) ||
+      String(a.hora || "99:99").localeCompare(String(b.hora || "99:99")));
   }
   function aulasDoDia(lista, dia) {
     return aulasDaSemana(lista).filter(a => a.dia === dia);
@@ -73,10 +81,12 @@
     const p = String(hora).split(":");
     return Number(p[0]) * 60 + Number(p[1]);
   }
-  // Estado de cada aula de hoje em relação ao relógio: agora | proxima | foi | depois
+  // Estado de cada aula de hoje em relação ao relógio: agora | proxima |
+  // foi | depois. Sem hora informada não se finge relógio: estado "dia".
   function marcarHoje(aulas, agoraMin) {
     let proximaMarcada = false;
     return aulas.map(a => {
+      if (!a.hora) return Object.assign({}, a, { estado: "dia" });
       const ini = minutos(a.hora);
       let estado;
       if (agoraMin >= ini && agoraMin < ini + DURACAO_MIN) estado = "agora";
@@ -94,7 +104,7 @@
       const d = (dia + salto) % 7;
       if (d === 0) continue; // domingo não tem aula na grade
       const doDia = todas.filter(a => a.dia === d &&
-        (salto > 0 || minutos(a.hora) + DURACAO_MIN > agoraMin));
+        (salto > 0 || !a.hora || minutos(a.hora) + DURACAO_MIN > agoraMin));
       if (doDia.length) return Object.assign({}, doDia[0], { daquiDias: salto });
     }
     return null;
@@ -129,6 +139,101 @@
     return links;
   }
 
+
+  // ---------- horário semanal (turnos × 5 horários de 50 min) ----------
+  // A escola real: manhã/tarde/noite, geralmente 5 horários de 50 min
+  // por turno, segunda a sexta. A config vive em LS_HORARIO; as aulas
+  // continuam em turma.horarios {dia,hora,turno,periodo} — a home lê
+  // do mesmo lugar de sempre, na ordem real dos horários.
+  // Sem horário de relógio estabelecido: início vazio e intervalo sem
+  // duração. O professor informa o início do turno dele se quiser.
+  // Padrão (Igor 23/12): três horários antes do recreio — intervalo
+  // após o 3º; "Ajustar o turno" muda para escolas diferentes.
+  const TURNOS_PADRAO = [
+    { id: "manha", nome: "Manhã", inicio: "", aulas: 5, duracao: 50, intervaloApos: 3, intervaloMin: null, ativo: true },
+    { id: "tarde", nome: "Tarde", inicio: "", aulas: 5, duracao: 50, intervaloApos: 3, intervaloMin: null, ativo: false },
+    { id: "noite", nome: "Noite", inicio: "", aulas: 5, duracao: 50, intervaloApos: 3, intervaloMin: null, ativo: false }
+  ];
+  function fmtHora(min) {
+    const h = Math.floor(min / 60) % 24, m = min % 60;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  }
+  function turnoValido(t, padrao) {
+    t = t && typeof t === "object" ? t : {};
+    const aulas = Math.min(8, Math.max(1, Number(t.aulas) || padrao.aulas));
+    return {
+      id: padrao.id, nome: padrao.nome,
+      inicio: /^\d{2}:\d{2}$/.test(t.inicio || "") ? t.inicio : "",
+      aulas,
+      duracao: [40, 45, 50, 60].includes(Number(t.duracao)) ? Number(t.duracao) : 50,
+      intervaloApos: Math.min(aulas, Math.max(0, t.intervaloApos == null ? padrao.intervaloApos : Number(t.intervaloApos) || 0)),
+      intervaloMin: t.intervaloMin == null || t.intervaloMin === "" || !(Number(t.intervaloMin) > 0)
+        ? null : Math.min(60, Number(t.intervaloMin)),
+      ativo: t.ativo == null ? padrao.ativo : !!t.ativo
+    };
+  }
+  function configHorario() {
+    let salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem(LS_HORARIO) || "null"); } catch (e) {}
+    const lista = salvo && Array.isArray(salvo.turnos) ? salvo.turnos : [];
+    return { turnos: TURNOS_PADRAO.map(p => turnoValido(lista.find(t => t && t.id === p.id), p)) };
+  }
+  function salvarConfig(cfg) { lsSet(LS_HORARIO, cfg); }
+  // Estrutura do turno: [{periodo:1, inicio, fim}, ...]. inicio/fim só
+  // existem se o professor informou o início do turno; depois do
+  // intervalo, só se ele informou também a duração do intervalo.
+  function horariosDoTurno(turno) {
+    const saida = [];
+    let t = turno.inicio ? minutos(turno.inicio) : null;
+    for (let i = 1; i <= turno.aulas; i++) {
+      saida.push({ periodo: i,
+        inicio: t == null ? null : fmtHora(t),
+        fim: t == null ? null : fmtHora(t + turno.duracao) });
+      if (t != null) {
+        t += turno.duracao;
+        if (i === turno.intervaloApos) t = turno.intervaloMin == null ? null : t + turno.intervaloMin;
+      }
+    }
+    return saida;
+  }
+  // Recalcula a `hora` das casas de um turno a partir da config atual
+  // (início informado, apagado ou trocado pelo professor).
+  function sincronizarHoras(lista, cfg) {
+    (lista || []).forEach(turma => {
+      turma.horarios = horariosValidos(turma).map(h => {
+        if (!h.turno || !h.periodo) return h;
+        const turno = cfg.turnos.find(x => x.id === h.turno);
+        const casa = turno && horariosDoTurno(turno).find(x => x.periodo === h.periodo);
+        const novo = Object.assign({}, h);
+        if (casa && casa.inicio) novo.hora = casa.inicio; else delete novo.hora;
+        return novo;
+      });
+    });
+    return lista;
+  }
+  // Quem ocupa a casa (turno, dia, período) — célula do editor.
+  function ocupante(lista, dia, turnoId, periodo) {
+    return (lista || []).find(t => horariosValidos(t).some(h =>
+      h.dia === dia && h.turno === turnoId && h.periodo === periodo)) || null;
+  }
+  // Preenche/limpa uma célula: turmaId null limpa; outra turma no mesmo
+  // horário sai da célula (o professor trocou a aula daquele horário).
+  function definirCelula(lista, dia, turnoId, periodo, turmaId, hora) {
+    (lista || []).forEach(t => {
+      t.horarios = horariosValidos(t).filter(h =>
+        !(h.dia === dia && h.turno === turnoId && h.periodo === periodo));
+    });
+    if (turmaId) {
+      const turma = lista.find(t => t.id === turmaId);
+      if (turma) {
+        const casa = { dia, turno: turnoId, periodo };
+        if (hora) casa.hora = hora;
+        turma.horarios.push(casa);
+      }
+    }
+    return lista;
+  }
+
   // ---------- bloco da home ----------
   function conviteHTML() {
     let dispensado = false;
@@ -152,7 +257,7 @@
       : aula.estado === "proxima" ? `<span class="semana-selo semana-selo-proxima">Próxima</span>`
       : aula.estado === "foi" ? `<span class="semana-selo semana-selo-foi">Já foi</span>` : "";
     return `<article class="semana-aula${destaque ? " semana-aula-destaque" : ""}${aula.estado === "foi" ? " semana-aula-foi" : ""}">
-      <div class="semana-hora"><b>${esc(aula.hora)}</b>${selo}</div>
+      <div class="semana-hora"><b>${aula.periodo ? aula.periodo + "º" : esc(aula.hora || "")}</b>${aula.periodo ? `<small class="semana-periodo">horário${aula.hora ? " · " + esc(aula.hora) : ""}</small>` : ""}${selo}</div>
       <div class="semana-aula-texto">
         <h3>${esc(t.nome)}</h3>
         <p>${esc([t.materia, t.ano].filter(Boolean).join(" · ") || ETAPA[t.etapa] || "")}</p>
@@ -183,15 +288,16 @@
     let corpo;
     if (dia === 0) {
       corpo = `<p class="semana-recado"><b>Domingo não é dia de planejar aula.</b>
-        ${prox ? `A semana começa ${rotuloQuando(prox)} com <b>${esc(prox.turma.nome)}</b> às ${esc(prox.hora)} — e a aula já está pronta aqui quando você voltar.` : ""}</p>`;
+        ${prox ? `A semana começa ${rotuloQuando(prox)} com <b>${esc(prox.turma.nome)}</b>${prox.periodo ? ", no " + prox.periodo + "º horário" : ""} — e a aula já está pronta aqui quando você voltar.` : ""}</p>`;
     } else if (!hoje.length) {
       corpo = `<p class="semana-recado">Hoje não tem aula na sua grade. 🎉
-        ${prox ? `A próxima é ${rotuloQuando(prox)}, <b>${esc(prox.turma.nome)}</b> às ${esc(prox.hora)}.` : ""}</p>`;
+        ${prox ? `A próxima é ${rotuloQuando(prox)}, <b>${esc(prox.turma.nome)}</b>${prox.periodo ? ", no " + prox.periodo + "º horário" : ""}.` : ""}</p>`;
     } else {
-      const destaque = hoje.find(a => a.estado === "agora") || hoje.find(a => a.estado === "proxima");
+      const destaque = hoje.find(a => a.estado === "agora") || hoje.find(a => a.estado === "proxima") ||
+        hoje.find(a => a.estado === "dia");
       corpo = `<div class="semana-lista">${hoje.map(a =>
         linhaAula(a, volumes, destaque && a === destaque)).join("")}</div>
-        ${!destaque && prox ? `<p class="semana-recado">As aulas de hoje já foram. A próxima é ${rotuloQuando(prox)}, <b>${esc(prox.turma.nome)}</b> às ${esc(prox.hora)}.</p>` : ""}`;
+        ${!destaque && prox ? `<p class="semana-recado">As aulas de hoje já foram. A próxima é ${rotuloQuando(prox)}, <b>${esc(prox.turma.nome)}</b>${prox.periodo ? ", no " + prox.periodo + "º horário" : ""}.</p>` : ""}`;
     }
     return `<section class="semana-hoje pq-nao-imprime" aria-label="Sua semana">
       <div class="semana-cab">
@@ -202,8 +308,27 @@
         <a class="pq-btn pq-btn-sm" href="#/semana">Editar grade</a>
       </div>
       ${corpo}
+      ${faixaHorarioHoje(lista, dia)}
       ${faixaSemana(lista, dia)}
     </section>`;
+  }
+
+  // O horário do dia de relance na home: períodos em ordem, turma em
+  // cada casa, casa de agora destacada. Tocar leva ao editor.
+  function faixaHorarioHoje(lista, dia) {
+    if (dia < 1 || dia > 5) return "";
+    const cfg = configHorario();
+    const blocos = cfg.turnos.filter(t => t.ativo).map(turno => {
+      const casas = horariosDoTurno(turno).map(h => {
+        const t = ocupante(lista, dia, turno.id, h.periodo);
+        return `<a class="horario-hoje-casa${t ? " horario-celula-" + corDaTurma(lista, t) : " horario-hoje-livre"}"
+          href="#/semana" aria-label="${h.periodo}º horário${h.inicio ? ", " + h.inicio : ""}: ${t ? esc(t.nome) : "livre"}">
+          <small>${h.periodo}º${h.inicio ? " · " + h.inicio : ""}</small><b>${t ? esc(t.nome) : "livre"}</b></a>`;
+      }).join("");
+      return `<div class="horario-hoje-turno"><span class="horario-hoje-nome">${turno.nome}</span>
+        <div class="horario-hoje-casas">${casas}</div></div>`;
+    }).join("");
+    return blocos ? `<div class="horario-hoje" aria-label="Seu horário de hoje">${blocos}</div>` : "";
   }
   function bindHome() {
     const b = document.getElementById("semana-dispensar");
@@ -219,12 +344,13 @@
   let diaEscolhido = {}; // turmaId -> dia selecionado no formulário de horário
   function chipsHorarios(turma) {
     const hs = horariosValidos(turma).slice()
-      .sort((a, b) => a.dia - b.dia || a.hora.localeCompare(b.hora));
+      .sort((a, b) => a.dia - b.dia || (a.periodo || 99) - (b.periodo || 99) ||
+        String(a.hora || "").localeCompare(String(b.hora || "")));
     if (!hs.length) return `<p class="semana-sem-horario">Sem horário ainda — toque nos dias e no horário aqui embaixo.</p>`;
     return `<div class="semana-chips">${hs.map(h =>
-      `<span class="semana-chip"><b>${DIAS_CURTO[h.dia]}</b> ${esc(h.hora)}
-        <button type="button" data-semana-tirar="${esc(turma.id)}|${h.dia}|${esc(h.hora)}"
-          aria-label="Tirar ${DIAS[h.dia]} às ${esc(h.hora)} de ${esc(turma.nome)}">✕</button></span>`).join("")}</div>`;
+      `<span class="semana-chip"><b>${DIAS_CURTO[h.dia]}</b> ${h.periodo ? h.periodo + "º horário" : esc(h.hora)}${h.periodo && h.hora ? " · " + esc(h.hora) : ""}
+        <button type="button" data-semana-tirar="${esc(turma.id)}|${h.dia}|${esc(h.hora || "")}|${esc(h.turno || "")}|${h.periodo || ""}"
+          aria-label="Tirar ${DIAS[h.dia]}${h.periodo ? ", " + h.periodo + "º horário" : " às " + esc(h.hora)} de ${esc(turma.nome)}">✕</button></span>`).join("")}</div>`;
   }
   function cardTurmaGrade(turma, i) {
     const dia = diaEscolhido[turma.id] || 1;
@@ -242,18 +368,123 @@
               aria-pressed="${d === dia}">${DIAS_CURTO[d]}</button>`).join("")}
         </div>
         <label class="semana-hora-label">Horário
-          <input type="time" name="hora" required value="07:30" aria-label="Horário da aula de ${esc(turma.nome)}">
+          <input type="time" name="hora" required aria-label="Horário da aula de ${esc(turma.nome)}">
         </label>
         <button type="submit" class="pq-btn pq-btn-vermelho">Adicionar</button>
       </form>
     </article>`;
   }
+
+  // ---------- editor do horário semanal ----------
+  let turnoAberto = null;   // id do turno na aba aberta
+  let celulaAberta = null;  // {turno, dia, hora, periodo} esperando escolha
+  function corDaTurma(lista, turma) {
+    const i = lista.findIndex(t => t.id === turma.id);
+    return CORES[(i < 0 ? 0 : i) % CORES.length];
+  }
+  function gradeTurnoHTML(cfg, turno, lista) {
+    const horarios = horariosDoTurno(turno);
+    const cab = `<div class="grade-canto" aria-hidden="true"></div>` + [1,2,3,4,5].map(d =>
+      `<div class="grade-dia" aria-hidden="true">${DIAS_CURTO[d]}</div>`).join("");
+    const linhas = horarios.map(h => {
+      const celulas = [1,2,3,4,5].map(d => {
+        const atraso = ((h.periodo - 1) * 5 + (d - 1)) * 18;
+        const t = ocupante(lista, d, turno.id, h.periodo);
+        const aberta = celulaAberta && celulaAberta.turno === turno.id &&
+          celulaAberta.dia === d && celulaAberta.periodo === h.periodo;
+        return `<button type="button" class="grade-casa${t ? " grade-casa-" + corDaTurma(lista, t) : " grade-casa-vazia"}${aberta ? " grade-casa-aberta" : ""}"
+          style="animation-delay:${atraso}ms"
+          data-horario-celula="${turno.id}|${d}|${h.periodo}"
+          aria-label="${DIAS[d]}, ${h.periodo}º horário${h.inicio ? ", " + h.inicio : ""}: ${t ? esc(t.nome) : "livre — toque para preencher"}">
+          ${t ? `<b>${esc(t.nome)}</b><small>${esc(t.materia || "")}</small>` : `<span class="grade-mais" aria-hidden="true">+</span>`}
+        </button>`;
+      }).join("");
+      const intervalo = h.periodo === turno.intervaloApos
+        ? `<div class="grade-intervalo" aria-hidden="true"><span>intervalo</span></div>` : "";
+      return `<div class="grade-periodo"><b>${h.periodo}º</b>${h.inicio ? `<small>${h.inicio}</small>` : ""}</div>${celulas}${intervalo}`;
+    }).join("");
+    return `<div class="grade" role="group" aria-label="Horário semanal da ${esc(turno.nome.toLowerCase())}: toque numa casa para escolher a turma">${cab}${linhas}</div>`;
+  }
+  function seletorCelulaHTML(lista) {
+    if (!celulaAberta) return "";
+    const atual = ocupante(lista, celulaAberta.dia, celulaAberta.turno, celulaAberta.periodo);
+    return `<div class="horario-seletor" role="group" aria-label="Escolher turma">
+      <p><b>${DIAS[celulaAberta.dia]}, ${celulaAberta.periodo}º horário</b>
+      ${atual ? `— hoje é <b>${esc(atual.nome)}</b>. Trocar por:` : "— qual turma entra aqui?"}</p>
+      <div class="horario-seletor-opcoes">
+        ${lista.map(t => `<button type="button" class="horario-opcao horario-celula-${corDaTurma(lista, t)}"
+          data-horario-escolher="${esc(t.id)}"><b>${esc(t.nome)}</b><small>${esc([t.materia, t.ano].filter(Boolean).join(" · "))}</small></button>`).join("")}
+        ${atual ? `<button type="button" class="horario-opcao horario-opcao-limpar" data-horario-escolher="">Deixar livre</button>` : ""}
+        <button type="button" class="horario-opcao horario-opcao-fechar" data-horario-fechar>Fechar</button>
+      </div>
+      ${lista.length ? "" : `<p class="semana-sem-horario">Cadastre a primeira turma aqui embaixo e volte para preencher.</p>`}
+    </div>`;
+  }
+  function configTurnoHTML(turno) {
+    const op = (v, rotulo, sel) => `<option value="${v}"${sel ? " selected" : ""}>${rotulo}</option>`;
+    return `<form class="horario-config" data-horario-config="${turno.id}">
+      <label>Começa às <span class="horario-opcional">(se quiser)</span>
+        <input type="time" name="inicio" value="${turno.inicio}" aria-label="Início do turno da ${esc(turno.nome.toLowerCase())}, opcional"></label>
+      <label>Horários <select name="aulas" aria-label="Quantidade de horários">${[4,5,6,7].map(n =>
+        op(n, n, n === turno.aulas)).join("")}</select></label>
+      <label>Aula de <select name="duracao" aria-label="Duração de cada aula">${[45,50,60].map(n =>
+        op(n, n + " min", n === turno.duracao)).join("")}</select></label>
+      <label>Intervalo <select name="intervaloApos" aria-label="Intervalo depois de qual horário">
+        ${op(0, "sem", turno.intervaloApos === 0)}${[1,2,3,4,5].map(n =>
+          op(n, "após o " + n + "º", n === turno.intervaloApos)).join("")}</select></label>
+      <label>de <span class="horario-opcional">(se quiser)</span>
+        <input type="number" name="intervaloMin" min="1" max="60" inputmode="numeric"
+          value="${turno.intervaloMin == null ? "" : turno.intervaloMin}" placeholder="min"
+          aria-label="Duração do intervalo em minutos, opcional"></label>
+      <p class="horario-config-nota">Cada escola começa num horário. Sem informar, vale só 1º, 2º, 3º, intervalo, 4º, 5º</p>
+    </form>`;
+  }
+  function editorHorarioHTML(lista) {
+    const cfg = configHorario();
+    if (!turnoAberto || !cfg.turnos.find(t => t.id === turnoAberto && t.ativo))
+      turnoAberto = (cfg.turnos.find(t => t.ativo) || cfg.turnos[0]).id;
+    const turno = cfg.turnos.find(t => t.id === turnoAberto);
+    const abas = cfg.turnos.map(t => t.ativo
+      ? `<button type="button" class="horario-aba" data-horario-aba="${t.id}" aria-pressed="${t.id === turnoAberto}">${t.nome}</button>`
+      : `<button type="button" class="horario-aba horario-aba-inativa" data-horario-ligar="${t.id}"
+          aria-label="Adicionar turno da ${t.nome.toLowerCase()}">+ ${t.nome}</button>`).join("");
+    return `<section class="card horario-editor" aria-label="Horário semanal">
+      <div class="horario-editor-cab">
+        <div><h2 class="horario-editor-titulo">Turno da ${esc(turno.nome.toLowerCase())}</h2>
+        <p class="horario-editor-sub">Toque numa casa e escolha a turma.</p></div>
+        <button type="button" class="horario-imprimir" id="horario-imprimir">Imprimir</button>
+      </div>
+      <div class="horario-abas" role="group" aria-label="Turnos">${abas}</div>
+      <details class="horario-ajuste"><summary>Ajustar o turno (início, intervalo…)</summary>
+      ${configTurnoHTML(turno)}</details>
+      ${gradeTurnoHTML(cfg, turno, lista)}
+      ${seletorCelulaHTML(lista)}
+    </section>
+    ${horarioImprimivelHTML(cfg, lista)}`;
+  }
+  // Folha neutra do horário: só título e grade, sem marca do app.
+  function horarioImprimivelHTML(cfg, lista) {
+    const blocos = cfg.turnos.filter(t => t.ativo).map(turno => {
+      const linhas = horariosDoTurno(turno).map(h => `<tr>
+        <th scope="row">${h.periodo}º${h.inicio ? `<br><small>${h.inicio}${h.fim ? "–" + h.fim : ""}</small>` : ""}</th>
+        ${[1,2,3,4,5].map(d => { const t = ocupante(lista, d, turno.id, h.periodo);
+          return `<td>${t ? `<b>${esc(t.nome)}</b><br><small>${esc(t.materia || "")}</small>` : ""}</td>`; }).join("")}
+      </tr>${h.periodo === turno.intervaloApos
+        ? `<tr class="horario-imp-intervalo"><td colspan="6">intervalo</td></tr>` : ""}`).join("");
+      return `<h2>${esc(turno.nome)}</h2>
+        <table><thead><tr><th>Horário</th>${[1,2,3,4,5].map(d =>
+          `<th>${DIAS[d]}</th>`).join("")}</tr></thead><tbody>${linhas}</tbody></table>`;
+    }).join("");
+    return `<section class="horario-imprime" aria-hidden="true"><h1>Horário semanal</h1>${blocos}</section>`;
+  }
+
   function view() {
     const lista = turmas();
     return `<div class="pq semana-pagina">
-      <div class="pq-cab"><h1>Sua semana</h1>
-      <p>Monte a grade uma vez: suas turmas, os dias e os horários. A home passa a abrir com a aula de hoje pronta — e domingo continua sendo domingo. Tudo fica salvo neste aparelho.</p></div>
-      <form id="semana-form-turma" class="card semana-nova">
+      <div class="pq-cab pq-nao-imprime"><h1>Meu horário</h1>
+      <p>Sua grade da semana, do jeito da escola. Fica salvo neste aparelho.</p></div>
+      <div class="pq-nao-imprime">${editorHorarioHTML(lista)}</div>
+      <form id="semana-form-turma" class="card semana-nova pq-nao-imprime">
         <p class="pq-rotulo">Nova turma na grade</p>
         <div class="pq-form-linha">
           <label for="semana-nome">Nome da turma
@@ -276,14 +507,14 @@
         </div>
       </form>
       ${lista.length
-        ? `<h2 class="section-title">Dias e horários</h2>
-           <p class="section-sub">Toque no dia, confira o horário e adicione. Repita para cada aula da turma na semana.</p>
+        ? `<div class="pq-nao-imprime"><h2 class="section-title">Aulas fora do horário padrão</h2>
+           <p class="section-sub">Aula em sábado ou em horário quebrado? Adicione direto na turma, aqui embaixo.</p>
            <div class="semana-grade">${lista.map(cardTurmaGrade).join("")}</div>
            <p class="semana-pronto">${temGrade(lista)
-             ? `Grade montada ✓ — <a href="#/">volte à home</a> e veja o seu dia.`
-             : "Falta só colocar os horários das turmas aqui em cima."}</p>`
-        : `<div class="pq-vazio"><b>Nenhuma turma ainda.</b><br>
-           Adicione a primeira aqui em cima — nome, matéria e ano. Depois é só tocar nos dias e horários dela.</div>`}
+             ? `Grade montada ✓`
+             : "Toque nas casas do horário aqui em cima para preencher sua semana."}</p></div>`
+        : `<div class="pq-vazio pq-nao-imprime"><b>Nenhuma turma ainda.</b><br>
+           Adicione a primeira aqui em cima — nome, matéria e ano. Depois é só tocar nas casas do horário para colocar cada turma no seu lugar.</div>`}
     </div>`;
   }
   function rerender() {
@@ -349,13 +580,69 @@
       toast(DIAS[dia] + " às " + hora + " entrou na grade de " + turma.nome + ". ✓");
       rerender();
     }));
+
+    // editor do horário semanal
+    document.querySelectorAll("[data-horario-aba]").forEach(b => b.addEventListener("click", () => {
+      turnoAberto = b.getAttribute("data-horario-aba"); celulaAberta = null; rerender();
+    }));
+    document.querySelectorAll("[data-horario-ligar]").forEach(b => b.addEventListener("click", () => {
+      const cfg = configHorario();
+      const t = cfg.turnos.find(x => x.id === b.getAttribute("data-horario-ligar"));
+      if (t) { t.ativo = true; salvarConfig(cfg); turnoAberto = t.id; celulaAberta = null;
+        toast("Turno da " + t.nome.toLowerCase() + " ligado. Monte o horário dele. ✓"); rerender(); }
+    }));
+    document.querySelectorAll("[data-horario-config]").forEach(f => f.addEventListener("change", () => {
+      const cfg = configHorario();
+      const t = cfg.turnos.find(x => x.id === f.getAttribute("data-horario-config"));
+      if (!t) return;
+      const fd = new FormData(f);
+      Object.assign(t, turnoValido({
+        inicio: fd.get("inicio"), aulas: fd.get("aulas"), duracao: fd.get("duracao"),
+        intervaloApos: fd.get("intervaloApos"), intervaloMin: fd.get("intervaloMin"), ativo: true
+      }, TURNOS_PADRAO.find(p => p.id === t.id)));
+      salvarConfig(cfg);
+      salvarTurmas(sincronizarHoras(turmas(), cfg));
+      celulaAberta = null; rerender();
+    }));
+    document.querySelectorAll("[data-horario-celula]").forEach(b => b.addEventListener("click", () => {
+      const [turno, dia, periodo] = b.getAttribute("data-horario-celula").split("|");
+      celulaAberta = { turno, dia: Number(dia), periodo: Number(periodo) };
+      rerender();
+      const sel = document.querySelector(".horario-seletor");
+      if (sel) sel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }));
+    document.querySelectorAll("[data-horario-escolher]").forEach(b => b.addEventListener("click", () => {
+      if (!celulaAberta) return;
+      const turmaId = b.getAttribute("data-horario-escolher") || null;
+      const cfg = configHorario();
+      const turno = cfg.turnos.find(x => x.id === celulaAberta.turno);
+      const casa = turno && horariosDoTurno(turno).find(x => x.periodo === celulaAberta.periodo);
+      const lista = definirCelula(turmas(), celulaAberta.dia, celulaAberta.turno,
+        celulaAberta.periodo, turmaId, casa && casa.inicio);
+      salvarTurmas(lista);
+      const turma = turmaId && lista.find(t => t.id === turmaId);
+      toast(turma
+        ? turma.nome + " entrou " + DIAS[celulaAberta.dia] + ", " + celulaAberta.periodo + "º horário. ✓"
+        : "Casa liberada. ✓");
+      celulaAberta = null; rerender();
+    }));
+    const fechar = document.querySelector("[data-horario-fechar]");
+    if (fechar) fechar.addEventListener("click", () => { celulaAberta = null; rerender(); });
+    const imprimir = document.getElementById("horario-imprimir");
+    if (imprimir) imprimir.addEventListener("click", () => {
+      const antes = document.title;
+      document.title = "Horário semanal";
+      window.addEventListener("afterprint", () => { document.title = antes; }, { once: true });
+      window.print();
+    });
     document.querySelectorAll("[data-semana-tirar]").forEach(b => b.addEventListener("click", () => {
-      const [id, dia, hora] = b.getAttribute("data-semana-tirar").split("|");
+      const [id, dia, hora, turnoId, periodo] = b.getAttribute("data-semana-tirar").split("|");
       const lista = turmas();
       const turma = lista.find(t => t.id === id);
       if (!turma) return;
       turma.horarios = horariosValidos(turma)
-        .filter(h => !(h.dia === Number(dia) && h.hora === hora));
+        .filter(h => !(h.dia === Number(dia) &&
+          (periodo ? h.turno === turnoId && h.periodo === Number(periodo) : h.hora === hora)));
       salvarTurmas(lista);
       rerender();
     }));
@@ -366,6 +653,8 @@
   // Lógica pura exposta para os testes (tools/test-semana.js).
   window.PackSemana._test = {
     horariosValidos, temGrade, aulasDaSemana, aulasDoDia, marcarHoje,
-    proximaAula, rotuloQuando, volumeDaTurma, linksDaTurma, homeHTML
+    proximaAula, rotuloQuando, volumeDaTurma, linksDaTurma, homeHTML,
+    configHorario, horariosDoTurno, ocupante, definirCelula, turnoValido, TURNOS_PADRAO,
+    sincronizarHoras, gradeTurnoHTML
   };
 })();
