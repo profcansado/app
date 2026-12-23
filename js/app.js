@@ -230,7 +230,7 @@
       <a href="#/ferramentas" class="${on("ferramentas") || on("dinamicas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
       <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas","imprimiveis","plano-bimestre"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas","semana","imprimiveis","plano-bimestre"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
     </nav>
     <div class="mais-fundo" id="mais-fundo" hidden></div>
     <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
@@ -247,8 +247,10 @@
         <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
         <a class="mais-item m-rosa" href="#/gestao">${NAV_ICONS.home}<b>Gestão de Turma</b><small>Roteiros do que dizer e fazer</small></a>
         <a class="mais-item m-amarelo" href="#/turmas">${NAV_ICONS.biblioteca}<b>Minhas Turmas</b><small>Turmas, coleções e exportar</small></a>
+        <a class="mais-item m-verde" href="#/semana">${NAV_ICONS.dinamicas}<b>Sua Semana</b><small>Grade de turmas e horários na home</small></a>
         <a class="mais-item m-creme" href="#/extras">${NAV_ICONS.extras}<b>Materiais extras</b><small>PDFs e cadernos do Pack</small></a>
         <a class="mais-item m-creme" href="https://profcansado.github.io/blog/" target="_blank" rel="noopener">${NAV_ICONS.blog}<b>Blog ↗</b><small>Dinâmicas e notícias da educação</small></a>
+        ${window.IndicarPC ? IndicarPC.botaoHTML("mais") : ""}
         <button type="button" class="mais-item m-verde" id="mais-instalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><b>Instalar o app</b><small>Ícone na tela inicial</small></button>
         <button type="button" class="mais-item m-creme" id="mais-sair">${NAV_ICONS.logout}<b>Sair</b><small>Encerrar a sessão neste aparelho</small></button>
       </div>
@@ -266,6 +268,10 @@
   }
   function bindChrome() {
     if (window.PackAdaptar) PackAdaptar.bindBotoes(document);
+    if (window.IndicarPC) IndicarPC.bind(document, r => {
+      if (r === "copiado") toast("Mensagem copiada — cola no WhatsApp do colega ✓");
+      else if (r === "compartilhado") toast("Obrigado por indicar! ♥");
+    });
     const f = document.getElementById("top-search");
     if (f) f.addEventListener("submit", e => {
       e.preventDefault();
@@ -588,6 +594,7 @@
     return `${topbar("home")}<main class="wrap">
       ${onboardingHTML()}
       <div id="instalar-dica"></div>
+      ${window.PackSemana ? PackSemana.homeHTML(vols) : ""}
       ${window.PackParque ? PackParque.homeHTML(subjects().map(x => x.name)) : ""}
       <section class="pack-area" aria-label="Pack de Planejamentos, dentro do app">
         <div class="pack-area-texto">
@@ -621,6 +628,7 @@
   }
   function bindHome() {
     bindOnboarding();
+    if (window.PackSemana) PackSemana.bindHome();
     if (window.PackParque) PackParque.bindHome();
     const f = document.getElementById("hero-search");
     if (f) f.addEventListener("submit", e => {
@@ -965,6 +973,36 @@
     }).catch(() => viewError("Não consegui carregar este volume. Verifique sua conexão e tente de novo."));
   }
 
+  // Seção numerada do md da aula ("## 6. Atividade..."), sem o título.
+  function secaoDaAula(md, n) {
+    const partes = String(md || "").split(/(?=^##\s+\d+\.)/m);
+    const parte = partes.find(p => new RegExp("^##\\s+" + n + "\\.").test(p));
+    return parte ? parte.replace(/^##\s+\d+\.\s*[^\n]*\n?/, "").trim() : "";
+  }
+  // Imprimir em um toque: folha neutra (aluno) ou gabarito (professor),
+  // montada da própria aula — sem marca, sem condução na folha do aluno.
+  function imprimirFolhaAula(titulo, area, corpoHTML) {
+    let alvo = document.getElementById("folha-aula-print");
+    if (!alvo) { alvo = document.createElement("div"); alvo.id = "folha-aula-print"; document.body.appendChild(alvo); }
+    alvo.innerHTML = `<article class="folha-aula">
+      <p class="folha-aula-area">${esc(area)}</p>
+      <p class="folha-aula-nome">Nome: ___________________________________&nbsp;&nbsp;Turma: __________&nbsp;&nbsp;Data: ____/____/______</p>
+      <h1>${esc(titulo)}</h1>
+      <div class="folha-aula-corpo">${corpoHTML}</div>
+    </article>`;
+    const tituloAntes = document.title;
+    document.title = titulo;
+    document.body.classList.add("imprimindo-folha-aula");
+    const limpa = () => {
+      document.body.classList.remove("imprimindo-folha-aula");
+      document.title = tituloAntes;
+      window.removeEventListener("afterprint", limpa);
+    };
+    window.addEventListener("afterprint", limpa);
+    window.print();
+    setTimeout(limpa, 60000);
+  }
+
   function viewAula(volId, n) {
     const meta = volById(volId);
     if (!meta) return Promise.resolve(viewNotFound());
@@ -972,6 +1010,11 @@
       const lesson = v.lessons.find(l => l.n === Number(n));
       if (!lesson) return viewNotFound();
       rememberLesson(volId, lesson.n, lesson.title);
+      if (window.PackOffline) {
+        PackOffline.registrarUltimaAula({ vol: volId, n: lesson.n, titulo: lesson.title });
+        PackOffline.aquecerCacheEssencial(PackOffline.urlsDaAula(volId));
+        PackOffline.pedirPersistencia();
+      }
       const idx = v.lessons.indexOf(lesson);
       const prev = v.lessons[idx - 1], next = v.lessons[idx + 1];
       const level = ((D.manifest || {}).levels || []).find(l => l.id === v.level);
@@ -997,6 +1040,8 @@
               </span>
               <button class="btn btn-outline btn-sm btn-projetor" id="btn-projetor-aula">⛶ Projetor</button>
               <button class="btn btn-outline btn-sm" id="btn-print">🖨 Imprimir aula</button>
+              <button class="btn btn-outline btn-sm" id="btn-folha-aluno">🖨 Folha do aluno</button>
+              <button class="btn btn-outline btn-sm" id="btn-gabarito">🖨 Gabarito do professor</button>
               ${window.PackAdaptar ? PackAdaptar.botaoHTML({ titulo: lesson.title, materia: v.subject, ano: v.yearLabel, tipo: "aula", bncc: (lesson.bncc || []).join(" · "), objetivo: co.eu || "", texto: PackMD.toPlain(co.md) }) : ""}
             </div>
           </div>
@@ -1015,6 +1060,7 @@
           <div class="diary-text" id="diary-text">${esc(lesson.diary)}</div>
           <p style="margin-top:12px"><button class="btn btn-yellow btn-sm" id="copy-diary-2">Copiar texto do diário</button></p>
         </div>` : ""}
+        ${window.IndicarPC ? IndicarPC.botaoHTML("aula") : ""}
         <div class="lesson-nav">
           ${prev ? `<a class="btn btn-outline prev" href="#/aula/${v.id}/${prev.n}"><span class="nav-label">← Aula anterior</span><span class="nav-title">Aula ${prev.n}: ${esc(prev.title)}</span></a>` : "<span></span>"}
           ${next ? `<a class="btn btn-outline next" href="#/aula/${v.id}/${next.n}"><span class="nav-label">Próxima aula →</span><span class="nav-title">Aula ${next.n}: ${esc(next.title)}</span></a>` : ""}
@@ -1029,7 +1075,7 @@
         const plain = PackMD.toPlain(lesson.md);
         const b1 = document.getElementById("copy-all");
         if (b1) b1.addEventListener("click", () => copyText(plain, "Aula completa copiada! ✓"));
-        const doDiary = () => copyText(lesson.diary || "", "Texto do diário copiado! ✓");
+        const doDiary = () => copyText(window.DiarioPronto ? DiarioPronto.diarioAula(lesson) : (lesson.diary || ""), "Texto do diário copiado! ✓");
         const b2 = document.getElementById("copy-diary");
         if (b2) b2.addEventListener("click", doDiary);
         const b3 = document.getElementById("copy-diary-2");
@@ -1075,6 +1121,27 @@
           AppPC.abrirProjetor({ kicker: v.subject + " · " + v.yearLabel + " · Aula " + lesson.n, titulo: lesson.title, slides });
         });
         // imprimir
+        const bFolha = document.getElementById("btn-folha-aluno");
+        if (bFolha) bFolha.addEventListener("click", () => {
+          const co3 = extractCallouts(lesson.md);
+          const atividade = secaoDaAula(lesson.md, 6);
+          const corpo = (co3.pg ? `<p class="folha-aula-guia"><b>Pense:</b> ${esc(co3.pg)}</p>` : "") +
+            (atividade ? PackMD.render(atividade) : "<p>Atividade da aula — siga as orientações do professor.</p>") +
+            `<p class="folha-aula-linhas" aria-hidden="true">${"<span></span>".repeat(8)}</p>`;
+          imprimirFolhaAula(lesson.title, v.subject, corpo);
+        });
+        const bGab = document.getElementById("btn-gabarito");
+        if (bGab) bGab.addEventListener("click", () => {
+          const objetivo = secaoDaAula(lesson.md, 2);
+          const bncc = secaoDaAula(lesson.md, 3);
+          const avaliacao = secaoDaAula(lesson.md, 7);
+          const corpo = `<p class="folha-aula-guia"><b>Gabarito e condução — só para o professor.</b></p>` +
+            (objetivo ? `<h2>Objetivo</h2>` + PackMD.render(objetivo) : "") +
+            (bncc ? `<h2>Habilidade BNCC</h2>` + PackMD.render(bncc) : "") +
+            (avaliacao ? `<h2>Avaliação / verificação</h2>` + PackMD.render(avaliacao) : "") +
+            (lesson.diary ? `<h2>Como registrar no diário</h2><p>${esc(lesson.diary)}</p>` : "");
+          imprimirFolhaAula(lesson.title + " — gabarito", v.subject + " · " + v.yearLabel, corpo);
+        });
         const bp = document.getElementById("btn-print");
         if (bp) bp.addEventListener("click", () => {
           const tituloAntes = document.title;
@@ -1213,6 +1280,7 @@
       ${buscaFormHTML("", "", "")}
       <p class="pq-rotulo" style="margin-top:22px">Comece por aqui</p>
       <div class="pq-situacoes">${sugestoes.map(x=>`<a class="pq-chip" href="#/busca?q=${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
+      ${window.BuscaDor ? BuscaDor.sugestoesHTML() : ""}
       ${recentesB.length ? `<h2 class="section-title">Você abriu por último</h2>
       <div class="lesson-list">${recentesB.map(r => { const v = volById(r.vol);
         return `<a class="lesson-item" href="#/aula/${r.vol}/${r.n}"><span class="lesson-num">${r.n}</span>
@@ -1231,6 +1299,7 @@
       <p>Planejamentos do Pack, dinâmicas e textos da Biblioteca Viva para essa combinação. Troque a matéria ou o ano e o resultado muda na hora.</p></div>
       ${buscaFormHTML(q, materia, ano ? ano.valor : "")}
       ${temFiltro ? `<p style="margin:10px 0 0"><a class="pq-btn pq-btn-sm" href="#/busca${q.trim() ? "?q=" + encodeURIComponent(q.trim()) : ""}">Limpar matéria e ano</a></p>` : ""}
+      ${window.BuscaDor && q.trim() ? BuscaDor.cardHTML(BuscaDor.interpretarDor(q)) : ""}
       <p class="search-meta">${total} resultado(s): ${results.length} planejamento(s) · ${parque.dinamicas.length} dinâmica(s) · ${parque.textos.length} texto(s) · ${(parque.sequencias||[]).length} sequência(s) · ${(parque.gestao||[]).length} roteiro(s) de gestão · ${(parque.colecoes||[]).length} plano(s) de coleção${results.length > 60 ? " — planejamentos mostrando os 60 mais relevantes" : ""}.</p>
       ${(parque.sequencias||[]).length ? `<h2 class="section-title">Sequências prontas</h2><div class="lesson-list">${parque.sequencias.slice(0,8).map(s=>`
         <a class="lesson-item" href="#/sequencia/${esc(s.id)}"><span class="lesson-num">${(s.aulas||[]).length} aulas</span>
@@ -1551,7 +1620,9 @@
           <li><b>Competência 3:</b> argumentos com repertório (lei, dado, autor, fato histórico).</li>
           <li><b>Competência 4:</b> conectivos ligando as partes do texto.</li>
           <li><b>Competência 5:</b> proposta com agente, ação, meio e finalidade, respeitando os direitos humanos.</li>
-        </ul></div>`).join("")}`);
+        </ul>
+        <p><button type="button" class="btn btn-green btn-sm" data-folha-redacao="${p.n}">🖨 Imprimir folha de redação (30 linhas)</button></p>
+        </div>`).join("")}`);
     }
     if (secao === "nota-1000") {
       const redacoes = (window.PACK_CONTEUDO && PACK_CONTEUDO.redacoesNota1000) || [];
@@ -1654,6 +1725,16 @@
     }
     document.querySelectorAll("[data-projetar-redacao]").forEach(b =>
       b.addEventListener("click", () => projetarRedacao(b)));
+    document.querySelectorAll("[data-folha-redacao]").forEach(b =>
+      b.addEventListener("click", () => {
+        const p = ENEM_TREINO.find(x => x.n === Number(b.getAttribute("data-folha-redacao")));
+        const linhas = Array.from({ length: 30 }, (_, i) =>
+          `<div class="enem-redacao-linha"><span>${i + 1}</span></div>`).join("");
+        imprimirFolhaAula("Pense e responda", "Redação · Treino",
+          `${p ? `<p><b>Tema:</b> ${esc(p.theme)}</p>` : ""}
+           <p>Escreva um texto dissertativo-argumentativo sobre o tema, em modalidade escrita formal, com proposta de intervenção que respeite os direitos humanos. À tinta, letra legível, até 30 linhas.</p>
+           <div class="enem-redacao-linhas">${linhas}</div>`);
+      }));
   }
   function viewNotFound() {
     return `${topbar()}<main class="wrap"><div class="empty"><h2 style="margin-top:0">Página não encontrada</h2>
@@ -1764,11 +1845,11 @@
       else window.scrollTo(0, 0);
       return;
     }
-    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao")) {
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "semana" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao")) {
       const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r === "colecao" ? "colecoes" : r;
       const mod = PACK_VIEWS[nome];
       if (mod) {
-        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : r === "colecao" ? "materias" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
+        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" ? "ferramentas" : r === "colecao" ? "materias" : r === "semana" ? "home" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
         mod.bind(query, (r === "sequencia" || r === "colecao") ? a : undefined);
         bindChrome(); window.scrollTo(0, 0); return;
       }

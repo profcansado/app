@@ -292,6 +292,9 @@
         ${turma.ano ? `<span class="pq-tag pq-tag-rosa">${esc(turma.ano)}</span>` : ""}
       </div>
       <h3>${esc(turma.nome)}</h3>
+      ${(Array.isArray(turma.horarios) && turma.horarios.length)
+        ? `<p class="pq-rotulo">Na sua semana: ${turma.horarios.slice().sort((x, y) => x.dia - y.dia || String(x.hora).localeCompare(String(y.hora))).map(h => ["", "seg", "ter", "qua", "qui", "sex", "sáb"][h.dia] + " " + esc(h.hora)).join(" · ")}</p>`
+        : `<p class="pq-rotulo">Sem horário na grade — <a href="#/semana">colocar na sua semana</a></p>`}
       <p class="pq-rotulo">Atalhos desta turma</p>
       <div class="pq-filtros">
         <a class="pq-btn" href="#/dinamicas?etapa=${esc(turma.etapa || "")}">Dinâmicas da etapa</a>
