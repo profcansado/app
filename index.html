@@ -34,13 +34,15 @@ document.querySelectorAll(".btn-tema").forEach(function(b){
 b.setAttribute("aria-pressed",t==="noturno"?"true":"false");
 b.title=t==="noturno"?"Voltar ao modo claro":"Modo noturno";});};
 </script>
-<link rel="stylesheet" href="css/style.css?v=leva1222">
-<link rel="stylesheet" href="css/parque.css?v=leva1222">
-<link rel="stylesheet" href="css/app.css?v=leva1222">
-<link rel="stylesheet" href="css/imprimiveis.css?v=leva1222">
-<link rel="stylesheet" href="css/plano-bimestre.css?v=leva1222">
-<link rel="stylesheet" href="css/adaptar.css?v=leva1222">
-<link rel="stylesheet" href="css/noturno.css?v=leva1222">
+<link rel="stylesheet" href="css/style.css?v=lista1">
+<link rel="stylesheet" href="css/parque.css?v=lista1">
+<link rel="stylesheet" href="css/app.css?v=lista1">
+<link rel="stylesheet" href="css/imprimiveis.css?v=lista1">
+<link rel="stylesheet" href="css/plano-bimestre.css?v=lista1">
+<link rel="stylesheet" href="css/adaptar.css?v=lista1">
+<link rel="stylesheet" href="css/semana.css?v=lista1">
+<link rel="stylesheet" href="css/busca-dor.css?v=lista1">
+<link rel="stylesheet" href="css/noturno.css?v=lista1">
 </head>
 <body>
 <div id="app-splash" role="status" aria-label="Abrindo o App Professor Cansado">
@@ -55,50 +57,56 @@ b.title=t==="noturno"?"Voltar ao modo claro":"Modo noturno";});};
   <noscript><p>Este app precisa de JavaScript ligado para funcionar.</p></noscript>
 </div>
 <div id="app"><div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#FFF6E9;font-family:Arial,sans-serif;font-weight:700;color:#17203A;padding:24px;text-align:center">Abrindo o App Professor Cansado…</div></div>
-<script defer src="js/config.js?v=leva1222"></script>
-<script defer src="js/auth.js?v=leva1222"></script>
-<script defer src="js/md.js?v=leva1222"></script>
-<script defer src="js/data-loader.js?v=leva1222"></script>
-<script defer src="js/extra-format.js?v=leva1222"></script>
-<script defer src="js/parque-dinamicas.js?v=leva1222"></script>
-<script defer src="js/parque-dinamicas-fi.js?v=leva1222"></script>
-<script defer src="js/parque-dinamicas-fii.js?v=leva1222"></script>
-<script defer src="js/parque-dinamicas-em.js?v=leva1222"></script>
-<script defer src="js/parque-textos.js?v=leva1222"></script>
-<script defer src="js/conteudo-dinamicas2.js?v=leva1222"></script>
-<script defer src="js/parque-dinamicas-teatro.js?v=leva1222"></script>
-<script defer src="js/conteudo-dinamicas-meta.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos2.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos-extra.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos-regionais.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos-literatura.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos-literatura2.js?v=leva1222"></script>
-<script defer src="js/conteudo-textos-perguntas.js?v=leva1222"></script>
-  <script defer src="js/conteudo-textos-leva-2026-12-22.js?v=leva1222"></script>
-<script defer src="js/conteudo-sequencias.js?v=leva1222"></script>
-<script defer src="js/conteudo-avaliacao.js?v=leva1222"></script>
-<script defer src="js/conteudo-gestao.js?v=leva1222"></script>
-<script defer src="js/conteudo-enem.js?v=leva1222"></script>
-<script defer src="js/conteudo-enem-oficial.js?v=leva1222"></script>
-<script defer src="js/conteudo-redacoes-nota1000.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-afro.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-indigena.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-financeira.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-midiatica.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-clima.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-saude.js?v=leva1222"></script>
-<script defer src="js/conteudo-colecao-computacional.js?v=leva1222"></script>
-<script defer src="js/views-sequencias.js?v=leva1222"></script>
-<script defer src="js/views-avaliacao.js?v=leva1222"></script>
-<script defer src="js/views-gestao.js?v=leva1222"></script>
-<script defer src="js/views-enem-treino.js?v=leva1222"></script>
-<script defer src="js/views-turmas.js?v=leva1222"></script>
-<script defer src="js/views-imprimiveis.js?v=leva1222"></script>
-<script defer src="js/views-plano-bimestre.js?v=leva1222"></script>
-<script defer src="js/views-adaptar.js?v=leva1222"></script>
-<script defer src="js/views-colecoes.js?v=leva1222"></script>
-<script defer src="js/parque.js?v=leva1222"></script>
-<script defer src="js/app-shell.js?v=leva1222"></script>
-<script defer src="js/app.js?v=leva1222"></script>
+<script defer src="js/config.js?v=lista1"></script>
+<script defer src="js/auth.js?v=lista1"></script>
+<script defer src="js/md.js?v=lista1"></script>
+<script defer src="js/data-loader.js?v=lista1"></script>
+<script defer src="js/extra-format.js?v=lista1"></script>
+<script defer src="js/parque-dinamicas.js?v=lista1"></script>
+<script defer src="js/parque-dinamicas-fi.js?v=lista1"></script>
+<script defer src="js/parque-dinamicas-fii.js?v=lista1"></script>
+<script defer src="js/parque-dinamicas-em.js?v=lista1"></script>
+<script defer src="js/parque-textos.js?v=lista1"></script>
+<script defer src="js/conteudo-dinamicas2.js?v=lista1"></script>
+<script defer src="js/parque-dinamicas-teatro.js?v=lista1"></script>
+<script defer src="js/conteudo-dinamicas-meta.js?v=lista1"></script>
+<script defer src="js/conteudo-textos2.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-extra.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-regionais.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-literatura.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-literatura2.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-perguntas.js?v=lista1"></script>
+  <script defer src="js/conteudo-textos-leva-2026-12-22.js?v=lista1"></script>
+<script defer src="js/conteudo-sequencias.js?v=lista1"></script>
+<script defer src="js/conteudo-avaliacao.js?v=lista1"></script>
+<script defer src="js/conteudo-gestao.js?v=lista1"></script>
+<script defer src="js/conteudo-enem.js?v=lista1"></script>
+<script defer src="js/conteudo-enem-oficial.js?v=lista1"></script>
+<script defer src="js/conteudo-redacoes-nota1000.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-afro.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-indigena.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-financeira.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-midiatica.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-clima.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-saude.js?v=lista1"></script>
+<script defer src="js/conteudo-colecao-computacional.js?v=lista1"></script>
+<script defer src="js/views-sequencias.js?v=lista1"></script>
+<script defer src="js/views-avaliacao.js?v=lista1"></script>
+<script defer src="js/views-gestao.js?v=lista1"></script>
+<script defer src="js/views-enem-treino.js?v=lista1"></script>
+<script defer src="js/views-turmas.js?v=lista1"></script>
+<script defer src="js/views-imprimiveis.js?v=lista1"></script>
+<script defer src="js/views-plano-bimestre.js?v=lista1"></script>
+<script defer src="js/views-adaptar.js?v=lista1"></script>
+<script defer src="js/views-colecoes.js?v=lista1"></script>
+<script defer src="js/conteudo-textos-fi-reforco.js?v=lista1"></script>
+<script defer src="js/busca-dor.js?v=lista1"></script>
+<script defer src="js/diario-pronto.js?v=lista1"></script>
+<script defer src="js/indicar.js?v=lista1"></script>
+<script defer src="js/offline-essencial.js?v=lista1"></script>
+<script defer src="js/semana.js?v=lista1"></script>
+<script defer src="js/parque.js?v=lista1"></script>
+<script defer src="js/app-shell.js?v=lista1"></script>
+<script defer src="js/app.js?v=lista1"></script>
 </body>
 </html>
