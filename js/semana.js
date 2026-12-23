@@ -14,6 +14,7 @@
   const LS_TURMAS = "pq-turmas";
   const LS_CONVITE = "pq-semana-convite-dispensado";
   const LS_HORARIO = "pq-horario-semanal";
+  const LS_HORARIO_HOME = "pq-horario-na-home"; // "1" = faixa de hoje na home; padrão desligado
   const DURACAO_MIN = 50; // aula padrão: "agora" vale por 50 min do início
   const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   const DIAS_CURTO = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -232,6 +233,66 @@
       }
     }
     return lista;
+  }
+
+  // ---------- mostrar na home (escolha do professor) ----------
+  // Desligado por padrão: a home fica limpa. Ligado no interruptor da
+  // página Meu horário, a home abre com a faixa compacta do dia de
+  // hoje. A escolha fica salva neste aparelho.
+  function mostrarNaHome() {
+    try { return localStorage.getItem(LS_HORARIO_HOME) === "1"; } catch (e) { return false; }
+  }
+  function definirMostrarNaHome(ligado) {
+    try {
+      if (ligado) localStorage.setItem(LS_HORARIO_HOME, "1");
+      else localStorage.removeItem(LS_HORARIO_HOME);
+      return true;
+    } catch (e) { return false; }
+  }
+  function interruptorHomeHTML() {
+    const ligado = mostrarNaHome();
+    return `<div class="horario-home-linha">
+      <span class="horario-home-texto"><b>Mostrar meu horário ao abrir o app</b>
+      <small>${ligado ? "A home abre com o seu dia de hoje." : "Desligado, a home fica limpa."}</small></span>
+      <button type="button" class="horario-interruptor" id="horario-na-home"
+        role="switch" aria-checked="${ligado}"
+        aria-label="Mostrar meu horário ao abrir o app"><span aria-hidden="true"></span></button>
+    </div>`;
+  }
+  // Faixa compacta de hoje para a home: só o dia, na ordem dos
+  // horários, intervalo como faixa simples, nenhum relógio chutado.
+  // Toque abre o Meu horário. Fim de semana ou dia sem aula: some,
+  // sem empurrar planejamento. agora: Date injetável (testes/prévia).
+  function faixaHojeHTML(agora) {
+    if (!mostrarNaHome()) return "";
+    const data = agora || new Date();
+    const dia = data.getDay();
+    if (dia < 1 || dia > 5) return "";
+    const lista = turmas();
+    const cfg = configHorario();
+    const turnos = cfg.turnos.filter(t => t.ativo).map(turno => {
+      const casas = horariosDoTurno(turno);
+      const ocupadas = casas.filter(h => ocupante(lista, dia, turno.id, h.periodo)).length;
+      if (!ocupadas) return "";
+      const itens = casas.map(h => {
+        const t = ocupante(lista, dia, turno.id, h.periodo);
+        const casa = `<span class="faixa-hoje-casa${t ? " horario-celula-" + corDaTurma(lista, t) : " faixa-hoje-livre"}">
+          <small>${h.periodo}º</small><b>${t ? esc(t.nome) : "livre"}</b></span>`;
+        const intervalo = h.periodo === turno.intervaloApos && h.periodo < turno.aulas
+          ? `<span class="faixa-hoje-intervalo" aria-hidden="true"><span>intervalo</span></span>` : "";
+        return casa + intervalo;
+      }).join("");
+      return `<span class="faixa-hoje-turno">
+        <span class="faixa-hoje-turno-nome">${esc(turno.nome)}</span>
+        <span class="faixa-hoje-casas">${itens}</span></span>`;
+    }).filter(Boolean).join("");
+    if (!turnos) return "";
+    return `<a class="faixa-hoje pq-nao-imprime" href="#/meu-horario"
+      aria-label="Meu horário de hoje, ${DIAS[dia]} — toque para abrir e editar">
+      <span class="faixa-hoje-cab"><span class="semana-tag">Meu horário</span>
+      <b>Hoje, ${DIAS[dia]}</b><span class="faixa-hoje-abrir" aria-hidden="true">Abrir →</span></span>
+      ${turnos}
+    </a>`;
   }
 
   // ---------- bloco da home ----------
@@ -454,6 +515,7 @@
         <p class="horario-editor-sub">Toque numa casa e escolha a turma.</p></div>
         <button type="button" class="horario-imprimir" id="horario-imprimir">Imprimir</button>
       </div>
+      ${interruptorHomeHTML()}
       <div class="horario-abas" role="group" aria-label="Turnos">${abas}</div>
       <details class="horario-ajuste"><summary>Ajustar o turno (início, intervalo…)</summary>
       ${configTurnoHTML(turno)}</details>
@@ -581,6 +643,19 @@
       rerender();
     }));
 
+    const interruptor = document.getElementById("horario-na-home");
+    if (interruptor) interruptor.addEventListener("click", () => {
+      const ligar = !mostrarNaHome();
+      if (!definirMostrarNaHome(ligar)) {
+        toast("Não consegui salvar neste aparelho (armazenamento cheio ou bloqueado).");
+        return;
+      }
+      toast(ligar
+        ? "Pronto — ao abrir o app, seu horário de hoje aparece na home. ✓"
+        : "Desligado — a home volta a ficar limpa. ✓");
+      rerender();
+    });
+
     // editor do horário semanal
     document.querySelectorAll("[data-horario-aba]").forEach(b => b.addEventListener("click", () => {
       turnoAberto = b.getAttribute("data-horario-aba"); celulaAberta = null; rerender();
@@ -648,13 +723,14 @@
     }));
   }
 
-  window.PackSemana = { homeHTML, bindHome, view, bind };
+  window.PackSemana = { homeHTML, faixaHojeHTML, bindHome, view, bind };
   window.PACK_VIEWS.semana = { view, bind };
   // Lógica pura exposta para os testes (tools/test-semana.js).
   window.PackSemana._test = {
     horariosValidos, temGrade, aulasDaSemana, aulasDoDia, marcarHoje,
     proximaAula, rotuloQuando, volumeDaTurma, linksDaTurma, homeHTML,
     configHorario, horariosDoTurno, ocupante, definirCelula, turnoValido, TURNOS_PADRAO,
-    sincronizarHoras, gradeTurnoHTML
+    sincronizarHoras, gradeTurnoHTML, mostrarNaHome, definirMostrarNaHome,
+    interruptorHomeHTML, faixaHojeHTML
   };
 })();

@@ -216,10 +216,10 @@
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
         <a href="#/materias" class="${on("materias")}"${cur("materias")}>Aulas</a>
+        <a href="#/meu-horario" class="${on("meu-horario")}"${cur("meu-horario")}>Meu horário</a>
         <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
         <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
-        <a href="#/meu-horario" class="${on("meu-horario")}"${cur("meu-horario")}>Meu horário</a>
         <a href="#/extras" class="${on("extras")}"${cur("extras")}>Extras</a>
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
@@ -596,6 +596,7 @@
     return `${topbar("home")}<main class="wrap">
       ${onboardingHTML()}
       <div id="instalar-dica"></div>
+      ${window.PackSemana ? PackSemana.faixaHojeHTML() : ""}
       ${window.PackParque ? PackParque.homeHTML(subjects().map(x => x.name)) : ""}
       <section class="pack-area" aria-label="Pack de Planejamentos, dentro do app">
         <div class="pack-area-texto">
