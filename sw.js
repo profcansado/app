@@ -9,18 +9,18 @@
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v39";
+const CACHE = "app-pc-v40";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/style.css?v=noturno1",
-  "./css/parque.css?v=semteste1",
+  "./css/parque.css?v=leva1222",
   "./css/app.css?v=onda1",
   "./css/imprimiveis.css?v=onda1",
   "./css/plano-bimestre.css?v=onda1",
   "./css/adaptar.css?v=onda1",
-  "./css/noturno.css?v=semteste1",
+  "./css/noturno.css?v=leva1222",
   "./js/config.js?v=onda1",
   "./js/auth.js?v=onda1",
   "./js/md.js?v=onda1",
@@ -39,6 +39,7 @@ const SHELL = [
   "./js/conteudo-textos-literatura.js?v=menu1",
   "./js/conteudo-textos-literatura2.js?v=menu1",
   "./js/conteudo-textos-perguntas.js?v=onda1",
+  "./js/conteudo-textos-leva-2026-12-22.js?v=leva1222",
   "./js/conteudo-sequencias.js?v=onda1",
   "./js/conteudo-avaliacao.js?v=onda1",
   "./js/conteudo-gestao.js?v=onda1",
@@ -59,7 +60,7 @@ const SHELL = [
   "./data/extras.js?v=onda1",
   "./data/search-index.js?v=onda1",
   "./js/app-shell.js?v=onda1",
-  "./js/app.js?v=semteste1",
+  "./js/app.js?v=leva1222",
   "./icons/icon.svg",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
