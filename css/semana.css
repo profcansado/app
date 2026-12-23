@@ -104,3 +104,135 @@ html[data-tema="noturno"] .semana-add{border-top-color:#323B63}
 @media print{
   .semana-hoje,.semana-convite{display:none!important}
 }
+
+/* editor do horário semanal: turnos × horários, toque para preencher */
+.semana-periodo{font-size:12px;font-weight:800;color:#5A6484}
+.horario-editor{margin-bottom:24px}
+.horario-editor-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.horario-editor-titulo{font-family:'Archivo',Arial,sans-serif;font-weight:900;letter-spacing:-.5px;
+  text-transform:uppercase;line-height:1.08;margin:0 0 6px;font-size:clamp(20px,4vw,27px)}
+.horario-editor-sub{margin:0;font-weight:600;max-width:56ch}
+.horario-abas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}
+.horario-aba{transition:background .15s ease,transform .12s ease;font:inherit;font-weight:900;font-size:14px;text-transform:uppercase;letter-spacing:.5px;
+  background:var(--pq-branco);color:var(--pq-tinta);border:var(--pq-borda);border-radius:999px;
+  padding:9px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--pq-tinta)}
+.horario-aba[aria-pressed="true"]{background:var(--pq-amarelo)}
+.horario-aba-inativa{box-shadow:none;border-style:dashed;color:#5A6484}
+.horario-config{display:flex;gap:10px 16px;flex-wrap:wrap;margin-bottom:14px}
+.horario-config label{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:7px}
+.horario-config input,.horario-config select{font:inherit;font-weight:800;font-size:15px;
+  border:var(--pq-borda);border-radius:10px;padding:7px 9px;background:var(--pq-branco);color:var(--pq-tinta)}
+/* grade semanal: peça de design, não tabela — grid, cor por turma,
+   número do período como tipografia, intervalo como faixa */
+.grade{display:grid;grid-template-columns:40px repeat(5,minmax(0,1fr));gap:7px;align-items:stretch;width:100%}
+.grade-dia{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:13px;letter-spacing:1.6px;text-align:center;padding:2px 0 4px;color:var(--pq-tinta)}
+.grade-periodo{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  padding-right:5px;line-height:1}
+.grade-periodo b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:26px;
+  letter-spacing:-1px;color:var(--pq-tinta)}
+.grade-periodo small{font-weight:800;font-size:10px;color:#5A6484;margin-top:3px}
+.grade-casa{min-width:0;overflow:hidden;font:inherit;cursor:pointer;border:2px solid var(--pq-tinta);border-radius:16px;min-height:66px;
+  padding:7px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  line-height:1.12;transition:transform .12s ease,box-shadow .12s ease;animation:casa-entra .35s ease both}
+.grade-casa:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--pq-tinta)}
+.grade-casa:active{transform:scale(.96);box-shadow:none}
+.grade-casa b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px;letter-spacing:-.2px;white-space:nowrap}
+.grade-casa small{font-weight:800;font-size:9.5px;text-transform:uppercase;letter-spacing:.7px;
+  opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.grade-casa-azul{background:var(--pq-azul);color:#fff}
+.grade-casa-vermelho{background:var(--pq-vermelho);color:#fff}
+.grade-casa-amarelo{background:var(--pq-amarelo);color:#17203A}
+.grade-casa-verde{background:var(--pq-verde);color:#fff}
+.grade-casa-rosa{background:var(--pq-rosa);color:#17203A}
+.grade-casa-vazia{background:transparent;border-color:#D8DCEA;color:#B9C0D6}
+.grade-mais{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:22px;line-height:1}
+.grade-casa-aberta{outline:3px solid var(--pq-tinta);outline-offset:2px}
+.grade-intervalo{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:3px 2px}
+.grade-intervalo::before,.grade-intervalo::after{content:"";flex:1;border-top:2.5px dashed #B9C0D6}
+.grade-intervalo span{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:11.5px;
+  letter-spacing:3.5px;text-transform:uppercase;color:#5A6484}
+.horario-celula-azul{background:var(--pq-azul);color:#fff}
+.horario-celula-vermelho{background:var(--pq-vermelho);color:#fff}
+.horario-celula-amarelo{background:var(--pq-amarelo);color:#17203A}
+.horario-celula-verde{background:var(--pq-verde);color:#fff}
+.horario-celula-rosa{background:var(--pq-rosa);color:#17203A}
+.horario-opcional{font-weight:600;color:#5A6484;font-size:12px}
+.horario-config-nota{flex-basis:100%;margin:2px 0 0;font-weight:600;font-size:13.5px;color:#5A6484;max-width:58ch}
+.horario-config input[type="number"]{width:64px}
+@media(max-width:560px){
+  .grade{grid-template-columns:34px repeat(5,minmax(0,1fr));gap:6px}
+  .grade-periodo b{font-size:22px}
+  .grade-casa{min-height:60px;border-radius:14px}
+  .grade-casa b{font-size:13.5px}
+}
+.horario-seletor{animation:seletor-entra .28s ease both;margin-top:14px;border:var(--pq-borda);border-radius:16px;background:var(--pq-creme);padding:14px 16px}
+.horario-seletor p{margin:0 0 10px;font-weight:600}
+.horario-seletor-opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.horario-opcao{font:inherit;cursor:pointer;border:var(--pq-borda);border-radius:12px;
+  padding:9px 14px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;
+  box-shadow:3px 3px 0 var(--pq-tinta)}
+.horario-opcao b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:15px}
+.horario-opcao small{font-weight:700;font-size:11.5px;opacity:.8}
+.horario-opcao-limpar,.horario-opcao-fechar{background:var(--pq-branco);color:var(--pq-tinta);font-weight:800}
+.horario-imprime{display:none}
+
+@media screen{
+html[data-tema="noturno"] .horario-aba{background:#141936;color:var(--ink);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .horario-aba[aria-pressed="true"]{background:var(--pq-amarelo);color:#17203A}
+html[data-tema="noturno"] .horario-aba-inativa{color:var(--muted)}
+html[data-tema="noturno"] .horario-config input,html[data-tema="noturno"] .horario-config select{background:#141936;color:var(--ink)}
+html[data-tema="noturno"] .grade-dia,html[data-tema="noturno"] .grade-periodo b{color:var(--ink)}
+html[data-tema="noturno"] .grade-periodo small,html[data-tema="noturno"] .grade-intervalo span,
+html[data-tema="noturno"] .horario-opcional,html[data-tema="noturno"] .horario-config-nota{color:var(--muted)}
+html[data-tema="noturno"] .grade-casa-vazia{background:transparent;border-color:#2A3257;color:#46507A}
+html[data-tema="noturno"] .grade-intervalo::before,html[data-tema="noturno"] .grade-intervalo::after{border-top-color:#323B63}
+html[data-tema="noturno"] .grade-casa-aberta{outline-color:var(--pq-amarelo)}
+html[data-tema="noturno"] .horario-seletor{background:#141936}
+html[data-tema="noturno"] .horario-opcao-limpar,html[data-tema="noturno"] .horario-opcao-fechar{background:#21273F;color:var(--ink)}
+html[data-tema="noturno"] .semana-periodo{color:var(--muted)}
+}
+
+/* folha neutra do horário semanal: só título e grade */
+@media print{
+  .horario-imprime{display:block;color:#000;font-family:Arial,sans-serif}
+  .horario-imprime h1{font-size:22px;margin:0 0 14px}
+  .horario-imprime h2{font-size:16px;margin:18px 0 8px;text-transform:uppercase;letter-spacing:.5px}
+  .horario-imprime table{width:100%;border-collapse:collapse}
+  .horario-imprime th,.horario-imprime td{border:1.5px solid #000;padding:8px 6px;text-align:center;font-size:13px}
+  .horario-imprime thead th{text-transform:uppercase}
+  .horario-imprime small{font-size:11px}
+  .horario-imp-intervalo td{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px}
+}
+.horario-ajuste{margin-bottom:12px}
+.horario-ajuste summary{font-weight:800;font-size:14px;cursor:pointer;color:#5A6484;padding:6px 0}
+.horario-hoje{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.horario-hoje-turno{display:flex;align-items:stretch;gap:8px}
+.horario-hoje-nome{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:12px;letter-spacing:.6px;writing-mode:vertical-rl;transform:rotate(180deg);
+  display:flex;align-items:center;justify-content:center}
+.horario-hoje-casas{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:6px}
+.horario-hoje-casa{border:var(--pq-borda);border-radius:12px;padding:7px 4px;text-align:center;
+  text-decoration:none;display:flex;flex-direction:column;gap:1px;line-height:1.15}
+.horario-hoje-casa small{font-weight:700;font-size:10.5px;opacity:.8}
+.horario-hoje-casa b{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:14px}
+.horario-hoje-livre{background:transparent;border-style:dashed;color:#9AA3BE}
+@media screen{
+html[data-tema="noturno"] .horario-ajuste summary{color:var(--muted)}
+html[data-tema="noturno"] .horario-hoje-livre{color:#5A6484}
+}
+
+@keyframes casa-entra{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes seletor-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.horario-hoje-casa{transition:transform .12s ease}
+.horario-hoje-casa:active{transform:scale(.96)}
+.semana-aula{animation:seletor-entra .3s ease both}
+@media (prefers-reduced-motion:reduce){
+  .grade-casa,.horario-seletor,.semana-aula{animation:none}
+  .grade-casa,.horario-aba,.horario-hoje-casa{transition:none}
+  .grade-casa:hover,.grade-casa:active{transform:none}
+}
+
+.horario-imprimir{flex:none;font:inherit;font-weight:800;font-size:13.5px;background:none;border:none;
+  color:#5A6484;cursor:pointer;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
+@media screen{html[data-tema="noturno"] .horario-imprimir{color:var(--muted)}}
