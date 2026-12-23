@@ -15,6 +15,7 @@
   const LS_CONVITE = "pq-semana-convite-dispensado";
   const LS_HORARIO = "pq-horario-semanal";
   const LS_HORARIO_HOME = "pq-horario-na-home"; // "1" = faixa de hoje na home; padrão desligado
+  const LS_AGENDA = "pq-agenda"; // compromissos marcados no calendário
   const DURACAO_MIN = 50; // aula padrão: "agora" vale por 50 min do início
   const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
   const DIAS_CURTO = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
@@ -267,10 +268,9 @@
     if (!mostrarNaHome()) return "";
     const data = agora || new Date();
     const dia = data.getDay();
-    if (dia < 1 || dia > 5) return "";
     const lista = turmas();
     const cfg = configHorario();
-    const turnos = cfg.turnos.filter(t => t.ativo).map(turno => {
+    const turnos = dia < 1 || dia > 5 ? "" : cfg.turnos.filter(t => t.ativo).map(turno => {
       const casas = horariosDoTurno(turno);
       const ocupadas = casas.filter(h => ocupante(lista, dia, turno.id, h.periodo)).length;
       if (!ocupadas) return "";
@@ -286,13 +286,15 @@
         <span class="faixa-hoje-turno-nome">${esc(turno.nome)}</span>
         <span class="faixa-hoje-casas">${itens}</span></span>`;
     }).filter(Boolean).join("");
-    if (!turnos) return "";
-    return `<a class="faixa-hoje pq-nao-imprime" href="#/meu-horario"
+    const faixa = turnos ? `<a class="faixa-hoje pq-nao-imprime" href="#/meu-horario"
       aria-label="Meu horário de hoje, ${DIAS[dia]} — toque para abrir e editar">
       <span class="faixa-hoje-cab"><span class="semana-tag">Meu horário</span>
       <b>Hoje, ${DIAS[dia]}</b><span class="faixa-hoje-abrir" aria-hidden="true">Abrir →</span></span>
       ${turnos}
-    </a>`;
+    </a>` : "";
+    // Um interruptor manda nos dois: ligado, a home abre com o dia de
+    // hoje e os compromissos da semana; desligado, home limpa.
+    return faixa + compromissosSemanaHTML(data);
   }
 
   // ---------- bloco da home ----------
@@ -399,6 +401,212 @@
       if (el) el.remove();
       toast("Sem problema — a grade espera em Minhas Turmas quando quiser.");
     });
+  }
+
+  // ---------- calendário da agenda (abaixo da grade) ----------
+  // Igor 23/12: embaixo do horário, um calendário para o professor
+  // organizar a agenda e marcar datas. Tipos pensados no professor,
+  // cada um com sua cor da casa. Dados só neste aparelho.
+  const TIPOS = [
+    { id: "prova", nome: "Prova", cor: "vermelho" },
+    { id: "entrega", nome: "Entrega", cor: "azul" },
+    { id: "reuniao", nome: "Reunião", cor: "amarelo" },
+    { id: "feriado", nome: "Feriado / recesso", cor: "verde" },
+    { id: "outro", nome: "Outro", cor: "rosa" }
+  ];
+  const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho",
+    "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+  const MESES_CURTO = ["jan", "fev", "mar", "abr", "mai", "jun",
+    "jul", "ago", "set", "out", "nov", "dez"];
+  function tipoDe(id) { return TIPOS.find(t => t.id === id) || TIPOS[TIPOS.length - 1]; }
+  function chaveData(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") +
+      "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function dataDaChave(chave) {
+    const p = String(chave || "").split("-").map(Number);
+    return p.length === 3 && p[0] > 0 ? new Date(p[0], p[1] - 1, p[2]) : null;
+  }
+  function somarDias(d, n) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function compromissoValido(c) {
+    return c && c.id && /^\d{4}-\d{2}-\d{2}$/.test(c.data || "") &&
+      String(c.texto || "").trim();
+  }
+  function agenda() {
+    return lsGet(LS_AGENDA).filter(compromissoValido)
+      .map(c => ({ id: c.id, data: c.data, texto: String(c.texto).trim(), tipo: tipoDe(c.tipo).id }))
+      .sort((a, b) => a.data.localeCompare(b.data) || a.texto.localeCompare(b.texto));
+  }
+  function salvarAgenda(lista) {
+    if (!lsSet(LS_AGENDA, lista))
+      toast("Não consegui salvar neste aparelho (armazenamento cheio ou bloqueado).");
+  }
+  function compromissosDoDia(lista, chave) {
+    return (lista || []).filter(c => c.data === chave);
+  }
+  // Próximos compromissos a partir de hoje (inclui hoje), em ordem.
+  function proximosCompromissos(lista, hoje, limite) {
+    const ini = chaveData(hoje);
+    return (lista || []).filter(c => c.data >= ini).slice(0, limite || 5);
+  }
+  // Compromissos da semana: hoje e os próximos 6 dias — nunca mostra
+  // o que já passou e atravessa a virada do mês sem confundir.
+  function compromissosDaSemana(lista, hoje) {
+    const ini = chaveData(hoje), fim = chaveData(somarDias(hoje, 6));
+    return (lista || []).filter(c => c.data >= ini && c.data <= fim);
+  }
+  // Grade do mês: 42 casas, segunda a domingo, com os dias dos meses
+  // vizinhos esmaecidos nas pontas.
+  function gradeMes(ano, mes) {
+    const primeiro = new Date(ano, mes, 1);
+    const recuo = (primeiro.getDay() + 6) % 7; // segunda = 0
+    const inicio = somarDias(primeiro, -recuo);
+    const casas = Array.from({ length: 42 }, (_, i) => {
+      const d = somarDias(inicio, i);
+      return { chave: chaveData(d), dia: d.getDate(), doMes: d.getMonth() === mes };
+    });
+    // Semana inteira do mês vizinho não entra: menos poluição.
+    while (casas.length > 28 && casas.slice(-7).every(c => !c.doMes)) casas.length -= 7;
+    return casas;
+  }
+  function rotuloDia(chave, hoje) {
+    const d = dataDaChave(chave);
+    if (!d) return chave;
+    if (chave === chaveData(hoje)) return "hoje";
+    if (chave === chaveData(somarDias(hoje, 1))) return "amanhã";
+    return DIAS_CURTO[d.getDay()] + ", " + d.getDate() + " de " + MESES_CURTO[d.getMonth()];
+  }
+  // Compromissos da semana na home — só com o interruptor ligado
+  // (quem chama é faixaHojeHTML) e só se houver algum: sem
+  // compromisso, nada aparece e a home não polui.
+  function compromissosSemanaHTML(agora) {
+    const hoje = agora || new Date();
+    const lista = compromissosDaSemana(agenda(), hoje);
+    if (!lista.length) return "";
+    const itens = lista.map(c => {
+      const t = tipoDe(c.tipo);
+      return `<span class="compromisso-linha">
+        <span class="compromisso-ponto compromisso-${t.cor}" aria-hidden="true"></span>
+        <b>${esc(rotuloDia(c.data, hoje))}</b>
+        <span class="compromisso-texto">${esc(c.texto)}</span>
+        <small>${esc(t.nome)}</small></span>`;
+    }).join("");
+    return `<a class="compromissos-semana pq-nao-imprime" href="#/meu-horario"
+      aria-label="Compromissos da semana — toque para abrir o calendário">
+      <span class="faixa-hoje-cab"><span class="semana-tag">Agenda</span>
+      <b>Compromissos da semana</b><span class="faixa-hoje-abrir" aria-hidden="true">Abrir →</span></span>
+      ${itens}
+    </a>`;
+  }
+
+  let mesAberto = null;    // {ano, mes} do calendário
+  let diaAberto = null;    // chave YYYY-MM-DD selecionada
+  let editandoId = null;   // compromisso em edição no painel
+  function calendarioHTML() {
+    const hoje = new Date();
+    if (!mesAberto) mesAberto = { ano: hoje.getFullYear(), mes: hoje.getMonth() };
+    if (!diaAberto) diaAberto = chaveData(hoje);
+    const lista = agenda();
+    const chaveHoje = chaveData(hoje);
+    const cab = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"].map(d =>
+      `<span class="cal-semana" aria-hidden="true">${d}</span>`).join("");
+    const casas = gradeMes(mesAberto.ano, mesAberto.mes).map((c, i) => {
+      const doDia = compromissosDoDia(lista, c.chave);
+      const pontos = doDia.slice(0, 3).map(x =>
+        `<span class="cal-ponto compromisso-${tipoDe(x.tipo).cor}"></span>`).join("");
+      const d = dataDaChave(c.chave);
+      return `<button type="button" style="animation-delay:${i * 8}ms"
+        class="cal-dia${c.doMes ? "" : " cal-dia-fora"}${c.chave === chaveHoje ? " cal-dia-hoje" : ""}${c.chave === diaAberto ? " cal-dia-aberto" : ""}"
+        data-cal-dia="${c.chave}" aria-pressed="${c.chave === diaAberto}"
+        aria-label="${d.getDate()} de ${MESES[d.getMonth()]}${c.chave === chaveHoje ? ", hoje" : ""}${doDia.length ? ": " + doDia.map(x => esc(x.texto)).join("; ") : ""}">
+        <b>${c.dia}</b><span class="cal-pontos" aria-hidden="true">${pontos}</span></button>`;
+    }).join("");
+    return `<section class="card calendario" aria-label="Calendário da agenda">
+      <div class="horario-editor-cab">
+        <div><h2 class="horario-editor-titulo">Calendário</h2>
+        <p class="horario-editor-sub">Toque num dia para marcar prova, entrega, reunião…</p></div>
+        <button type="button" class="horario-imprimir" id="calendario-imprimir">Imprimir</button>
+      </div>
+      <div class="cal-cab">
+        <button type="button" class="cal-nav" data-cal-mes="-1" aria-label="Mês anterior">‹</button>
+        <b class="cal-mes">${MESES[mesAberto.mes]} <span>${mesAberto.ano}</span></b>
+        <button type="button" class="cal-nav" data-cal-mes="1" aria-label="Próximo mês">›</button>
+        <button type="button" class="cal-hoje" id="calendario-hoje">Hoje</button>
+      </div>
+      <div class="cal-grade" role="group" aria-label="${MESES[mesAberto.mes]} de ${mesAberto.ano}">${cab}${casas}</div>
+      ${painelDiaHTML(lista, hoje)}
+      ${proximasHTML(lista, hoje)}
+    </section>
+    ${calendarioImprimivelHTML(lista)}`;
+  }
+  function painelDiaHTML(lista, hoje) {
+    const d = dataDaChave(diaAberto);
+    const doDia = compromissosDoDia(lista, diaAberto);
+    const editando = editandoId ? lista.find(c => c.id === editandoId) : null;
+    const tipoSel = editando ? editando.tipo : "outro";
+    const itens = doDia.map(c => {
+      const t = tipoDe(c.tipo);
+      return `<li class="cal-item">
+        <span class="compromisso-ponto compromisso-${t.cor}" aria-hidden="true"></span>
+        <span class="cal-item-texto"><b>${esc(c.texto)}</b><small>${esc(t.nome)}</small></span>
+        <button type="button" class="cal-item-acao" data-cal-editar="${esc(c.id)}"
+          aria-label="Editar ${esc(c.texto)}">✎</button>
+        <button type="button" class="cal-item-acao" data-cal-apagar="${esc(c.id)}"
+          aria-label="Apagar ${esc(c.texto)}">✕</button></li>`;
+    }).join("");
+    return `<div class="cal-painel">
+      <h3>${DIAS[d.getDay()][0].toUpperCase() + DIAS[d.getDay()].slice(1)}, ${d.getDate()} de ${MESES[d.getMonth()]}${diaAberto === chaveData(hoje) ? " · hoje" : ""}</h3>
+      ${doDia.length ? `<ul class="cal-lista">${itens}</ul>`
+        : `<p class="cal-vazio">Nada marcado neste dia.</p>`}
+      <form class="cal-form" id="calendario-form">
+        <input class="pq-select cal-texto" id="calendario-texto" type="text" maxlength="80"
+          value="${editando ? esc(editando.texto) : ""}"
+          placeholder="Ex.: Prova do 7º B" aria-label="O que marcar neste dia">
+        <div class="cal-tipos" role="group" aria-label="Tipo do compromisso">
+          ${TIPOS.map(t => `<button type="button" class="cal-tipo compromisso-chip-${t.cor}"
+            data-cal-tipo="${t.id}" aria-pressed="${t.id === tipoSel}">${esc(t.nome)}</button>`).join("")}
+        </div>
+        <div class="cal-form-acoes">
+          <button type="submit" class="pq-btn pq-btn-vermelho">${editando ? "Salvar" : "Marcar neste dia"}</button>
+          ${editando ? `<button type="button" class="semana-dispensar" id="calendario-cancelar">Cancelar edição</button>` : ""}
+        </div>
+      </form>
+    </div>`;
+  }
+  function proximasHTML(lista, hoje) {
+    const prox = proximosCompromissos(lista, hoje, 5);
+    if (!prox.length) return "";
+    const itens = prox.map(c => {
+      const t = tipoDe(c.tipo);
+      const d = dataDaChave(c.data);
+      return `<li><button type="button" class="cal-proxima" data-cal-dia="${c.data}">
+        <span class="cal-proxima-data"><b>${d.getDate()}</b><small>${MESES_CURTO[d.getMonth()]}</small></span>
+        <span class="compromisso-ponto compromisso-${t.cor}" aria-hidden="true"></span>
+        <span class="cal-item-texto"><b>${esc(c.texto)}</b>
+        <small>${esc(rotuloDia(c.data, hoje))} · ${esc(t.nome)}</small></span></button></li>`;
+    }).join("");
+    return `<div class="cal-proximas"><h3>O que vem aí</h3><ul class="cal-lista">${itens}</ul></div>`;
+  }
+  // Folha neutra do calendário: só título, mês e marcações, sem marca.
+  function calendarioImprimivelHTML(lista) {
+    const cab = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+      .map(d => `<th>${d}</th>`).join("");
+    const casas = gradeMes(mesAberto.ano, mesAberto.mes);
+    let linhas = "";
+    for (let s = 0; s < casas.length / 7; s++) {
+      linhas += "<tr>" + casas.slice(s * 7, s * 7 + 7).map(c => {
+        const doDia = compromissosDoDia(lista, c.chave);
+        return `<td class="${c.doMes ? "" : "cal-imp-fora"}"><b>${c.dia}</b>${
+          doDia.map(x => `<br><small>${esc(x.texto)}</small>`).join("")}</td>`;
+      }).join("") + "</tr>";
+    }
+    return `<section class="calendario-imprime" aria-hidden="true">
+      <h1>Calendário — ${MESES[mesAberto.mes]} de ${mesAberto.ano}</h1>
+      <table><thead><tr>${cab}</tr></thead><tbody>${linhas}</tbody></table></section>`;
   }
 
   // ---------- página #/semana: montar a grade ----------
@@ -546,6 +754,7 @@
       <div class="pq-cab pq-nao-imprime"><h1>Meu horário</h1>
       <p>Sua grade da semana, do jeito da escola. Fica salvo neste aparelho.</p></div>
       <div class="pq-nao-imprime">${editorHorarioHTML(lista)}</div>
+      <div class="pq-nao-imprime">${calendarioHTML()}</div>
       <form id="semana-form-turma" class="card semana-nova pq-nao-imprime">
         <p class="pq-rotulo">Nova turma na grade</p>
         <div class="pq-form-linha">
@@ -710,6 +919,78 @@
       window.addEventListener("afterprint", () => { document.title = antes; }, { once: true });
       window.print();
     });
+    // calendário da agenda
+    document.querySelectorAll("[data-cal-dia]").forEach(b => b.addEventListener("click", () => {
+      diaAberto = b.getAttribute("data-cal-dia");
+      const d = dataDaChave(diaAberto);
+      if (d) mesAberto = { ano: d.getFullYear(), mes: d.getMonth() };
+      editandoId = null; rerender();
+      const painel = document.querySelector(".cal-painel");
+      if (painel) painel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }));
+    document.querySelectorAll("[data-cal-mes]").forEach(b => b.addEventListener("click", () => {
+      const salto = Number(b.getAttribute("data-cal-mes"));
+      const d = new Date(mesAberto.ano, mesAberto.mes + salto, 1);
+      mesAberto = { ano: d.getFullYear(), mes: d.getMonth() };
+      editandoId = null; rerender();
+    }));
+    const calHoje = document.getElementById("calendario-hoje");
+    if (calHoje) calHoje.addEventListener("click", () => {
+      const hoje = new Date();
+      mesAberto = { ano: hoje.getFullYear(), mes: hoje.getMonth() };
+      diaAberto = chaveData(hoje); editandoId = null; rerender();
+    });
+    document.querySelectorAll("[data-cal-tipo]").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-cal-tipo]").forEach(x =>
+        x.setAttribute("aria-pressed", String(x === b)));
+    }));
+    const calForm = document.getElementById("calendario-form");
+    if (calForm) calForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const texto = document.getElementById("calendario-texto").value.trim();
+      if (!texto) { toast("Escreva o que quer marcar neste dia."); return; }
+      const tipoBtn = document.querySelector('[data-cal-tipo][aria-pressed="true"]');
+      const tipo = tipoBtn ? tipoBtn.getAttribute("data-cal-tipo") : "outro";
+      const lista = agenda();
+      if (editandoId) {
+        const c = lista.find(x => x.id === editandoId);
+        if (c) { c.texto = texto; c.tipo = tipo; }
+        toast("Marcação atualizada. ✓");
+      } else {
+        lista.push({ id: "agenda-" + Date.now().toString(36) + "-" +
+          Math.random().toString(36).slice(2, 8), data: diaAberto, texto, tipo });
+        toast("Marcado: " + texto + " — " + rotuloDia(diaAberto, new Date()) + ". ✓");
+      }
+      salvarAgenda(lista);
+      editandoId = null; rerender();
+    });
+    document.querySelectorAll("[data-cal-editar]").forEach(b => b.addEventListener("click", () => {
+      editandoId = b.getAttribute("data-cal-editar"); rerender();
+      const campo = document.getElementById("calendario-texto");
+      if (campo) { campo.focus(); campo.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    }));
+    document.querySelectorAll("[data-cal-apagar]").forEach(b => b.addEventListener("click", () => {
+      const id = b.getAttribute("data-cal-apagar");
+      const lista = agenda();
+      const c = lista.find(x => x.id === id);
+      salvarAgenda(lista.filter(x => x.id !== id));
+      if (editandoId === id) editandoId = null;
+      toast(c ? "Apagado: " + c.texto + ". ✓" : "Marcação apagada. ✓");
+      rerender();
+    }));
+    const calCancelar = document.getElementById("calendario-cancelar");
+    if (calCancelar) calCancelar.addEventListener("click", () => { editandoId = null; rerender(); });
+    const calImprimir = document.getElementById("calendario-imprimir");
+    if (calImprimir) calImprimir.addEventListener("click", () => {
+      const antes = document.title;
+      document.title = "Calendário — " + MESES[mesAberto.mes] + " de " + mesAberto.ano;
+      document.body.classList.add("imprimindo-calendario");
+      window.addEventListener("afterprint", () => {
+        document.title = antes;
+        document.body.classList.remove("imprimindo-calendario");
+      }, { once: true });
+      window.print();
+    });
     document.querySelectorAll("[data-semana-tirar]").forEach(b => b.addEventListener("click", () => {
       const [id, dia, hora, turnoId, periodo] = b.getAttribute("data-semana-tirar").split("|");
       const lista = turmas();
@@ -731,6 +1012,9 @@
     proximaAula, rotuloQuando, volumeDaTurma, linksDaTurma, homeHTML,
     configHorario, horariosDoTurno, ocupante, definirCelula, turnoValido, TURNOS_PADRAO,
     sincronizarHoras, gradeTurnoHTML, mostrarNaHome, definirMostrarNaHome,
-    interruptorHomeHTML, faixaHojeHTML
+    interruptorHomeHTML, faixaHojeHTML,
+    agenda, gradeMes, compromissosDoDia, proximosCompromissos,
+    compromissosDaSemana, compromissosSemanaHTML, calendarioHTML,
+    chaveData, somarDias, TIPOS
   };
 })();
