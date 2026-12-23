@@ -77,6 +77,10 @@
   function repertorio() {
     return (window.PACK_CONTEUDO && window.PACK_CONTEUDO.enem && window.PACK_CONTEUDO.enem.repertorio) || [];
   }
+  function temasRedacao() {
+    return (window.PACK_CONTEUDO && window.PACK_CONTEUDO.enemRedacao &&
+      window.PACK_CONTEUDO.enemRedacao.temas) || [];
+  }
   function embaralha(lista) {
     const a = lista.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -326,21 +330,41 @@
     setTimeout(limpa, 1500);
   }
 
+  // Temas oficiais de redação ligados à proposta do Inep: título e ano
+  // conferidos na fonte oficial; os textos motivadores ficam no caderno
+  // oficial (link em cada card), sem reprodução aqui. O recorte e o
+  // "como abordar" são resumo e orientação próprios do app.
+  function temasHTML() {
+    const temas = temasRedacao();
+    if (!temas.length) return "";
+    const provasUrl = (window.PACK_CONTEUDO.enemRedacao || {}).provasEGabaritosUrl || "";
+    return `<p class="section-sub">Os temas oficiais do Enem, do mais recente ao mais antigo, cada um ligado à proposta oficial do Inep. Os textos motivadores estão no caderno de prova do 1º dia, no link de cada tema — aqui vai o recorte do que a proposta pede e uma ideia de como abordar.</p>
+      <div class="grid">${temas.map(t => `<article class="card" id="tema-${t.ano}">
+        <span class="tag">Enem ${t.ano}</span>
+        <h3>${esc(t.titulo)}</h3>
+        <p><b>O recorte da proposta:</b> ${esc(t.recorte)}</p>
+        <p><b>Como abordar:</b> ${esc(t.comoAbordar)}</p>
+        <p class="pq-contagem"><b>Fonte oficial:</b> ${esc(t.fonte)}.</p>
+        <p style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${t.propostaUrl ? `<a class="pq-btn pq-btn-sm pq-btn-amarelo" href="${esc(t.propostaUrl)}" target="_blank" rel="noopener">Proposta e textos motivadores no caderno oficial (PDF) →</a>` : ""}
+          ${t.noticiaUrl ? `<a class="pq-btn pq-btn-sm" href="${esc(t.noticiaUrl)}" target="_blank" rel="noopener">Tema no portal do Inep →</a>` : ""}
+          <a class="pq-btn pq-btn-sm" href="${esc(t.fonteUrl || provasUrl)}" target="_blank" rel="noopener">Provas e gabaritos no Inep →</a>
+        </p></article>`).join("")}</div>`;
+  }
+
   function telaRepertorio() {
     const eixos = repertorio();
     if (!eixos.length) return "";
-    const totalItens = eixos.reduce((s, e) => s + e.itens.length, 0);
     const itens = [];
     eixos.forEach(e => e.itens.forEach(item => itens.push({ eixo: e.eixo, item })));
     const filtrados = estado.eixo === "todos" ? itens : itens.filter(x => x.eixo === estado.eixo);
     return `<div class="pq-cab">
-        <p>Referências reais — lei, autor, obra e instituição — com o jeito de usar sem forçar. Copie e adapte com as suas palavras.</p>
+        <p>Referências reais — lei, autor, obra e instituição — cada uma com a fonte para conferir, e o jeito de usar sem forçar. Copie e adapte com as suas palavras.</p>
       </div>
       <div class="pq-filtros"><span class="pq-rotulo">Eixo</span>
-        <button type="button" class="pq-chip" data-enem-treino-eixo="todos" aria-pressed="${estado.eixo === "todos"}">Todos <small>(${totalItens})</small></button>
-        ${eixos.map(e => `<button type="button" class="pq-chip" data-enem-treino-eixo="${esc(e.eixo)}" aria-pressed="${estado.eixo === e.eixo}">${esc(e.eixo)} <small>(${e.itens.length})</small></button>`).join("")}
+        <button type="button" class="pq-chip" data-enem-treino-eixo="todos" aria-pressed="${estado.eixo === "todos"}">Todos</button>
+        ${eixos.map(e => `<button type="button" class="pq-chip" data-enem-treino-eixo="${esc(e.eixo)}" aria-pressed="${estado.eixo === e.eixo}">${esc(e.eixo)}</button>`).join("")}
       </div>
-      <p class="pq-contagem">${filtrados.length} referência(s)${estado.eixo === "todos" ? "" : " em “" + esc(estado.eixo) + "”"}</p>
       <div class="pq-grade">
         ${filtrados.map(x => {
           const idx = itens.indexOf(x);
@@ -352,6 +376,7 @@
               <p>${esc(x.item.referencia)}</p>
               <p><b>Como usar:</b> ${esc(x.item.comoUsar)}</p>
               <p><b>Serve para temas de:</b> ${x.item.temasQueServe.map(esc).join(", ")}.</p>
+              ${x.item.fonte ? `<p class="pq-contagem"><b>Fonte:</b> ${esc(x.item.fonte)}${x.item.fonteUrl ? ` <a href="${esc(x.item.fonteUrl)}" target="_blank" rel="noopener">Conferir na fonte →</a>` : ""}</p>` : ""}
             </details>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
               <button type="button" class="pq-btn pq-btn-sm pq-btn-amarelo" data-enem-treino-copiar-rep="${idx}">Copiar referência</button>
@@ -434,7 +459,9 @@
         const x = itens[Number(b.getAttribute("data-enem-treino-copiar-rep"))];
         if (!x) return;
         copyText(x.item.referencia + "\nComo usar: " + x.item.comoUsar +
-          "\nServe para temas de: " + x.item.temasQueServe.join(", ") + ".",
+          "\nServe para temas de: " + x.item.temasQueServe.join(", ") + "." +
+          (x.item.fonte ? "\nFonte: " + x.item.fonte +
+            (x.item.fonteUrl ? " " + x.item.fonteUrl : "") : ""),
           "Referência copiada! ✓");
       }); });
   }
@@ -445,5 +472,5 @@
     bindAtividades(document);
   }
 
-  window.PACK_VIEWS.enemTreino = { view, bind, atividadesHTML, bindAtividades, simuladosHTML, repertorioHTML };
+  window.PACK_VIEWS.enemTreino = { view, bind, atividadesHTML, bindAtividades, simuladosHTML, repertorioHTML, temasHTML };
 })();
