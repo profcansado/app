@@ -1,0 +1,201 @@
+/* Responsivo de verdade (Igor, 2026-12-27: "conferir erros assim...
+   o app precisa ser responsivo"). Camada por último, só tela:
+   nada aqui muda identidade, cor ou impressão — só impede texto
+   de estourar caixa, grade de forçar largura e botão de apertar
+   em celular pequeno, tablet e desktop com zoom. */
+@media screen{
+
+/* rede de segurança: nada vaza da viewport (clip não quebra o topo fixo) */
+html,body{overflow-x:clip}
+img,video,svg{max-width:100%}
+h1,h2,h3,p,li,small,b,span,a,button{overflow-wrap:break-word}
+.page-head h1,.section-title,.plano-cab h1,.plano-escolha h2{overflow-wrap:anywhere}
+.wrap{min-width:0}
+.grid>*,.pq-grade>*,.pq-mundos>*,.pq-minis>*,.estante-grade>*,
+.mais-grade>*,.ferr-grade>*,.parecer-lista>*,.notas-grade>*,
+.apo-materias>*,.semana-grade>*,.pq-etapas-grade>*{min-width:0}
+
+/* grades nunca forçam largura maior que a tela */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.pq-mundos{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.pq-grade{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.pq-ferramentas{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.pq-minis{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.semana-grade{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.apo-materias{grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}
+.notas-grade{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+.dor-card-acoes{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.pb-form{grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr))}
+.prova-entrada{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+.parecer-grade{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.estante-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mais-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pq-etapas-grade{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){.pq-etapas-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pq-grade,.pq-ferramentas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:340px){.estante-grade{grid-template-columns:minmax(0,1fr)}}
+
+/* topo: marca encolhe com reticências, nunca corta no meio da palavra */
+.topbar-inner{grid-template-columns:auto minmax(0,1fr) auto auto}
+.brand{min-width:0}
+.brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;
+  font-size:clamp(12.5px,3.6vw,15px)}
+.topbar-search{min-width:0}
+.topbar-search input{min-width:0}
+@media(max-width:760px){
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto}
+}
+
+/* barra inferior: "Ferramentas" cabe em 320 */
+.bottomnav a,.bottomnav button{flex:1 1 0;min-width:0;
+  font-size:clamp(10px,3.1vw,11.5px);letter-spacing:-.2px}
+.bottomnav .nav-buscar{flex:0 0 auto}
+
+/* menu Mais: bloco não estoura, título quebra sem cortar */
+.mais-item{min-width:0;padding:clamp(12px,4vw,16px)}
+.mais-item b{font-size:clamp(14px,4.4vw,16px);overflow-wrap:anywhere;line-height:1.15}
+.mais-item small{line-height:1.3}
+
+/* Planejamento — escolha da matéria (a captura do Igor):
+   cartão estica com a grade, nome nunca vaza, ano não quebra no meio */
+.plano-materias{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.plano-materia-card{min-width:0;padding:clamp(14px,4vw,18px)}
+.plano-materia-card b{font-size:clamp(17px,5vw,23px);overflow-wrap:anywhere;
+  hyphens:none;line-height:1.08}
+.plano-materia-card small{display:block;margin-top:6px;line-height:1.5}
+.plano-materia-card small span{white-space:nowrap}
+.plano-escolha,.plano-bloco{padding:clamp(16px,4.5vw,24px)}
+.plano-conteudo-txt{min-width:0}
+.plano-btn{white-space:normal;text-align:center}
+.plano-nova-turma label{flex:1 1 140px;min-width:0}
+.plano-nova-turma input,.plano-nova-turma select{width:100%;min-width:0;box-sizing:border-box}
+.plano-nova-turma .plano-btn{flex:1 1 220px}
+.plano-chip{max-width:100%;white-space:normal;text-align:center}
+
+/* Ferramentas em blocos: título inteiro em 320, sem corte */
+@media(max-width:700px){
+  .prova-entrada.ferr-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ferr-bloco{min-width:0;padding:14px}
+  .ferr-bloco h2{font-size:clamp(15px,4.6vw,19px);overflow-wrap:anywhere;line-height:1.12}
+  .ferr-bloco p{overflow-wrap:break-word}
+}
+
+/* Parecer: lista e deslize cabem em 320/360 */
+.parecer-lista{grid-template-columns:minmax(0,1fr)}
+.parecer-aluno,.parecer-painel{min-width:0;padding:clamp(16px,4.5vw,22px)}
+.parecer-nota-linha{gap:8px}
+.parecer-nota-linha input[type=range]{flex:1 1 0;min-width:0}
+.parecer-nota-num{min-width:56px;font-size:clamp(24px,7vw,30px)}
+.parecer-aluno-topo h3{overflow-wrap:anywhere;min-width:0}
+
+/* Mapa da sala: grade inteira visível no celular, sem rolagem escondida */
+@media(max-width:760px){
+  .pq-mapa-quadro{padding:10px;overflow-x:visible}
+  .pq-mapa-lousa,.pq-mapa-grade,.pq-mapa-extras{min-width:0}
+  .pq-mapa-linha{gap:6px}
+  .pq-carteira{min-height:54px;padding:4px 2px 6px;border-radius:11px}
+  .pq-carteira span{font-size:11.5px}
+  .pq-carteira small{font-size:9px}
+  .pq-mapa-corredor{flex-basis:10px}
+  .pq-mapa-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Biblioteca/Aulas: etapa e nome da matéria sem estourar */
+.pq-etapa-btn{min-width:0}
+.pq-etapa-btn b{font-size:clamp(15px,4.4vw,19px);overflow-wrap:anywhere}
+.estante-area-tit{min-width:0}
+.estante-regua{min-width:0}
+.estante-nome{overflow-wrap:anywhere}
+.estante-filtros{min-width:0}
+@media(max-width:640px){
+  .estante-filtros{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .estante-filtros .pq-chip{min-width:0;overflow-wrap:anywhere}
+}
+
+/* home: faixa vazia e busca cabem */
+.minhas-aulas-vazia>div{min-width:0;flex:1 1 180px}
+@media(max-width:760px){.minhas-aulas-vazia .btn{margin-left:0}}
+.pq-busca input,.search-big input{min-width:0}
+.hero,.pq-hero{padding:clamp(20px,5vw,34px) clamp(16px,5vw,28px)}
+.login-card{padding:clamp(22px,6vw,34px) clamp(18px,6vw,30px)}
+
+/* Meu horário: nome da turma não vaza da casa */
+.grade-casa b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.grade-dia{font-size:clamp(10.5px,3.4vw,13px);letter-spacing:.8px}
+.horario-config label{min-width:0}
+.horario-config input,.horario-config select{min-width:0;max-width:100%}
+
+/* aula e tabelas: palavra longa quebra, tabela não força a página */
+.lesson-body table{min-width:0}
+.lesson-nav a{min-width:min(200px,100%)}
+.lesson-hero h1,.col-cab h1{overflow-wrap:anywhere}
+
+/* projetor: rodapé cabe em 320 */
+.projetor-topo{flex-wrap:wrap;gap:8px}
+.projetor-rodape{gap:8px}
+.projetor-nav{min-width:0;font-size:clamp(13px,4vw,16px);padding:10px 12px}
+.projetor-conta,.projetor-pontos{min-width:0}
+
+/* menus que rolam de lado avisam com desvanecimento na borda */
+.enem-menu{max-width:100%;overflow-x:auto;
+  mask-image:linear-gradient(to right,#000 92%,transparent)}
+.enem-menu-item{flex:0 0 auto}
+
+}
+
+/* --- segunda passada: relatórios completos das frentes A e C --- */
+@media screen{
+/* Aulas: nome da matéria inteiro em 341–425 (fonte fluida, sem corte) */
+.estante-nome{font-size:clamp(17px,4.7vw,34px);max-width:100%}
+@media(max-width:640px){.estante-nome{font-size:clamp(16px,4.7vw,21px)}
+  .estante-destaque .estante-nome{font-size:clamp(24px,7vw,30px)}}
+.estante-abrir{white-space:nowrap}
+/* Meu horário: matéria abreviada na casa estreita */
+.grade-casa-abrev{display:none}
+@media(max-width:560px){
+  .grade-casa-materia{display:none}
+  .grade-casa-abrev{display:inline}
+  .grade-casa small{letter-spacing:.4px}
+}
+/* documento da coordenação: folha respira no celular */
+@media(max-width:560px){
+  .plano-doc-folha{padding:16px}
+  .plano-doc-tabela{min-width:480px;font-size:12.5px}
+}
+/* home: faixa de hoje e compromissos sem corte */
+.faixa-hoje-cab{flex-wrap:wrap;gap:8px}
+.faixa-hoje-cab b{min-width:0}
+@media(max-width:400px){.faixa-hoje-cab b{font-size:17px}}
+.compromisso-texto{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical}
+.plano-copiar-txt b{font-size:clamp(16px,4.6vw,21px)}
+/* barra inferior e folha do Mais travadas na viewport */
+.bottomnav{width:100vw;max-width:100vw}
+.mais-folha{overflow-x:hidden;max-width:100vw}
+/* simulado gerado: 1 coluna no celular (regra mobile estava morta) */
+@media(max-width:700px){.enem-page .enem-folha-questoes{column-count:1}}
+/* projetor: rodapé legível em 320 */
+@media(max-width:480px){
+  .projetor-nav{flex:none;padding:10px 14px}
+  .projetor-conta{white-space:nowrap}
+  .projetor-pontos{display:none}
+}
+/* tablet: menu do topo numa linha rolável, sem comer a tela */
+@media(min-width:761px) and (max-width:980px){
+  .topbar nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .topbar nav a{flex:0 0 auto}
+}
+/* ENEM: pílulas cabem no desktop */
+@media(min-width:1024px){
+  .enem-menu{mask-image:none}
+  .enem-menu-item{padding:8px 12px;font-size:14px}
+}
+@media(max-width:400px){
+  .enem-table{font-size:12.5px}
+  .enem-table th,.enem-table td{padding:7px 6px}
+  .pq-busca-filtros label{flex:1 1 100%}
+}
+.lesson-num{width:auto;min-width:46px;padding:0 6px}
+.login-tema{z-index:5}
+@media(max-width:400px){.login-screen{padding-top:64px}}
+}
