@@ -256,6 +256,8 @@
   // slides: [{titulo, texto}] ou aoVivo: função que devolve
   // {grande, legenda, cor} a cada 250ms (cronômetro, medidor).
   let projetorAtual = null;
+  // navegar fecha o projetor: overlay órfão cobrindo o app, nunca
+  window.addEventListener("hashchange", () => fecharProjetor());
   function fecharProjetor() {
     if (!projetorAtual) return;
     const p = projetorAtual;

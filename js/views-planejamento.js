@@ -242,7 +242,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <div class="plano-materias">${materias.map(m => `
           <button type="button" class="plano-materia-card" style="background:${CORES[m] || "#1649C8"}"
             data-plano-materia="${esc(m)}" aria-pressed="${e.materia === m}">
-            <b>${esc(m)}</b><small>${anosDaMateria(m).join(" · ")}</small>
+            <b>${esc(m)}</b><small>${anosDaMateria(m).map(a => `<span>${esc(a)}</span>`).join(" · ")}</small>
           </button>`).join("")}
         </div>
         ${e.materia && anosDaMateria(e.materia).length ? `

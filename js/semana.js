@@ -649,6 +649,15 @@
   // ---------- editor do horário semanal ----------
   let turnoAberto = null;   // id do turno na aba aberta
   let celulaAberta = null;  // {turno, dia, hora, periodo} esperando escolha
+  // casa da grade no celular é estreita: matéria abreviada (MAT, LP...)
+  function abreviaturaMateria(m) {
+    const mapa = { "Matemática": "MAT", "Língua Portuguesa": "LP", "Biologia": "BIO",
+      "História": "HIST", "Geografia": "GEO", "Física": "FIS", "Química": "QUI",
+      "Arte": "ARTE", "Ciências": "CIE", "Língua Inglesa": "ING", "Inglês": "ING",
+      "Espanhol": "ESP", "Filosofia": "FIL", "Sociologia": "SOC",
+      "Educação Física": "EF", "Ensino Religioso": "ER", "Projeto de Vida": "PV" };
+    return mapa[m] || String(m || "").slice(0, 4).toUpperCase();
+  }
   function corDaTurma(lista, turma) {
     const i = lista.findIndex(t => t.id === turma.id);
     return CORES[(i < 0 ? 0 : i) % CORES.length];
@@ -667,7 +676,7 @@
           style="animation-delay:${atraso}ms"
           data-horario-celula="${turno.id}|${d}|${h.periodo}"
           aria-label="${DIAS[d]}, ${h.periodo}º horário${h.inicio ? ", " + h.inicio : ""}: ${t ? esc(t.nome) : "livre — toque para preencher"}">
-          ${t ? `<b>${esc(t.nome)}</b><small>${esc(t.materia || "")}</small>` : `<span class="grade-mais" aria-hidden="true">+</span>`}
+          ${t ? `<b>${esc(t.nome)}</b><small><span class="grade-casa-materia">${esc(t.materia || "")}</span><span class="grade-casa-abrev" aria-hidden="true">${esc(abreviaturaMateria(t.materia))}</span></small>` : `<span class="grade-mais" aria-hidden="true">+</span>`}
         </button>`;
       }).join("");
       const intervalo = h.periodo === turno.intervaloApos
