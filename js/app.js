@@ -203,7 +203,9 @@
     biblioteca: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
     ferramentas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
     blog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>',
+    planejamento: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="9 16 11 18 15 14"></polyline></svg>',
     horario: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+    notas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>',
     logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>'
   };
   function topbar(active) {
@@ -217,6 +219,7 @@
         <a href="#/" class="${on("home")}"${cur("home")}>Início</a>
         <a href="#/materias" class="${on("materias")}"${cur("materias")}>Aulas</a>
         <a href="#/meu-horario" class="${on("meu-horario")}"${cur("meu-horario")}>Meu horário</a>
+        <a href="#/planejamento" class="${on("planejamento")}"${cur("planejamento")}>Planejamento</a>
         <a href="#/ferramentas" class="${on("ferramentas")}"${cur("ferramentas")}>Ferramentas</a>
         <a href="#/enem" class="${on("enem")}"${cur("enem")}>ENEM</a>
         <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>Biblioteca</a>
@@ -224,6 +227,7 @@
         <a href="https://profcansado.github.io/blog/" class="blog-link" target="_blank" rel="noopener" title="Blog Professor Cansado: dinâmicas, jogos e ferramentas (abre em nova aba)">Blog ↗</a>
       </nav>
       <button class="btn-instalar" id="btn-instalar" type="button" title="Instalar o app na tela inicial">⬇ Instalar app</button>
+      ${window.PackNotas ? PackNotas.atalhoHTML() : ""}
       <button class="btn-tema" type="button" onclick="alternarTema()" aria-label="Alternar modo noturno" title="Modo noturno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
       <button class="btn-logout" id="btn-logout" aria-label="Sair" title="Sair">${NAV_ICONS.logout}</button>
     </div></header>
@@ -232,7 +236,7 @@
       <a href="#/ferramentas" class="${on("ferramentas") || on("dinamicas")}"${cur("ferramentas")}>${NAV_ICONS.ferramentas}<span>Ferramentas</span></a>
       <a href="#/busca" class="nav-buscar ${on("busca")}"${cur("busca")} aria-label="Buscar no app"><span class="nav-buscar-bola"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.5" y2="16.5"></line></svg></span><span>Buscar</span></a>
       <a href="#/biblioteca" class="${on("biblioteca")}"${cur("biblioteca")}>${NAV_ICONS.biblioteca}<span>Biblioteca</span></a>
-      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas","semana","meu-horario","imprimiveis","plano-bimestre"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
+      <button type="button" id="btn-mais" class="${["materias","extras","enem","ferramentas","sequencias","avaliacao","gestao","turmas","semana","meu-horario","planejamento","imprimiveis","plano-bimestre","notas"].includes(active) ? "active" : ""}" aria-haspopup="dialog" aria-expanded="false">${NAV_ICONS.materias}<span>Mais</span></button>
     </nav>
     <div class="mais-fundo" id="mais-fundo" hidden></div>
     <div class="mais-folha" id="mais-folha" role="dialog" aria-modal="true" aria-label="Mais áreas do app" hidden>
@@ -241,8 +245,10 @@
       <p class="mais-sub">O Pack de Planejamentos e o resto do parque, num toque.</p>
       <div class="mais-grade">
         <a class="mais-item m-verde" href="#/meu-horario">${NAV_ICONS.horario}<b>Meu horário</b><small>Sua grade da semana, toque e monte</small></a>
+        <a class="mais-item m-azul" href="#/planejamento">${NAV_ICONS.planejamento}<b>Planejamento</b><small>O ano da sua matéria, conteúdo a conteúdo</small></a>
         <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>Aula pronta da sua matéria e do seu ano</small></a>
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
+        <a class="mais-item m-amarelo" href="#/notas">${NAV_ICONS.notas}<b>Bloco de notas</b><small>Anote e fica salvo sozinho</small></a>
         <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
         <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
         <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Simulado, temas e redação</small></a>
@@ -1527,6 +1533,8 @@
   const ENEM_SECOES = [
     { slug: "simulados", menu: "Simulados", cor: "verde", tag: "Imprimir e aplicar", titulo: "Simulados para imprimir",
       texto: "Folha única por área, pronta pra imprimir e aplicar na sala. Gabarito comentado só na tela." },
+    { slug: "apostila", menu: "Apostila", cor: "amarelo", tag: "Cursinho · dar aula", titulo: "Apostila ENEM",
+      texto: "Ciclo de aulas por matéria, cada uma completa: o que falar, como explicar e exercícios para projetar." },
     { slug: "temas", menu: "Temas", cor: "azul", tag: "Redação", titulo: "Temas de redação",
       texto: "Os temas oficiais do Enem, cada um com uma ideia de como abordar." },
     { slug: "treino-redacao", menu: "Treino de redação", cor: "vermelho", tag: "Praticar", titulo: "Treino de redação",
@@ -1568,8 +1576,8 @@
       ${ENEM_SECOES.map((c, i) => `<a class="enem-menu-item enem-menu-${c.cor}${ativa === c.slug ? " ativa" : ""}" href="#/enem/${c.slug}"${ativa === c.slug ? ' aria-current="page"' : ""}><span class="enem-menu-num" aria-hidden="true">${i + 1}</span>${c.menu}</a>`).join("")}
     </nav>`;
   }
-  function enemPaginaHTML(titulo, sub, corpo) {
-    const atual = (ENEM_SECOES.find(c => c.titulo === titulo) || {}).slug;
+  function enemPaginaHTML(titulo, sub, corpo, slugForcado) {
+    const atual = slugForcado || (ENEM_SECOES.find(c => c.titulo === titulo) || {}).slug;
     return `${topbar("enem")}<main class="wrap enem-page">
       ${enemMenuHTML(atual)}
       <h1 class="section-title enem-pagina-titulo">${titulo}</h1>
@@ -1577,8 +1585,17 @@
       ${corpo}
     </main>${footer()}`;
   }
-  function viewEnem(secao) {
+  function viewEnem(secao, sub, sub2) {
     const treino = window.PACK_VIEWS && PACK_VIEWS.enemTreino;
+    if (secao === "apostila") {
+      const apostila = window.PACK_VIEWS && PACK_VIEWS.enemApostila;
+      const cat = apostila && sub ? (apostila.CATALOGO || []).flatMap(a => a.materias).find(m => m.slug === sub) : null;
+      const titulo = !sub ? "Apostila ENEM"
+        : sub2 ? "Aula " + sub2 + (cat ? " · " + cat.materia : "")
+        : cat ? "Apostila de " + cat.materia : "Apostila ENEM";
+      return enemPaginaHTML(titulo, "",
+        `${apostila ? apostila.view(sub, sub2) : ""}`, "apostila");
+    }
     if (secao === "simulados") {
       return enemPaginaHTML("Simulados para imprimir", "",
         `${treino && treino.atividadesHTML ? treino.atividadesHTML() : ""}
@@ -1708,6 +1725,10 @@
       PACK_VIEWS.enemTreino.bind(new URLSearchParams());
       if (PACK_VIEWS.enemTreino.bindAtividades) PACK_VIEWS.enemTreino.bindAtividades(document);
     }
+    const partesEnem = parseHash().parts;
+    if (partesEnem[1] === "apostila" && window.PACK_VIEWS && PACK_VIEWS.enemApostila) {
+      PACK_VIEWS.enemApostila.bind(partesEnem[2], partesEnem[3]);
+    }
     document.querySelectorAll("[data-projetar-redacao]").forEach(b =>
       b.addEventListener("click", () => projetarRedacao(b)));
     document.querySelectorAll("[data-folha-redacao]").forEach(b =>
@@ -1795,7 +1816,7 @@
     else setMateria(null);
     let html;
     if (parts.length === 0) { app.innerHTML = viewHome(); bindHome(); bindChrome(); window.scrollTo(0, 0); return; }
-    const [r, a, b] = parts;
+    const [r, a, b, c] = parts;
     if (r === "login") { location.hash = "#/"; return; }
     if (r === "nivel") { app.innerHTML = viewNivel(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materias") { app.innerHTML = viewMaterias(); bindMaterias(); bindChrome(); window.scrollTo(0, 0); return; }
@@ -1825,17 +1846,17 @@
     }
     if (r === "enem") {
       const secao = a === "tema" ? "temas" : a;
-      app.innerHTML = viewEnem(secao); bindEnem(); bindChrome();
+      app.innerHTML = viewEnem(secao, b, c); bindEnem(); bindChrome();
       if (a === "tema" && b) { const el = document.getElementById("tema-" + b); if (el) el.scrollIntoView(); else window.scrollTo(0, 0); }
       else window.scrollTo(0, 0);
       return;
     }
-    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "semana" || r === "meu-horario" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao" || r === "prova" || r === "correcao")) {
+    if (window.PACK_VIEWS && (r === "sequencias" || r === "sequencia" || r === "avaliacao" || r === "gestao" || r === "turmas" || r === "semana" || r === "meu-horario" || r === "imprimiveis" || r === "plano-bimestre" || r === "colecao" || r === "prova" || r === "correcao" || r === "planejamento" || r === "notas")) {
       const nome = r === "sequencia" ? "sequencias" : r === "plano-bimestre" ? "planoBimestre" : r === "colecao" ? "colecoes" : (r === "semana" || r === "meu-horario") ? "semana" : r;
       const mod = PACK_VIEWS[nome];
       if (mod) {
-        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" || r === "prova" || r === "correcao" ? "ferramentas" : r === "colecao" ? "materias" : (r === "semana" || r === "meu-horario") ? "meu-horario" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
-        mod.bind(query, (r === "sequencia" || r === "colecao") ? a : undefined);
+        app.innerHTML = topbar(r === "imprimiveis" || r === "plano-bimestre" || r === "prova" || r === "correcao" || r === "notas" ? "ferramentas" : r === "colecao" ? "materias" : (r === "semana" || r === "meu-horario") ? "meu-horario" : nome) + '<main class="wrap">' + mod.view(query, (r === "sequencia" || r === "colecao" || r === "notas") ? a : undefined, r === "colecao" ? b : undefined) + "</main>" + footer();
+        mod.bind(query, (r === "sequencia" || r === "colecao" || r === "notas") ? a : undefined);
         bindChrome(); window.scrollTo(0, 0); return;
       }
     }

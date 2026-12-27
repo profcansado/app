@@ -226,7 +226,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     const conteudos = conteudosDoFiltro();
     let resultado = "";
     if (estado.gerada) {
-      resultado = estado.gerada.versoes.map(v => `
+      resultado = origemHTML(estado.gerada) + estado.gerada.versoes.map(v => `
         <div class="prova-painel prova-nao-imprime" style="margin-top:24px">
           <h2>Versão ${esc(v.nome)} pronta</h2>
           <p class="prova-sub">Uma folha A4, frente e verso. Na impressora, escolha “frente e verso” (virar na borda longa).</p>
@@ -356,7 +356,9 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <div class="prova-mapa-barra"><i style="width:${l.pct}%;background:${l.pct >= 70 ? "#159A6C" : l.pct >= 45 ? "#FFC400" : "#E63B2E"}"></i></div>
       </div>`).join("")}
       ${pior && pior.pct < 70 ? `<div class="prova-retomada">A turma tropeçou em <b>${esc(pior.conteudo)}</b>.
-        <a href="#/busca?q=${encodeURIComponent(pior.conteudo)}">Abrir aula pronta de retomada →</a></div>` : ""}
+        ${prova.origem && prova.origem.tipo === "planejamento"
+          ? `<a href="#/planejamento?materia=${encodeURIComponent(prova.origem.materia)}&ano=${encodeURIComponent(prova.origem.ano)}">Retomar no Planejamento →</a> · <a href="#/busca?q=${encodeURIComponent(pior.conteudo)}">aula pronta de retomada →</a>`
+          : `<a href="#/busca?q=${encodeURIComponent(pior.conteudo)}">Abrir aula pronta de retomada →</a>`}</div>` : ""}
     </section>`;
   }
 
@@ -469,8 +471,59 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     }));
   }
 
+  // ---------- prova do período (Planejamento) ----------
+  // "Até onde você foi?": questões dos conteúdos dados até aqui,
+  // completando com a matéria/ano sem narrar o banco na tela.
+  function gerarDoPeriodo(cfg) {
+    const qtd = cfg.qtd || 10;
+    const bnccs = new Set(), temas = new Set();
+    (cfg.conteudos || []).forEach(c => {
+      (c.bncc || []).forEach(b => bnccs.add(b));
+      (c.temas || []).forEach(t => temas.add(t));
+    });
+    const pool = banco().filter(q => q.etapa === cfg.etapa && q.materia === cfg.materia);
+    const pontos = q => (bnccs.has(q.bncc) ? 3 : 0) + (temas.has(q.conteudo) ? 3 : 0) +
+      (q.ano === cfg.ano ? 1 : 0);
+    const seedBase = ["periodo", cfg.etapa, cfg.materia, cfg.ano, cfg.ate || ""].join("|");
+    const rand = rng(seedBase + "|sorteio");
+    const ordenadas = embaralhar(pool, rand)
+      .sort((a, b) => pontos(b) - pontos(a));
+    const escolhidas = ordenadas.slice(0, qtd);
+    const restantes = ordenadas.slice(qtd);
+    const versoes = [{ nome: "A", questoes: montarVersao(seedBase + "|A", escolhidas) },
+      { nome: "B", questoes: montarVersao(seedBase + "|B", escolhidas) }];
+    if (restantes.length >= 5)
+      versoes.push({ nome: "Recuperação", questoes: montarVersao(seedBase + "|R", restantes.slice(0, qtd)) });
+    const prova = {
+      id: "prova-" + Date.now().toString(36),
+      criadaEm: new Date().toISOString(),
+      etapa: cfg.etapa, materia: cfg.materia, ano: cfg.ano,
+      conteudo: cfg.rotulo || "Prova do período",
+      origem: { tipo: "planejamento", materia: cfg.materia, ano: cfg.ano,
+        bloco: cfg.bloco || "", ate: cfg.ate || "",
+        conteudos: (cfg.conteudos || []).map(c => c.titulo) },
+      versoes
+    };
+    const salvas = lerLS(LS_PROVAS, []);
+    salvas.unshift(prova);
+    gravarLS(LS_PROVAS, salvas.slice(0, 30));
+    estado.etapa = cfg.etapa; estado.materia = cfg.materia;
+    estado.ano = cfg.ano; estado.conteudo = ""; estado.gerada = prova;
+    return prova;
+  }
+
+  function origemHTML(prova) {
+    if (!prova.origem || prova.origem.tipo !== "planejamento") return "";
+    const o = prova.origem;
+    return `<div class="plano-origem prova-nao-imprime">
+      <span class="plano-selo">Prova do período</span>
+      <p>${esc(o.materia)} · ${esc(o.ano)}${o.ate ? " — até <b>" + esc(o.ate) + "</b>" : ""}.
+      <a href="#/planejamento?materia=${encodeURIComponent(o.materia)}&ano=${encodeURIComponent(o.ano)}">Voltar ao Planejamento →</a></p>
+    </div>`;
+  }
+
   window.PACK_VIEWS.prova = { view: viewProva, bind: bindProva };
   window.PACK_VIEWS.correcao = { view: viewCorrecao, bind: bindCorrecao };
   // exposto para testes
-  window.PACK_PROVA = { repartir, montarVersao, notaDe, estado };
+  window.PACK_PROVA = { repartir, montarVersao, notaDe, estado, gerarDoPeriodo, folhaHTML, gabaritoHTML, origemHTML, imprimirVersao };
 })();

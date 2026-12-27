@@ -124,10 +124,10 @@
       </div>
       <p class="pq-rotulo enem-atividade-passo">2 · Matéria de ${esc(area)}</p>
       <div class="pq-filtros enem-atividade-materias" role="group" aria-label="Matéria do simulado">
-        <button type="button" class="pq-chip" data-enem-materia="todas" aria-pressed="${materia === "todas"}">Todas as matérias <small>(${poolDe(area, "todas").length})</small></button>
+        <button type="button" class="pq-chip" data-enem-materia="todas" aria-pressed="${materia === "todas"}">Todas as matérias</button>
         ${MATERIAS_POR_AREA[area].map(m => {
           const n = poolDe(area, m).length;
-          return `<button type="button" class="pq-chip" data-enem-materia="${esc(m)}" aria-pressed="${materia === m}" ${n ? "" : "disabled"}>${esc(m)} <small>(${n})</small></button>`;
+          return `<button type="button" class="pq-chip" data-enem-materia="${esc(m)}" aria-pressed="${materia === m}" ${n ? "" : "disabled"}>${esc(m)}</button>`;
         }).join("")}
       </div>
       ${acao}

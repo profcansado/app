@@ -438,7 +438,9 @@
   }
   function agenda() {
     return lsGet(LS_AGENDA).filter(compromissoValido)
-      .map(c => ({ id: c.id, data: c.data, texto: String(c.texto).trim(), tipo: tipoDe(c.tipo).id }))
+      .map(c => ({ id: c.id, data: c.data, texto: String(c.texto).trim(), tipo: tipoDe(c.tipo).id,
+        // vínculo com o Planejamento: prova marcada sabe de qual bloco do ano é
+        plano: (c.plano && c.plano.materia && c.plano.ano) ? c.plano : undefined }))
       .sort((a, b) => a.data.localeCompare(b.data) || a.texto.localeCompare(b.texto));
   }
   function salvarAgenda(lista) {
@@ -552,7 +554,7 @@
       const t = tipoDe(c.tipo);
       return `<li class="cal-item">
         <span class="compromisso-ponto compromisso-${t.cor}" aria-hidden="true"></span>
-        <span class="cal-item-texto"><b>${esc(c.texto)}</b><small>${esc(t.nome)}</small></span>
+        <span class="cal-item-texto"><b>${esc(c.texto)}</b><small>${esc(t.nome)}${c.plano ? ` · <a href="#/planejamento?materia=${encodeURIComponent(c.plano.materia)}&ano=${encodeURIComponent(c.plano.ano)}">ver no Planejamento →</a>` : ""}</small></span>
         <button type="button" class="cal-item-acao" data-cal-editar="${esc(c.id)}"
           aria-label="Editar ${esc(c.texto)}">✎</button>
         <button type="button" class="cal-item-acao" data-cal-apagar="${esc(c.id)}"

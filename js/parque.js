@@ -923,7 +923,7 @@
     return `<div class="pq">
       <div class="pq-cab"><h1>Ferramentas <span class="pq-marcado">da Sala</span></h1>
       <p>Para usar na hora da aula, projetando ou no celular: dinâmicas, tempo, sorteio, barulho, grupos sem papelzinho perdido — e o gerador de prompt com IA gratuita, logo abaixo.</p></div>
-      <nav class="prova-entrada" aria-label="Prova pronta e correção rápida">
+      <nav class="prova-entrada" aria-label="Prova pronta, correção rápida e bloco de notas">
         <a class="prova-card-entrada prova-card-prova" href="#/prova">
           <span class="prova-num" aria-hidden="true">1</span>
           <span class="prova-selo">Novo · frente e verso</span>
@@ -935,6 +935,12 @@
           <span class="prova-selo">Novo · por toque</span>
           <h2>Correção rápida</h2>
           <p>Toque na letra que o aluno marcou: nota na hora e mapa de erros da turma com retomada sugerida.</p>
+        </a>
+        <a class="prova-card-entrada prova-card-notas" href="#/notas">
+          <span class="prova-num" aria-hidden="true">3</span>
+          <span class="prova-selo">Novo · sempre salvo</span>
+          <h2>Bloco de notas</h2>
+          <p>Um bloco para cada turma ou reunião, com páginas dentro. Escreveu, guardou — sem botão salvar.</p>
         </a>
       </nav>
       <section class="pq-dinamicas-destaque" aria-label="Dinâmicas">
