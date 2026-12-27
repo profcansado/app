@@ -52,6 +52,26 @@
 .parecer-nota-num{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:30px;
   min-width:64px;text-align:center;background:#F1E9FF;border:var(--pq-borda);
   border-radius:14px;padding:4px 8px}
+/* chips que direcionam o texto: socioemocional + focos (Igor 16:17) */
+.parecer-direcoes{margin:0 0 14px}
+.parecer-direcoes-rotulo{font-weight:800;font-size:14px;display:block;margin-bottom:8px}
+.parecer-direcoes-rotulo small{color:#5A6484;font-weight:700}
+.parecer-dims{display:flex;flex-wrap:wrap;gap:8px}
+.parecer-dim{min-height:44px;padding:8px 14px;border:var(--pq-borda);border-radius:999px;
+  background:#fff;color:var(--pq-tinta);font-weight:800;font-size:14px;cursor:pointer;
+  box-shadow:3px 3px 0 var(--pq-tinta);transition:transform .15s ease,box-shadow .15s ease}
+.parecer-dim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.parecer-dim small{font-weight:700;opacity:.75}
+.parecer-dim-forte{background:#BFE9D8}
+.parecer-dim-desenvolvimento{background:#CFE0FF}
+.parecer-dim-apoio{background:#FFE1B8}
+.parecer-dim-misto{background:#F1E9FF}
+.parecer-focos{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.parecer-focos-rotulo{font-weight:800;font-size:14px}
+.parecer-foco{min-height:44px;padding:8px 14px;font-size:14px}
+.parecer-turma-toda summary{font-weight:900;font-size:17px;cursor:pointer;
+  min-height:44px;display:flex;align-items:center;text-transform:uppercase}
+.parecer-turma-toda .parecer-dica{margin:0 0 12px}
 .parecer-texto{width:100%;box-sizing:border-box;border:var(--pq-borda);border-radius:16px;
   padding:16px;font:inherit;font-weight:600;line-height:1.55;background:#FFFDF6;
   color:var(--pq-tinta);resize:vertical}
@@ -70,8 +90,14 @@
   html[data-tema="noturno"] .parecer-vazio{background:#1B2138;color:#F0EDDF;
     box-shadow:6px 6px 0 rgba(0,0,0,.55)}
   html[data-tema="noturno"] .parecer-chip,
+  html[data-tema="noturno"] .parecer-dim,
   html[data-tema="noturno"] .parecer-passo{background:#21273F;color:#F0EDDF}
   html[data-tema="noturno"] .parecer-chip.ativo{background:var(--pq-amarelo);color:#17203A}
+  html[data-tema="noturno"] .parecer-dim-forte{background:#1E4D3A;color:#D8F5E6}
+  html[data-tema="noturno"] .parecer-dim-desenvolvimento{background:#24365E;color:#DCE8FF}
+  html[data-tema="noturno"] .parecer-dim-apoio{background:#5A3D14;color:#FFE9C4}
+  html[data-tema="noturno"] .parecer-dim-misto{background:#2A2145;color:#E6DEFF}
+  html[data-tema="noturno"] .parecer-direcoes-rotulo small{color:#A9B0C9}
   html[data-tema="noturno"] .parecer-texto{background:#141A2E;color:#F0EDDF}
   html[data-tema="noturno"] .parecer-nota-num{background:#2A2145;color:#FFC400}
   html[data-tema="noturno"] .parecer-conteudos,

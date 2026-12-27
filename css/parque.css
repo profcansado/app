@@ -971,3 +971,80 @@ body.pq-imprimindo .col-folha{display:block}
   .enem-menu-item{transition:none}
   .enem-menu-item:hover{transform:none}
 }
+
+/* Ferramentas em blocos enumerados (Igor, 2026-12-27 16:19):
+   tudo em blocos 1, 2, 3...; tocar entra na página da ferramenta.
+   Gestalt: cor viva + número gigante + título + frase de solução.
+   Mobile fluido: dois blocos por linha, cascata discreta, toque
+   que afunda e página que entra suave. Só transform/opacity. */
+.ferr-grade{margin-bottom:30px}
+.ferr-bloco{display:flex;flex-direction:column;min-height:150px}
+.ferr-bloco p{flex:1}
+.ferr-entrar{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  font-size:14px;text-transform:uppercase;letter-spacing:.6px;margin-top:14px}
+.prova-card-entrada.ferr-card-vermelho{background:var(--pq-vermelho);color:#fff}
+.prova-card-entrada.ferr-card-azul{background:var(--pq-azul);color:#fff}
+.prova-card-entrada.ferr-card-laranja{background:#F97316;color:#fff}
+.prova-card-entrada.ferr-card-turquesa{background:#0FA3A3;color:#fff}
+.prova-card-entrada.ferr-card-amarelo-claro{background:#FFE066;color:var(--pq-tinta)}
+.prova-card-entrada.ferr-card-rosa-claro{background:#FFC2D1;color:var(--pq-tinta)}
+.prova-card-entrada.ferr-card-verde-claro{background:#8FE3C0;color:var(--pq-tinta)}
+.prova-card-entrada.ferr-card-lilas{background:#C4B5FD;color:var(--pq-tinta)}
+.prova-card-entrada.ferr-card-indigo{background:#4338CA;color:#fff}
+.prova-card-entrada.ferr-card-vermelho .prova-selo,.prova-card-entrada.ferr-card-azul .prova-selo,
+.prova-card-entrada.ferr-card-laranja .prova-selo,.prova-card-entrada.ferr-card-turquesa .prova-selo,
+.prova-card-entrada.ferr-card-indigo .prova-selo{background:#fff;color:var(--pq-tinta)}
+@media(max-width:700px){
+  .prova-entrada.ferr-grade{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ferr-bloco{min-height:132px;padding:16px;border-radius:20px}
+  .ferr-bloco .prova-num{font-size:44px;right:10px;top:4px}
+  .ferr-bloco .prova-selo{font-size:9.5px;padding:3px 8px;letter-spacing:.8px}
+  .ferr-bloco h2{font-size:19px;margin:8px 0 6px}
+  .ferr-bloco p{font-size:13.5px;line-height:1.4}
+  .ferr-entrar{font-size:12.5px;margin-top:10px}
+}
+.ferr-voltar{display:inline-flex;align-items:center;min-height:44px;
+  padding:8px 18px;margin-bottom:16px;border:var(--pq-borda);border-radius:999px;
+  background:var(--pq-branco);color:var(--pq-tinta);text-decoration:none;
+  font-weight:900;box-shadow:3px 3px 0 var(--pq-tinta);
+  transition:transform .14s ease,box-shadow .14s ease}
+.ferr-voltar:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.ferr-cab h1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ferr-cab-num{display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;flex:0 0 auto;border:var(--pq-borda);border-radius:16px;
+  background:var(--pq-amarelo);color:var(--pq-tinta);
+  font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:26px;
+  box-shadow:4px 4px 0 var(--pq-tinta)}
+.ferr-pagina .pq-painel,.ferr-pagina .pq-mapa-sala{margin-bottom:30px}
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes ferr-entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .ferr-grade>*{animation:ferr-entra .34s cubic-bezier(.22,.9,.32,1) both}
+  .ferr-grade>*:nth-child(2){animation-delay:28ms}
+  .ferr-grade>*:nth-child(3){animation-delay:56ms}
+  .ferr-grade>*:nth-child(4){animation-delay:84ms}
+  .ferr-grade>*:nth-child(5){animation-delay:112ms}
+  .ferr-grade>*:nth-child(6){animation-delay:140ms}
+  .ferr-grade>*:nth-child(7){animation-delay:168ms}
+  .ferr-grade>*:nth-child(8){animation-delay:196ms}
+  .ferr-grade>*:nth-child(9){animation-delay:224ms}
+  .ferr-grade>*:nth-child(10){animation-delay:252ms}
+  .ferr-grade>*:nth-child(11){animation-delay:280ms}
+  .ferr-grade>*:nth-child(12){animation-delay:308ms}
+  .ferr-grade>*:nth-child(13){animation-delay:336ms}
+  @keyframes ferr-pagina-entra{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+  .ferr-pagina{animation:ferr-pagina-entra .27s cubic-bezier(.22,.9,.32,1) both}
+}
+@media screen{
+  html[data-tema="noturno"] .ferr-voltar{background:#21273F;color:#F0EDDF;
+    box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+  html[data-tema="noturno"] .ferr-cab-num{box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ferr-grade>*,.ferr-pagina{animation:none!important}
+  .ferr-voltar{transition:none}
+}
+@media print{.ferr-grade,.ferr-voltar,.ferr-pagina-cab{display:none!important}}
+/* página da ferramenta: o cabeçalho numerado já diz o nome;
+   o título repetido do painel sai, a instrução fica */
+.ferr-pagina .pq-ferramenta>h2,.ferr-pagina .pq-mapa-cab h2,
+.ferr-pagina .pq-mapa-selo{display:none}
