@@ -1,1 +1,186 @@
-{"background_color":"#FFF6E9","categories":["education","productivity"],"description":"Planejamentos BNCC do Pack, dinâmicas, textos de 1 página para imprimir, ferramentas de sala e ENEM — entre na sala com a aula pronta.","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icons/icon.svg","type":"image/svg+xml"},{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/icon-maskable-512.png","type":"image/png"}],"id":"./","lang":"pt-BR","name":"App Professor Cansado","orientation":"any","scope":"./","short_name":"Professor Cansado","shortcuts":[{"description":"Atividade lúdica para a situação da turma","icons":[{"sizes":"192x192","src":"icons/icon-192.png","type":"image/png"}],"name":"Dinâmicas","short_name":"Dinâmicas","url":"./#/dinamicas"},{"description":"Planejamento, dinâmica e texto numa busca só","icons":[{"sizes":"192x192","src":"icons/icon-192.png","type":"image/png"}],"name":"Buscar no app","short_name":"Buscar","url":"./#/busca"},{"description":"Cronômetro, sorteador, medidor de barulho e grupos","icons":[{"sizes":"192x192","src":"icons/icon-192.png","type":"image/png"}],"name":"Ferramentas da Sala","short_name":"Ferramentas","url":"./#/ferramentas"}],"start_url":"./","theme_color":"#FFF6E9"}
+{
+  "name": "App Professor Cansado",
+  "short_name": "Professor Cansado",
+  "description": "Entre na sala com a aula pronta: planejamento do ano com BNCC, aulas e folhas prontas pra imprimir, prova e correção, apostila ENEM, bloco de notas e ferramentas de sala.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#FFF6E9",
+  "theme_color": "#FFF6E9",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-48.png",
+      "sizes": "48x48",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/planejamento.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Planejamento do ano por período, com BNCC e copiar pronto"
+    },
+    {
+      "src": "screenshots/apostila-enem.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Apostila ENEM: aula completa pronta pra dar e projetar"
+    },
+    {
+      "src": "screenshots/notas.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Bloco de notas sempre salvo"
+    },
+    {
+      "src": "screenshots/ferramentas.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Ferramentas de sala, prova pronta e correção rápida"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Planejamento",
+      "short_name": "Planejamento",
+      "description": "O ano da sua matéria, por período",
+      "url": "./#/planejamento",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Bloco de notas",
+      "short_name": "Bloco de notas",
+      "description": "Anotar agora, sempre salvo",
+      "url": "./#/notas",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dinâmicas",
+      "short_name": "Dinâmicas",
+      "description": "Atividade para a situação da turma",
+      "url": "./#/dinamicas",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Ferramentas",
+      "short_name": "Ferramentas",
+      "description": "Prova pronta, correção e ferramentas de sala",
+      "url": "./#/ferramentas",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

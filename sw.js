@@ -9,7 +9,7 @@
 // 3. Cache-first só para ícones e imagens (arquivos que não mudam).
 // Ao publicar uma versão nova do app, suba o número de CACHE e os
 // "?v=" do index.html/data-loader juntos.
-const CACHE = "app-pc-v55";
+const CACHE = "app-pc-v56";
 const SHELL = [
   "./",
   "./index.html",
@@ -86,7 +86,13 @@ const SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./privacidade.html",
+  "./icons/icon-48.png","./icons/icon-72.png","./icons/icon-96.png",
+  "./icons/icon-128.png","./icons/icon-144.png","./icons/icon-152.png",
+  "./icons/icon-256.png","./icons/icon-384.png","./icons/icon-maskable-192.png",
+  "./screenshots/planejamento.jpg","./screenshots/apostila-enem.jpg",
+  "./screenshots/notas.jpg","./screenshots/ferramentas.jpg"
 ];
 
 self.addEventListener("install", (event) => {
