@@ -1,0 +1,93 @@
+/* Conselho e parecer (Igor, 2026-12-27): escala interna invisível
+   no texto, parecer gerado por faixa + BNCC, variações amplas.
+   Cores da casa; impressão em folha neutra, sem marca e sem número. */
+.prova-card-parecer{background:#7C3AED;color:#fff}
+.prova-card-parecer .prova-selo{background:#fff;color:var(--pq-tinta)}
+
+.parecer-painel{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:22px;margin-bottom:22px;color:var(--pq-tinta)}
+.parecer-painel h2{margin:0 0 4px;font-size:23px;text-transform:uppercase}
+.parecer-painel p{font-weight:600}
+.parecer-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px;align-items:end;margin-bottom:14px}
+.parecer-grade label,.parecer-add label{display:flex;flex-direction:column;gap:6px;
+  font-weight:800;font-size:14px}
+.parecer-chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.parecer-chips-rotulo{font-weight:800}
+.parecer-chip{min-height:44px;padding:10px 18px;border:var(--pq-borda);border-radius:999px;
+  background:#fff;color:var(--pq-tinta);font-weight:800;cursor:pointer;
+  box-shadow:3px 3px 0 var(--pq-tinta);transition:transform .15s ease,box-shadow .15s ease}
+.parecer-chip:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.parecer-chip.ativo{background:var(--pq-amarelo)}
+.parecer-conteudos{margin:8px 0 0;color:#5A6484;font-size:14.5px}
+.parecer-add{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:14px;align-items:end}
+.parecer-add>*,.parecer-grade>*{min-width:0}
+.parecer-add input,.parecer-grade input,.parecer-grade select{width:100%;box-sizing:border-box}
+.parecer-dica{margin:10px 0 0;color:#5A6484;font-size:14.5px}
+@media(max-width:700px){.parecer-add{grid-template-columns:minmax(0,1fr) 110px}
+  .parecer-add .pq-btn{grid-column:1/-1}}
+
+.parecer-barra{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.parecer-lista{display:grid;gap:22px;margin-bottom:22px}
+.parecer-aluno{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:22px;color:var(--pq-tinta)}
+.parecer-aluno-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  justify-content:space-between;margin-bottom:12px}
+.parecer-aluno-topo h3{margin:0;font-size:22px}
+.parecer-faixa{font-weight:800;font-size:13px;padding:6px 12px;border:var(--pq-borda);
+  border-radius:999px;background:#fff;color:var(--pq-tinta)}
+.parecer-faixa-destaque{background:var(--pq-amarelo)}
+.parecer-faixa-consolidado{background:#BFE9D8}
+.parecer-faixa-desenvolvimento{background:#CFE0FF}
+.parecer-faixa-atencao{background:#FFE1B8}
+.parecer-faixa-apoio{background:#FFC9C2}
+.parecer-nota-rotulo{font-weight:800;font-size:14px}
+.parecer-nota-rotulo small{color:#5A6484}
+.parecer-nota-linha{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.parecer-nota-linha input[type=range]{flex:1;min-height:44px;accent-color:#7C3AED}
+.parecer-passo{width:44px;height:44px;flex:0 0 auto;border:var(--pq-borda);border-radius:12px;
+  background:#fff;color:var(--pq-tinta);font-size:22px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 var(--pq-tinta)}
+.parecer-passo:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.parecer-nota-num{font-family:'Archivo',Arial,sans-serif;font-weight:900;font-size:30px;
+  min-width:64px;text-align:center;background:#F1E9FF;border:var(--pq-borda);
+  border-radius:14px;padding:4px 8px}
+.parecer-texto{width:100%;box-sizing:border-box;border:var(--pq-borda);border-radius:16px;
+  padding:16px;font:inherit;font-weight:600;line-height:1.55;background:#FFFDF6;
+  color:var(--pq-tinta);resize:vertical}
+.parecer-acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.parecer-remover{color:#B3261E}
+.parecer-copiado{background:var(--pq-tinta)!important;color:var(--pq-amarelo)!important}
+.parecer-vazio{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:28px;text-align:center;color:var(--pq-tinta)}
+.parecer-vazio h2{margin:0 0 6px;text-transform:uppercase}
+.parecer-vazio p{font-weight:600;margin:0}
+.parecer-folha{display:none}
+
+@media screen{
+  html[data-tema="noturno"] .parecer-painel,
+  html[data-tema="noturno"] .parecer-aluno,
+  html[data-tema="noturno"] .parecer-vazio{background:#1B2138;color:#F0EDDF;
+    box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+  html[data-tema="noturno"] .parecer-chip,
+  html[data-tema="noturno"] .parecer-passo{background:#21273F;color:#F0EDDF}
+  html[data-tema="noturno"] .parecer-chip.ativo{background:var(--pq-amarelo);color:#17203A}
+  html[data-tema="noturno"] .parecer-texto{background:#141A2E;color:#F0EDDF}
+  html[data-tema="noturno"] .parecer-nota-num{background:#2A2145;color:#FFC400}
+  html[data-tema="noturno"] .parecer-conteudos,
+  html[data-tema="noturno"] .parecer-dica,
+  html[data-tema="noturno"] .parecer-nota-rotulo small{color:#A9B0C9}
+  html[data-tema="noturno"] .parecer-remover{color:#FF8A7A}
+}
+
+/* folha neutra: sem marca, sem escala, branca em qualquer tema */
+@media print{
+  body.pq-imprimindo-parecer{background:#fff;background-image:none}
+  body.pq-imprimindo-parecer *{visibility:hidden}
+  body.pq-imprimindo-parecer .parecer-folha{display:block;position:absolute;inset:0;
+    visibility:visible;color:#000;font-family:Georgia,'Times New Roman',serif}
+  body.pq-imprimindo-parecer .parecer-folha *{visibility:visible}
+  .parecer-folha-item{page-break-inside:avoid;margin:0 0 28px}
+  .parecer-folha-item h2{font-size:16px;margin:0 0 10px}
+  .parecer-folha-item p{font-size:13.5px;line-height:1.6;margin:0 0 10px;text-align:justify}
+}
