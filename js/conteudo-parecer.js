@@ -648,7 +648,28 @@ window.PackParecer = (function () {
     return [p1, p2, p3, p4].join("\n\n");
   }
 
-  function resumoConselho(ctx, alunos) {
+  // Variações do resumo do conselho: "Gerar novo" troca a redação
+  // dos encaminhamentos e da leitura da turma, sem mudar os dados.
+  var CONSELHO_LEITURA = [
+    "Turma com %N estudante(s) registrados; média da leitura do professor: %M.",
+    "Foram registrados %N estudante(s) neste período; a média da leitura do professor ficou em %M.",
+    "O registro reúne %N estudante(s), com média %M na leitura do professor.",
+    "Neste período, %N estudante(s) foram acompanhados; média da leitura do professor: %M."
+  ];
+  var CONSELHO_CUIDAR = [
+    "Encaminhamentos sugeridos: conversa com as famílias de %NOMES; retomada dos conteúdos essenciais em atividades dirigidas; acompanhamento semanal da evolução.",
+    "Encaminhamentos sugeridos: chamar as famílias de %NOMES para conversa individual; retomar os conteúdos essenciais em atividades dirigidas; acompanhar a evolução semana a semana.",
+    "Encaminhamentos sugeridos: reunião breve com as famílias de %NOMES; plano de retomada dos conteúdos essenciais; registro semanal do progresso para o próximo conselho.",
+    "Encaminhamentos sugeridos: contato com as famílias de %NOMES ainda neste período; atividades dirigidas de retomada; observação próxima e devolutiva no próximo conselho."
+  ];
+  var CONSELHO_MANTER = [
+    "Encaminhamentos sugeridos: manter o ritmo, aprofundar desafios para quem já consolidou e seguir observando quem está em desenvolvimento.",
+    "Encaminhamentos sugeridos: seguir com o planejamento, oferecer desafios de aprofundamento a quem consolidou e manter a observação de quem está em desenvolvimento.",
+    "Encaminhamentos sugeridos: manter as estratégias que funcionaram, ampliar desafios para os consolidados e acompanhar de perto o grupo em desenvolvimento.",
+    "Encaminhamentos sugeridos: continuidade do trabalho, aprofundamento para quem já avançou e atenção constante a quem ainda está consolidando."
+  ];
+  function resumoConselho(ctx, alunos, variacao) {
+    var v = Math.abs(Number(variacao) || 0);
     var comNota = (alunos || []).filter(function (a) { return a && a.nome && faixa(a.nota); });
     var linhas = [];
     linhas.push("CONSELHO DE CLASSE — " + (ctx.turma || "Turma") + " · " + ctx.materia +
@@ -659,8 +680,9 @@ window.PackParecer = (function () {
       }).join("; ") + ".");
     if (!comNota.length) { linhas.push("Nenhum estudante com registro neste período ainda."); return linhas.join("\n"); }
     var soma = comNota.reduce(function (s, a) { return s + Number(a.nota); }, 0);
-    linhas.push("Turma com " + comNota.length + " estudante(s) registrados; média da leitura do professor: " +
-      (soma / comNota.length).toFixed(1).replace(".", ",") + ".");
+    linhas.push(CONSELHO_LEITURA[v % CONSELHO_LEITURA.length]
+      .replace("%N", comNota.length)
+      .replace("%M", (soma / comNota.length).toFixed(1).replace(".", ",")));
     ["destaque", "consolidado", "desenvolvimento", "atencao", "apoio"].forEach(function (f) {
       var grupo = comNota.filter(function (a) { return faixa(a.nota) === f; });
       if (grupo.length)
@@ -687,11 +709,10 @@ window.PackParecer = (function () {
       linhas.push("Socioemocional, pede apoio: " + apoioSocio.join("; ") + ".");
     var cuidar = comNota.filter(function (a) { return faixa(a.nota) === "atencao" || faixa(a.nota) === "apoio"; });
     if (cuidar.length)
-      linhas.push("Encaminhamentos sugeridos: conversa com as famílias de " +
-        cuidar.map(function (a) { return primeiroNome(a.nome); }).join(", ") +
-        "; retomada dos conteúdos essenciais em atividades dirigidas; acompanhamento semanal da evolução.");
+      linhas.push(CONSELHO_CUIDAR[v % CONSELHO_CUIDAR.length]
+        .replace("%NOMES", cuidar.map(function (a) { return primeiroNome(a.nome); }).join(", ")));
     else
-      linhas.push("Encaminhamentos sugeridos: manter o ritmo, aprofundar desafios para quem já consolidou e seguir observando quem está em desenvolvimento.");
+      linhas.push(CONSELHO_MANTER[v % CONSELHO_MANTER.length]);
     return linhas.join("\n");
   }
 

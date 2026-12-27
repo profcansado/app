@@ -1,4 +1,4 @@
-// Plano do Bimestre — monta o bimestre semana a semana a partir do acervo
+// Plano de aula completo — monta o período semana a semana a partir do acervo
 // real do app (planejamentos do volume + dinâmicas/textos/sequências da
 // matéria). Sem IA, sem backend: só PACK_DATA/PACK_PARQUE/PACK_CONTEUDO e
 // localStorage neste aparelho.
@@ -62,6 +62,28 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(fallback);
     } else fallback();
+  }
+
+  // Baixar: arquivo limpo, sem marca — como se o professor tivesse feito.
+  function baixarTexto(nomeArquivo, texto) {
+    var blob = new Blob([texto], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = nomeArquivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("Baixado! Arquivo limpo, sem marca. ✓");
+  }
+  function nomeArquivo(texto) {
+    return String(texto || "plano").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "").slice(0, 60) || "plano";
+  }
+  function turmasSalvas() {
+    try {
+      var lista = JSON.parse(localStorage.getItem("pq-turmas") || "[]");
+      return Array.isArray(lista) ? lista.filter(function (t) { return t && t.nome; }) : [];
+    } catch (e) { return []; }
   }
 
   // ---------------- dados do acervo ----------------
@@ -322,7 +344,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   }
   function resumoTexto(plano) {
     var linhas = [
-      "PLANO DO BIMESTRE — " + plano.materia + " · " + plano.anoLabel +
+      "PLANO DE AULA COMPLETO — " + plano.materia + " · " + plano.anoLabel +
         " (" + plano.nivelLabel + ") · " + plano.bimestre + "º bimestre",
       plano.semanas + " semanas · " + plano.aulasSemana + " aula(s) por semana · " +
         plano.itens.length + " aula(s) no plano"
@@ -360,9 +382,9 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
           "<td class=\"pb-folha-feito\">☐</td></tr>";
       }).join("");
     }).join("");
-    return "<article class=\"pb-folha\" aria-label=\"Folha A4 do plano do bimestre\">" +
+    return "<article class=\"pb-folha\" aria-label=\"Folha A4 do plano de aula completo\">" +
       "<header class=\"pb-folha-cab\">" +
-        "<div><p class=\"pb-folha-kicker\">Plano do bimestre</p>" +
+        "<div><p class=\"pb-folha-kicker\">Plano de aula completo</p>" +
         "<h1>" + esc(plano.materia) + " · " + esc(plano.anoLabel) + "</h1>" +
         "<p class=\"pb-folha-sub\">" + esc(plano.nivelLabel) + " · " + plano.bimestre + "º bimestre · " +
           plano.semanas + " semanas · " + plano.aulasSemana + " aula(s) por semana</p></div>" +
@@ -540,6 +562,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
           "<button type=\"button\" class=\"pq-btn pq-btn-sm pq-btn-verde\" data-pb-acao=\"salvar\">Salvar no aparelho</button>" +
           "<button type=\"button\" class=\"pq-btn pq-btn-sm pq-btn-vermelho\" data-pb-acao=\"imprimir\">Imprimir folha A4</button>" +
           "<button type=\"button\" class=\"pq-btn pq-btn-sm pq-btn-amarelo\" data-pb-acao=\"copiar\">Copiar resumo em texto</button>" +
+          "<button type=\"button\" class=\"pq-btn pq-btn-sm\" data-pb-acao=\"baixar\">Baixar</button>" +
         "</div>" +
       "</div>" + semanasHTML + "</section>";
   }
@@ -575,7 +598,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   function conteudoHTML() {
     var combos = combinacoes();
     if (!combos.length) {
-      return "<div class=\"pq-nao-imprime\"><div class=\"pq-cab\"><h1>Plano do <span class=\"pq-marcado\">Bimestre</span></h1></div>" +
+      return "<div class=\"pq-nao-imprime\"><div class=\"pq-cab\"><h1>Plano de aula <span class=\"pq-marcado\">completo</span></h1></div>" +
         "<div class=\"pq-vazio\"><b>Não consegui carregar o acervo de planejamentos.</b><br>" +
         "Confira a conexão e recarregue a página — sem o acervo, não monto plano inventado.</div></div>";
     }
@@ -594,13 +617,13 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       chavePlano(form.materiaSlug, form.nivel, form.ano, form.bimestre);
 
     return "<div class=\"pq-nao-imprime\">" +
-      "<div class=\"pq-cab\"><h1>Plano do <span class=\"pq-marcado\">Bimestre</span></h1>" +
+      "<div class=\"pq-cab\"><h1>Plano de aula <span class=\"pq-marcado\">completo</span></h1>" +
       "<p>Escolha a matéria e o ano: o app distribui os planejamentos reais do volume pelas semanas " +
       "do bimestre, completa com dinâmicas e textos da matéria se faltar aula, e você ajusta tudo " +
       "antes de imprimir. Sem inventar conteúdo — só o acervo que você já tem.</p></div>" +
       (estado.aviso ? "<p class=\"pb-aviso\" role=\"status\">" + esc(estado.aviso) + "</p>" : "") +
-      "<section class=\"pq-painel pb-form-painel\" aria-label=\"Montar o plano\">" +
-        "<h2>Montar o bimestre</h2>" +
+      "<section class=\"pq-painel pb-form-painel\" aria-label=\"Montar o plano de aula completo\">" +
+        "<h2>Montar o plano</h2>" +
         "<p class=\"pq-painel-sub\">Só aparecem combinações de matéria e ano que existem no acervo.</p>" +
         "<div class=\"pb-form\">" +
           "<label for=\"pb-materia\">Matéria" +
@@ -632,7 +655,10 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
               "inputmode=\"numeric\" data-pb-campo=\"aulasSemana\" value=\"" + form.aulasSemana + "\"></label>" +
           "<label for=\"pb-turma\">Turma (opcional)" +
             "<input id=\"pb-turma\" class=\"pq-select pb-select\" type=\"text\" maxlength=\"30\" " +
-              "placeholder=\"Ex.: 6º B\" data-pb-campo=\"turma\" value=\"" + esc(form.turma) + "\"></label>" +
+              "list=\"pb-turmas-lista\" placeholder=\"Ex.: 6º B\" data-pb-campo=\"turma\" value=\"" + esc(form.turma) + "\">" +
+            "<datalist id=\"pb-turmas-lista\">" +
+              turmasSalvas().map(function (t) { return "<option value=\"" + esc(t.nome) + "\">"; }).join("") +
+            "</datalist></label>" +
         "</div>" +
         "<p class=\"pb-nota\" id=\"pb-pedido\">Volume de " + esc(combo.materia) + " · " + esc(combo.anoLabel) + ": " +
           combo.totalAulas + " planejamentos. Seu pedido: " + form.semanas + " semanas × " +
@@ -713,7 +739,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     var wrap = document.getElementById("pb-folha-wrap");
     if (wrap) wrap.innerHTML = folhaHTML(estado.plano);
     var tituloAntes = document.title;
-    document.title = "Plano do bimestre — " + estado.plano.materia + " · " + estado.plano.anoLabel;
+    document.title = "Plano de aula completo — " + estado.plano.materia + " · " + estado.plano.anoLabel;
     document.body.classList.add("pq-imprimindo");
     var limpa = function () {
       document.body.classList.remove("pq-imprimindo");
@@ -843,6 +869,10 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       else if (acao === "salvar") { persistir(true); rerender(); }
       else if (acao === "imprimir") imprimir();
       else if (acao === "copiar") copyText(resumoTexto(estado.plano), "Resumo do plano copiado! ✓");
+      else if (acao === "baixar") baixarTexto(
+        "plano-de-aula-completo-" + nomeArquivo(estado.plano.materia + "-" + estado.plano.anoLabel +
+          "-" + estado.plano.bimestre + "o-bimestre" + (estado.plano.turma ? "-" + estado.plano.turma : "")) + ".txt",
+        resumoTexto(estado.plano) + "\n");
       else if (acao === "remover") {
         aplicarEdicao(removerItem(estado.plano, uid));
         toast("Aula removida do plano.");

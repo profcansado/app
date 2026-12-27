@@ -277,9 +277,10 @@
   function projetarDinamica(d){
     if(!d||!window.AppPC) return;
     registraRecente("dinamica",d.id);
-    const slides=[{titulo:d.titulo,texto:d.resumo+"\n\nMateriais: "+d.materiais+" · "+d.tempoMin+" min"}]
-      .concat(d.passos.map((passo,i)=>({titulo:"Passo "+(i+1)+" de "+d.passos.length,texto:passo})))
-      .concat([{titulo:"Variação",texto:d.variacao}]);
+    // Projetar: só o que a turma vê — título e como funciona.
+    // Resumo, materiais e variação são do professor e não projetam.
+    const slides=[{titulo:d.titulo,texto:"Prepare-se: "+d.tempoMin+" minutos."}]
+      .concat(d.passos.map((passo,i)=>({titulo:"Como vai funcionar · "+(i+1)+" de "+d.passos.length,texto:passo})));
     AppPC.abrirProjetor({kicker:"Dinâmica · "+d.tempoMin+" min",titulo:d.titulo,slides});
   }
   function bindCopias(raiz) {
@@ -897,8 +898,9 @@
             texto: (s.paragrafos || []).concat((s.lista || []).map(i => "• " + i)).join("\n\n") })).filter(s => s.texto)
         : String(t.corpo || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean)
             .map((bloco, i, arr) => ({ titulo: arr.length > 1 ? "Parte " + (i + 1) + " de " + arr.length : t.titulo, texto: bloco }));
-      const slides = [{ titulo: t.titulo, texto: t.autor + " · " + t.materia + "\n\n" + t.chamada }]
+      const slides = [{ titulo: t.titulo, texto: t.autor + " · " + t.materia }]
         .concat(blocos)
+        .concat(t.pergunta ? [{ titulo: "Pense e responda", texto: t.pergunta }] : [])
         .concat([{ titulo: "Agora é com você", texto: t.atividade.map((a, i) => (i + 1) + ". " + a).join("\n\n") }]);
       AppPC.abrirProjetor({ kicker: "Biblioteca Viva · " + t.materia, titulo: t.titulo, slides });
     });
@@ -942,8 +944,8 @@
     { id: "imprimiveis", titulo: "Imprimíveis da revisão", selo: "Papel na mão do aluno",
       frase: "Caça-palavras, cruzadas, bingo e flashcards com gabarito.",
       href: "#/imprimiveis", cor: "ferr-card-azul" },
-    { id: "plano-bimestre", titulo: "Plano do Bimestre", selo: "Semana a semana",
-      frase: "O bimestre montado com aulas prontas, semana a semana.",
+    { id: "plano-bimestre", titulo: "Plano de aula completo", selo: "Semana a semana",
+      frase: "O período montado com aulas prontas, semana a semana.",
       href: "#/plano-bimestre", cor: "ferr-card-laranja" },
     { id: "mapa", titulo: "Mapa da sala", selo: "Imprime em PDF",
       frase: "Cada aluno na sua carteira, pronto para imprimir.",

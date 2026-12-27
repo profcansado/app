@@ -88,6 +88,21 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     return ok;
   }
 
+  // Baixar: arquivo limpo, sem marca — como se o professor tivesse feito.
+  function baixarTexto(nomeArquivo, texto) {
+    const blob = new Blob([texto], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = nomeArquivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("✓ Baixado! Arquivo limpo, sem marca.");
+  }
+  function nomeArquivo(texto) {
+    return String(texto || "planejamento").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "").slice(0, 60) || "planejamento";
+  }
   function planos() {
     return (window.PACK_PLANEJAMENTO && window.PACK_PLANEJAMENTO.planos) || [];
   }
@@ -179,6 +194,36 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   let abertoId = "";      // conteúdo com detalhe aberto
   let provaGerada = null; // resultado da prova do período nesta tela
 
+  // Menu sempre ali (Igor, 27/12): suas turmas e planejamentos a um
+  // toque, e adicionar turma nova em poucos cliques — a turma nasce
+  // no mesmo cadastro do Meu horário (pq-turmas), sem duplicar, e o
+  // planejamento dela já abre.
+  function menuTurmasHTML(e) {
+    const minhas = turmas();
+    const materias = [...new Set(planos().map(p => p.materia))];
+    const anos = [...new Set(planos().map(p => p.ano))];
+    return `<section class="plano-menu-turmas" aria-label="Minhas turmas e planejamentos">
+      <h2>Minhas turmas e planejamentos</h2>
+      ${minhas.length ? `<div class="plano-troca">${minhas.map(t => {
+        const temPlano = !!planoDe(t.materia, t.ano);
+        const ativa = e.materia === t.materia && e.ano === t.ano && !e.escolhendo;
+        return `<button type="button" class="plano-chip" data-plano-turma="${esc(t.materia)}|${esc(t.ano || "")}"
+          aria-pressed="${ativa}" ${temPlano ? "" : 'title="Planejamento desta matéria entra em leva"'}>${esc(t.nome)}
+          <small>${esc(t.materia)}${t.ano ? " · " + esc(t.ano) : ""}${temPlano ? "" : " · em leva"}</small></button>`;
+      }).join("")}</div>
+      <p class="plano-nota">Toque numa turma e o planejamento dela abre. Fica sempre aqui.</p>`
+      : `<p class="plano-nota">Adicione sua primeira turma: ela fica aqui, e o planejamento dela abre em um toque.</p>`}
+      <form id="plano-nova-turma" class="plano-nova-turma">
+        <label>Nome da turma<input name="nome" type="text" required maxlength="40" placeholder="Ex.: 7º B"></label>
+        <label>Matéria<select name="materia">${materias.map(m =>
+          `<option${e.materia === m ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+        <label>Ano<select name="ano">${anos.map(a =>
+          `<option${e.ano === a ? " selected" : ""}>${esc(a)}</option>`).join("")}</select></label>
+        <button type="submit" class="plano-btn plano-btn-azul plano-btn-sm">+ Adicionar turma e abrir o planejamento</button>
+      </form>
+    </section>`;
+  }
+
   function escolhaHTML(e) {
     const materias = [...new Set(planos().map(p => p.materia))];
     const minhas = turmas();
@@ -190,12 +235,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         o planejamento anual se monta a partir daí, com os conteúdos, as aulas
         prontas e a prova de cada período ligados.</p>
       </div>
-      ${minhas.length ? `<section class="plano-escolha" aria-label="Suas turmas">
-        <h2>Suas turmas</h2>
-        <p>Do seu Meu horário — toque numa turma e o ano dela se monta.</p>
-        <div class="plano-troca">${minhas.map(t =>
-          `<button type="button" class="plano-chip" data-plano-turma="${esc(t.materia)}|${esc(t.ano || "")}">${esc(t.nome)} <small>${esc(t.materia)}${t.ano ? " · " + esc(t.ano) : ""}</small></button>`).join("")}
-        </div></section>` : ""}
+      ${menuTurmasHTML(e)}
       <section class="plano-escolha" aria-label="Escolher a matéria">
         <h2>Qual é a sua matéria?</h2>
         <p>Quem dá duas matérias — ou é polivalente — troca depois em um toque, sem perder onde parou em cada uma.</p>
@@ -298,6 +338,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <div class="plano-acoes">
           <button type="button" class="plano-btn plano-btn-vermelho plano-btn-sm" data-plano-prova="${bi}">Gerar a prova deste período</button>
           <button type="button" class="plano-btn plano-btn-sm" data-plano-doc="${bi}">Ver documento</button>
+          <button type="button" class="plano-btn plano-btn-sm" data-plano-baixar="${bi}">Baixar</button>
           ${marcada ? "" : `<label class="plano-marcar">Marcar no calendário
             <input type="date" data-plano-data="${bi}" aria-label="Data da prova deste período"></label>
           <button type="button" class="plano-btn plano-btn-sm" data-plano-marcar="${bi}">Marcar</button>`}
@@ -325,6 +366,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         <p>Conteúdos e BNCC por período. Toque na caixinha do conteúdo onde você está —
         o app lembra a sequência pra você não precisar lembrar. Atrasou ou pulou? É só mover.</p>
       </div>
+      ${menuTurmasHTML(e)}
       ${minhas.length > 1 ? `<div class="plano-troca" role="group" aria-label="Suas matérias">
         <span>Suas matérias</span>${minhas.map(m =>
           `<button type="button" class="plano-chip" data-plano-trocar="${esc(m)}" aria-pressed="${m === plano.materia}">${esc(m)}</button>`).join("")}
@@ -341,6 +383,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       </div>
       <div class="plano-copiar-ano-linha">
         <button type="button" class="plano-copiar-ano" data-plano-copiar="ano">⧉ Copiar o ano inteiro</button>
+        <button type="button" class="plano-copiar-ano" data-plano-baixar="ano">Baixar o ano inteiro</button>
       </div>
       ${blocos}
       <div id="plano-doc"></div>
@@ -387,6 +430,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       </button>
       <div class="plano-doc-acoes prova-nao-imprime">
         <button type="button" class="plano-btn plano-btn-sm" id="plano-doc-imprimir">Imprimir documento</button>
+        <button type="button" class="plano-btn plano-btn-sm" id="plano-doc-baixar">Baixar</button>
       </div>
       <div class="plano-doc-folha" id="plano-doc-folha">
         <h1>Planejamento ${modo === "quinzenal" ? "quinzenal" : "do " + (e.regime === "trimestre" ? "trimestre" : "bimestre")}</h1>
@@ -483,6 +527,31 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       }));
     document.querySelectorAll("[data-plano-outra]").forEach(b =>
       b.addEventListener("click", () => { e.escolhendo = true; salvar(e); rerender(); }));
+    const formTurma = document.getElementById("plano-nova-turma");
+    if (formTurma) formTurma.addEventListener("submit", ev => {
+      ev.preventDefault();
+      const nome = formTurma.nome.value.trim();
+      const materia = formTurma.materia.value;
+      let ano = formTurma.ano.value;
+      if (!nome) { formTurma.nome.focus(); return; }
+      if (!anosDaMateria(materia).includes(ano)) ano = anosDaMateria(materia)[0] || ano;
+      const lista = lerLS(LS_TURMAS, []);
+      const jaTem = Array.isArray(lista) && lista.some(t => t && t.nome === nome &&
+        t.materia === materia && (t.ano || "") === ano);
+      if (!jaTem) {
+        const planoNovo = planoDe(materia, ano);
+        lista.push({
+          id: "turma-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+          nome, materia, ano, etapa: planoNovo ? planoNovo.etapa : "fii", horarios: []
+        });
+        gravarLS(LS_TURMAS, lista);
+      }
+      e.materia = materia; e.ano = ano; e.escolhendo = false;
+      e.uso[materia] = (e.uso[materia] || 0) + 1;
+      salvar(e); provaGerada = null; abertoId = "";
+      toast("Turma " + nome + " guardada aqui ✓ Planejamento aberto.");
+      rerender();
+    });
     const plano = e.materia && e.ano ? planoDe(e.materia, e.ano) : null;
     if (!plano) return;
     document.querySelectorAll("[data-plano-onde]").forEach(b =>
@@ -557,22 +626,32 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         });
         const cop = document.getElementById("plano-doc-copiar");
         if (cop) cop.addEventListener("click", () => copiarTexto(doc.texto, cop));
+        const bai = document.getElementById("plano-doc-baixar");
+        if (bai) bai.addEventListener("click", () => baixarTexto(
+          "planejamento-" + nomeArquivo(plano.materia + "-" + plano.ano + "-" + nomePeriodo(e.regime, Number(b.dataset.planoDoc))) + ".txt",
+          doc.texto + "\n"));
       }));
+    async function textoDoAlvo(alvo) {
+      if (alvo === "ano") {
+        const partes = [];
+        const blocos = blocosDoPlano(plano, e.regime);
+        for (let bi = 0; bi < blocos.length; bi++)
+          partes.push((await documentoHTML(e, plano, bi)).texto);
+        return "PLANEJAMENTO ANUAL — " + plano.materia + " · " + plano.ano +
+          " (" + e.regime + ")\n\n" + partes.join("\n\n— — —\n\n");
+      }
+      return (await documentoHTML(e, plano, Number(alvo))).texto;
+    }
     document.querySelectorAll("[data-plano-copiar]").forEach(b =>
       b.addEventListener("click", async () => {
-        const alvo = b.dataset.planoCopiar;
-        let texto;
-        if (alvo === "ano") {
-          const partes = [];
-          const blocos = blocosDoPlano(plano, e.regime);
-          for (let bi = 0; bi < blocos.length; bi++)
-            partes.push((await documentoHTML(e, plano, bi)).texto);
-          texto = "PLANEJAMENTO ANUAL — " + plano.materia + " · " + plano.ano +
-            " (" + e.regime + ")\n\n" + partes.join("\n\n— — —\n\n");
-        } else {
-          texto = (await documentoHTML(e, plano, Number(alvo))).texto;
-        }
-        copiarTexto(texto, b);
+        copiarTexto(await textoDoAlvo(b.dataset.planoCopiar), b);
+      }));
+    document.querySelectorAll("[data-plano-baixar]").forEach(b =>
+      b.addEventListener("click", async () => {
+        const alvo = b.dataset.planoBaixar;
+        const rotulo = alvo === "ano" ? "ano-inteiro" : nomePeriodo(e.regime, Number(alvo));
+        baixarTexto("planejamento-" + nomeArquivo(plano.materia + "-" + plano.ano + "-" + rotulo) + ".txt",
+          (await textoDoAlvo(alvo)) + "\n");
       }));
     document.querySelectorAll("[data-plano-imprimir]").forEach(b =>
       b.addEventListener("click", () => PACK_PROVA.imprimirVersao(b.dataset.planoImprimir)));

@@ -57,6 +57,23 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     return Promise.resolve();
   }
 
+  // Baixar = arquivo de texto limpo, sem marca nenhuma: como se o
+  // professor tivesse feito tudo (folha neutra vale no download).
+  function baixarTexto(nomeArquivo, texto) {
+    var blob = new Blob([texto], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = nomeArquivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    toast("✓ Baixado! Arquivo limpo, sem marca.");
+  }
+  function nomeArquivo(texto) {
+    return String(texto || "documento").toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "").slice(0, 60) || "documento";
+  }
+
   // ---------- estado: sempre salvo, sem botão salvar ----------
   function registroNovo() {
     var plano = lerLS(LS_PLANO, {});
@@ -65,7 +82,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       ano: plano.ano || "6º ano",
       // regime da escola vem do Planejamento, quando já escolhido lá
       regime: plano.regime === "trimestre" ? "trimestre" : "bimestre",
-      periodo: 0, alunos: [], atualizado: Date.now()
+      periodo: 0, alunos: [], resumoVariacao: 0, atualizado: Date.now()
     };
   }
   function normalizar(d) {
@@ -92,6 +109,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
                   ? window.PackParecer.focosValidos(a.focos) : []
               };
             }),
+          resumoVariacao: Number(r.resumoVariacao) || 0,
           atualizado: Number(r.atualizado) || Date.now()
         };
       });
@@ -180,7 +198,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     var resumo = P.resumoConselho({
       turma: r.turma, materia: r.materia, ano: r.ano,
       periodo: nomePeriodo(r), conteudos: conteudos
-    }, r.alunos);
+    }, r.alunos, r.resumoVariacao);
 
     var opcoesRegistro = d.registros.map(function (x) {
       var rotulo = (x.turma || "Turma sem nome") + " · " + x.materia + " · " + nomePeriodo(x);
@@ -224,6 +242,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         esc(textoDoAluno(r, a)) + "</textarea>" +
         '<div class="parecer-acoes">' +
         '<button type="button" class="pq-btn pq-btn-verde" data-parecer-copiar>Copiar parecer</button>' +
+        '<button type="button" class="pq-btn" data-parecer-baixar>Baixar</button>' +
         '<button type="button" class="pq-btn" data-parecer-variacao>Outra variação</button>' +
         '<button type="button" class="pq-btn parecer-remover" data-parecer-remover>Remover</button>' +
         "</div></article>";
@@ -279,6 +298,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       (r.alunos.length
         ? '<div class="parecer-barra">' +
           '<button type="button" class="pq-btn pq-btn-verde" id="parecer-copiar-todos">Copiar todos os pareceres</button>' +
+          '<button type="button" class="pq-btn" id="parecer-baixar-todos">Baixar todos</button>' +
           '<button type="button" class="pq-btn" id="parecer-imprimir">Imprimir folha neutra</button>' +
           "</div>" +
           '<details class="parecer-painel parecer-turma-toda">' +
@@ -294,7 +314,10 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
           "<h2>Resumo para o conselho de classe</h2>" +
           "<p>Documento interno da equipe — este pode mostrar os números.</p>" +
           '<textarea class="parecer-texto" id="parecer-resumo" rows="8" readonly>' + esc(resumo) + "</textarea>" +
-          '<div class="parecer-acoes"><button type="button" class="pq-btn pq-btn-verde" id="parecer-copiar-resumo">Copiar resumo do conselho</button></div>' +
+          '<div class="parecer-acoes">' +
+          '<button type="button" class="pq-btn" id="parecer-gerar-resumo">Gerar novo</button>' +
+          '<button type="button" class="pq-btn pq-btn-verde" id="parecer-copiar-resumo">Copiar resumo do conselho</button>' +
+          '<button type="button" class="pq-btn" id="parecer-baixar-resumo">Baixar</button></div>' +
           "</section>"
         : '<section class="parecer-vazio"><h2>Nenhum estudante ainda</h2>' +
           "<p>Adicione o primeiro nome acima. Cada parecer sai diferente, mesmo para leituras iguais.</p></section>") +
@@ -464,6 +487,13 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         var a = r.alunos.find(function (x) { return x.id === id; });
         if (a) copiarTexto(cabecalhoAluno(r, a) + "\n\n" + textoDoAluno(r, a), btnCopiar);
       });
+      var btnBaixar = card.querySelector("[data-parecer-baixar]");
+      if (btnBaixar) btnBaixar.addEventListener("click", function () {
+        var d = ler(); var r = registroAtual(d);
+        var a = r.alunos.find(function (x) { return x.id === id; });
+        if (a) baixarTexto("parecer-" + nomeArquivo(a.nome) + ".txt",
+          cabecalhoAluno(r, a) + "\n\n" + textoDoAluno(r, a) + "\n");
+      });
       var btnRemover = card.querySelector("[data-parecer-remover]");
       if (btnRemover) btnRemover.addEventListener("click", function () {
         if (btnRemover.dataset.confirmando) {
@@ -488,6 +518,26 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         return cabecalhoAluno(r, a) + "\n\n" + textoDoAluno(r, a);
       }).join("\n\n———\n\n");
       copiarTexto(tudo, btnTodos);
+    });
+    var btnBaixarTodos = document.getElementById("parecer-baixar-todos");
+    if (btnBaixarTodos) btnBaixarTodos.addEventListener("click", function () {
+      var d = ler(); var r = registroAtual(d);
+      var tudo = r.alunos.map(function (a) {
+        return cabecalhoAluno(r, a) + "\n\n" + textoDoAluno(r, a);
+      }).join("\n\n———\n\n");
+      baixarTexto("pareceres-" + nomeArquivo((r.turma || r.materia) + "-" + nomePeriodo(r)) + ".txt", tudo + "\n");
+    });
+    var btnGerarResumo = document.getElementById("parecer-gerar-resumo");
+    if (btnGerarResumo) btnGerarResumo.addEventListener("click", function () {
+      atualizar(function (d, r) { r.resumoVariacao = (Number(r.resumoVariacao) || 0) + 1; });
+      var el = document.getElementById("parecer-resumo");
+      if (el) el.scrollIntoView({ block: "center" });
+    });
+    var btnBaixarResumo = document.getElementById("parecer-baixar-resumo");
+    if (btnBaixarResumo) btnBaixarResumo.addEventListener("click", function () {
+      var el = document.getElementById("parecer-resumo");
+      var d = ler(); var r = registroAtual(d);
+      if (el) baixarTexto("conselho-" + nomeArquivo((r.turma || r.materia) + "-" + nomePeriodo(r)) + ".txt", el.value + "\n");
     });
     var btnResumo = document.getElementById("parecer-copiar-resumo");
     if (btnResumo) btnResumo.addEventListener("click", function () {

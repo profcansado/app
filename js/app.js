@@ -250,7 +250,7 @@
         <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Prova, parecer, notas e ferramentas de sala</small></a>
         <a class="mais-item m-amarelo" href="#/notas">${NAV_ICONS.notas}<b>Bloco de notas</b><small>Anote e fica salvo sozinho</small></a>
         <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
-        <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
+        <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano de aula completo</b><small>Semana a semana, do acervo</small></a>
         <a class="mais-item m-rosa" href="#/enem">${NAV_ICONS.enem}<b>ENEM</b><small>Simulado, temas e redação</small></a>
         <a class="mais-item m-azul" href="#/sequencias">${NAV_ICONS.dinamicas}<b>Minha Semana Resolvida</b><small>Sequências de aulas por tema</small></a>
         <a class="mais-item m-verde" href="#/avaliacao">${NAV_ICONS.ferramentas}<b>Avaliação sem Sofrimento</b><small>Questões, rubricas e frases</small></a>
@@ -1110,22 +1110,31 @@
         if (fr) fr.addEventListener("click", () => applyFontStep(0));
         const fi = document.getElementById("font-inc");
         if (fi) fi.addEventListener("click", () => applyFontStep(getFontStep() + 1));
-        // modo projetor da aula: capa + uma seção por tela, fonte gigante
+        // Projetar (regra de Igor, 27/12): só o que o estudante
+        // precisa ver — capa, desafio e atividade. Nunca o plano:
+        // objetivo, BNCC, metodologia, materiais, avaliação,
+        // adaptação, prompt e diário ficam na tela do professor.
         const bproj = document.getElementById("btn-projetor-aula");
         if (bproj) bproj.addEventListener("click", () => {
           if (!window.AppPC) return;
           const co2 = extractCallouts(lesson.md);
-          const partes = String(co2.md || "").replace(/\n## 10\.[\s\S]*$/, "").replace(/^#\s+[^\n]*\n/, "")
-            .split(/(?=^##\s+\d+\.)/m).filter(x => x.trim());
-          const slides = [{ titulo: lesson.title, texto: [co2.eu ? "★ Eu consigo: " + co2.eu : "", co2.pg ? "? Pergunta-guia: " + co2.pg : ""].filter(Boolean).join("\n\n") }];
-          partes.forEach(parte => {
-            const m = parte.match(/^##\s+(\d+)\.\s*(.*)/);
-            const tituloSec = m ? m[1] + ". " + m[2].trim() : "Aula";
-            const corpoSec = PackMD.toPlain(parte.replace(/^##\s+\d+\.\s*[^\n]*\n?/, "")).trim();
-            if (corpoSec) slides.push({ titulo: tituloSec, texto: corpoSec });
-          });
-          if (lesson.diary) slides.push({ titulo: "Como registrar no diário", texto: lesson.diary });
-          AppPC.abrirProjetor({ kicker: v.subject + " · " + v.yearLabel + " · Aula " + lesson.n, titulo: lesson.title, slides });
+          const slides = [{ titulo: lesson.title, texto: [co2.eu ? "★ Eu consigo: " + co2.eu : "", co2.pg ? "? " + co2.pg : ""].filter(Boolean).join("\n\n") }];
+          const metodologia = secaoDaAula(lesson.md, 4);
+          const desafio = metodologia.match(/\*\*O desafio:\*\*\s*([^\n]+)/);
+          if (desafio) slides.push({ titulo: "O desafio", texto: desafio[1].trim() });
+          const atividade = PackMD.toPlain(secaoDaAula(lesson.md, 6)).trim();
+          if (atividade) {
+            // atividade longa quebra em telas por item numerado
+            const itens = atividade.split(/(?=^\d+[.)]\s)/m).map(x => x.trim()).filter(Boolean);
+            if (itens.length > 1 && atividade.length > 700) {
+              const cabeca = /^\d+[.)]/.test(itens[0]) ? "" : itens.shift();
+              itens.forEach((item, i) => slides.push({
+                titulo: "Atividade · " + (i + 1) + " de " + itens.length,
+                texto: (i === 0 && cabeca ? cabeca + "\n\n" : "") + item
+              }));
+            } else slides.push({ titulo: "Atividade", texto: atividade });
+          }
+          AppPC.abrirProjetor({ kicker: v.subject + " · " + v.yearLabel, titulo: lesson.title, slides });
         });
         // imprimir
         const bFolha = document.getElementById("btn-folha-aluno");

@@ -279,7 +279,6 @@
     el.innerHTML = `
       <div class="projetor-topo">
         <span class="projetor-kicker">${esc(opcoes.kicker || "Modo projetor")}</span>
-        <span class="projetor-marca">App Professor Cansado</span>
         <button type="button" class="projetor-obs" aria-pressed="true" hidden>👁 Observações: ligadas</button>
         <button type="button" class="projetor-sair">✕ Sair do projetor</button>
       </div>
