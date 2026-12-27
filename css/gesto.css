@@ -1,0 +1,33 @@
+/* Gesto lateral (Igor, 2026-12-27): arrastar pro lado troca de
+   área na ordem do menu, no modelo atual do app. Só tela, só
+   transform/opacity; impressão e folha neutra intocadas. */
+@media screen{
+/* a página continua rolando pra cima/baixo; o lado é do gesto.
+   Listas que rolam de lado mantêm o gesto delas (o JS também
+   desvia delas). */
+#app>main{touch-action:pan-y}
+#app>main.gesto-arrastando{will-change:transform,opacity}
+#app>main.gesto-voltando,#app>main.gesto-saindo{
+  transition:transform .19s cubic-bezier(.22,.9,.32,1),opacity .19s ease}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes gesto-entra-direita{from{opacity:0;transform:translateX(44px)}to{opacity:1;transform:none}}
+  @keyframes gesto-entra-esquerda{from{opacity:0;transform:translateX(-44px)}to{opacity:1;transform:none}}
+  #app>main.gesto-entra-direita{animation:gesto-entra-direita .27s cubic-bezier(.22,.9,.32,1) both}
+  #app>main.gesto-entra-esquerda{animation:gesto-entra-esquerda .27s cubic-bezier(.22,.9,.32,1) both}
+}
+/* dica da área vizinha enquanto o dedo arrasta */
+#gesto-dica{position:fixed;left:50%;bottom:96px;transform:translate(-50%,10px);
+  z-index:125;background:#17203A;color:#FFF6E9;border:2px solid #17203A;
+  border-radius:999px;padding:9px 20px;font-weight:900;font-size:15px;
+  box-shadow:4px 4px 0 rgba(23,32,58,.55);opacity:0;pointer-events:none;
+  transition:transform .18s ease}
+#gesto-dica.gesto-dica-visivel{transform:translate(-50%,0)}
+html[data-tema="noturno"] #gesto-dica{background:#FFC400;color:#17203A;
+  border-color:#FFC400;box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:reduce){
+  #app>main.gesto-voltando,#app>main.gesto-saindo{transition:none}
+  #app>main.gesto-entra-direita,#app>main.gesto-entra-esquerda{animation:none}
+  #gesto-dica{transition:none}
+}
+}
+@media print{#gesto-dica{display:none!important}}

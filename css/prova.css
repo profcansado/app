@@ -1,7 +1,7 @@
 /* Prova pronta + Correção rápida (2026-12-23)
    Folha no esquema das folhas do ENEM: neutra, sem marca, limpa —
    sempre frente e verso (uma folha A4, dois lados). */
-.prova-entrada{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 26px}
+.prova-entrada{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:0 0 26px}
 .prova-card-entrada{position:relative;display:block;text-decoration:none;color:var(--pq-tinta);
   border:var(--pq-borda);border-radius:24px;box-shadow:var(--pq-sombra);padding:24px;overflow:hidden;
   transition:transform .18s ease,box-shadow .18s ease}
@@ -14,6 +14,8 @@
 .prova-card-entrada p{margin:0;font-weight:600;max-width:34ch}
 .prova-card-prova{background:var(--pq-amarelo)}
 .prova-card-correcao{background:var(--pq-verde);color:#fff}
+.prova-card-notas{background:var(--pq-rosa);color:#17203A}
+.prova-card-notas .prova-selo{background:#fff;color:var(--pq-tinta)}
 .prova-selo{display:inline-block;background:var(--pq-tinta);color:var(--pq-creme);font-weight:800;
   font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 12px}
 .prova-card-correcao .prova-selo{background:#fff;color:var(--pq-tinta)}
@@ -133,6 +135,7 @@
 .prova-retomada{background:var(--pq-amarelo);border:var(--pq-borda);border-radius:18px;padding:16px 18px;
   font-weight:700;margin-top:16px;color:var(--pq-tinta)}
 
+/* ---------- ligação aula ↔ prova: conteúdo como centro ---------- */
 /* noturno: painéis acompanham, folha continua branca */
 html[data-tema="noturno"] .prova-painel,html[data-tema="noturno"] .prova-gabarito{
   background:#1C2138;color:#F2EFE6;border-color:#F2EFE6;box-shadow:6px 6px 0 rgba(0,0,0,.55)}

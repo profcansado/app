@@ -1,0 +1,200 @@
+/* Bloco de notas (Igor, 2026-12-27): galeria de capas tipo
+   Procreate + editor sempre salvo. Cores da casa, cor por turma
+   igual ao Meu horário. Impressão: folha neutra, sem marca,
+   branca em qualquer tema. */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* cores dos blocos (capa, lombo, chip de turma, bolinha) */
+.notas-cor-azul{--notas-cor:#1649C8;--notas-cor-txt:#fff}
+.notas-cor-vermelho{--notas-cor:#E63B2E;--notas-cor-txt:#fff}
+.notas-cor-amarelo{--notas-cor:#FFC400;--notas-cor-txt:#17203A}
+.notas-cor-verde{--notas-cor:#159A6C;--notas-cor-txt:#fff}
+.notas-cor-rosa{--notas-cor:#FF8FA3;--notas-cor-txt:#17203A}
+.notas-cor-roxo{--notas-cor:#7C3AED;--notas-cor-txt:#fff}
+
+/* ---------- atalho no topo: lápis ao lado do modo noturno ----------
+   (Igor, 2026-12-27: faixa amarela na home não agradou; o atalho
+   mora no topo, discreto, de qualquer tela — home limpa.) */
+.btn-notas{grid-area:notas;flex:0 0 auto;width:44px;height:44px;border:var(--pq-borda);
+  border-radius:11px;padding:0;background:#fff;color:var(--pq-tinta);
+  box-shadow:3px 3px 0 var(--pq-tinta);display:flex;align-items:center;
+  justify-content:center;text-decoration:none;transition:transform .15s ease}
+.btn-notas svg{width:20px;height:20px}
+.btn-notas:hover{background:var(--pq-amarelo)}
+.btn-notas:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.topbar-inner{grid-template-columns:auto minmax(180px,1fr) auto auto auto auto;
+  grid-template-areas:"brand search instalar notas tema sair" "nav nav nav nav nav nav"}
+@media(max-width:760px){
+  /* terceiro botão no topo: marca encolhe um pouco, sem cortar */
+  .brand{gap:8px}
+  .brand-name{font-size:11.5px;letter-spacing:0}
+  .topbar-inner{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:8px;
+    grid-template-areas:"brand notas tema sair" "search search search search"}
+  .topbar-home .topbar-inner{grid-template-areas:"brand notas tema sair"}
+}
+@media screen{
+  html[data-tema="noturno"] .btn-notas{background:#21273F;color:#FFC400;
+    box-shadow:3px 3px 0 rgba(0,0,0,.55)}
+  html[data-tema="noturno"] .btn-notas:hover{background:var(--pq-amarelo);color:#17203A}
+}
+@media print{ .btn-notas{display:none!important} }
+
+/* ---------- galeria de capas ---------- */
+.notas-galeria-topo{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 20px}
+.notas-novo-btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:var(--pq-verde);color:#fff;font-weight:900;font-size:16px;
+  border:var(--pq-borda);border-radius:999px;padding:13px 22px;min-height:50px;
+  box-shadow:4px 4px 0 var(--pq-tinta);transition:transform .15s ease,box-shadow .15s ease}
+.notas-novo-btn span{font-size:22px;line-height:1}
+.notas-novo-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pq-tinta)}
+.notas-novo-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.notas-novo-grande{font-size:18px;padding:16px 28px;min-height:56px}
+.notas-busca{flex:1 1 200px}
+.notas-busca input{width:100%;box-sizing:border-box;font:inherit;font-weight:700;
+  background:var(--pq-branco);color:var(--pq-tinta);border:var(--pq-borda);
+  border-radius:999px;padding:12px 18px;min-height:50px;outline:none}
+.notas-busca input:focus{box-shadow:4px 4px 0 var(--pq-tinta)}
+.notas-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
+  gap:18px;margin:0 0 30px}
+@media(max-width:520px){.notas-grade{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}}
+.notas-capa{position:relative;display:flex;flex-direction:column;text-decoration:none;
+  background:var(--pq-branco);color:var(--pq-tinta);border:var(--pq-borda);
+  border-radius:16px;box-shadow:5px 5px 0 var(--pq-tinta);overflow:hidden;
+  aspect-ratio:4/4.6;padding:0 0 0 14px;
+  transition:transform .16s ease,box-shadow .16s ease}
+.notas-capa:hover{transform:translate(-2px,-3px) rotate(-.4deg);box-shadow:8px 9px 0 var(--pq-tinta)}
+.notas-capa:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--pq-tinta)}
+.notas-capa-lombo{position:absolute;left:0;top:0;bottom:0;width:14px;
+  background:var(--notas-cor);border-right:2.5px solid var(--pq-tinta)}
+.notas-capa-corpo{display:flex;flex-direction:column;gap:8px;padding:16px 16px 10px;flex:1;min-height:0}
+.notas-capa-corpo b{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  font-size:18px;line-height:1.3;letter-spacing:-.3px;padding-bottom:2px;flex:0 0 auto;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.notas-capa-previa{font-size:13.5px;font-weight:600;line-height:1.5;opacity:.78;
+  white-space:pre-wrap;overflow:hidden;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;flex:0 1 auto;min-height:0}
+.notas-capa-vazia{font-style:italic;opacity:.55}
+.notas-capa-pe{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:10px 16px 14px;border-top:2px dashed rgba(23,32,58,.25)}
+.notas-capa-turma{background:var(--notas-cor);color:var(--notas-cor-txt);
+  font-weight:900;font-size:12px;border-radius:999px;padding:3px 10px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.notas-capa-pe small{font-weight:700;font-size:12px;opacity:.7}
+.notas-sem-resultado{font-weight:700;text-align:center;padding:26px 10px;opacity:.8}
+.notas-vazio{text-align:center;border:2.5px dashed var(--pq-tinta);border-radius:24px;
+  padding:44px 22px 48px;margin:0 0 30px;background:var(--pq-creme);color:var(--pq-tinta)}
+.notas-vazio-icone{display:inline-grid;place-items:center;width:72px;height:72px;
+  background:var(--pq-amarelo);border:var(--pq-borda);border-radius:20px;
+  font-size:34px;font-weight:900;box-shadow:5px 5px 0 var(--pq-tinta);
+  transform:rotate(-3deg);margin-bottom:16px}
+.notas-vazio h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:-.4px;margin:0 0 8px;font-size:26px}
+.notas-vazio p{font-weight:600;margin:0 auto 22px;max-width:42ch}
+
+/* ---------- editor ---------- */
+.notas-editor-topo{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.notas-voltar{font-weight:900;color:var(--pq-tinta);text-decoration:none;
+  padding:10px 4px;min-height:44px;display:inline-flex;align-items:center}
+.notas-voltar:hover{text-decoration:underline}
+.notas-salvo{font-weight:800;font-size:13.5px;color:#0F7A54;
+  background:rgba(21,154,108,.14);border-radius:999px;padding:6px 14px}
+.notas-salvo-erro{color:#B3261E;background:rgba(230,59,46,.14)}
+.notas-editor{position:relative;background:var(--pq-branco);color:var(--pq-tinta);
+  border:var(--pq-borda);border-radius:20px;box-shadow:var(--pq-sombra);
+  padding:20px 20px 16px 34px;margin:0 0 18px;overflow:hidden}
+.notas-editor-lombo{position:absolute;left:0;top:0;bottom:0;width:16px;
+  background:var(--notas-cor);border-right:2.5px solid var(--pq-tinta)}
+.notas-titulo{width:100%;box-sizing:border-box;font-family:'Archivo',Arial,sans-serif;
+  font-weight:900;font-size:clamp(24px,4.5vw,34px);letter-spacing:-.5px;line-height:1.1;
+  background:transparent;color:inherit;border:0;outline:none;padding:2px 0 8px}
+.notas-titulo::placeholder{opacity:.38}
+.notas-meta-linha{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;border-top:2px dashed rgba(23,32,58,.25);
+  border-bottom:2px dashed rgba(23,32,58,.25);padding:10px 0;margin:0 0 12px}
+.notas-turmas{display:flex;gap:7px;flex-wrap:wrap}
+.notas-chip{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;
+  background:transparent;color:inherit;border:2px solid var(--pq-tinta);
+  border-radius:999px;padding:7px 14px;min-height:38px;opacity:.75;
+  transition:opacity .15s ease,transform .15s ease}
+.notas-chip:hover{opacity:1}
+.notas-chip-ativa{opacity:1;background:var(--notas-cor,#17203A);
+  color:var(--notas-cor-txt,#FFF6E9);box-shadow:3px 3px 0 rgba(23,32,58,.5)}
+.notas-cores{display:flex;gap:8px;align-items:center}
+.notas-cor-bola{width:30px;height:30px;border-radius:50%;cursor:pointer;
+  background:var(--notas-cor);border:2.5px solid var(--pq-tinta);padding:0;
+  transition:transform .15s ease}
+.notas-cor-bola:hover{transform:scale(1.12)}
+.notas-cor-ativa{box-shadow:0 0 0 3px var(--pq-branco),0 0 0 6px var(--pq-tinta);transform:scale(1.1)}
+.notas-paginas{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.notas-pagina-aba{font:inherit;font-weight:800;font-size:14px;cursor:pointer;
+  background:var(--pq-creme);color:var(--pq-tinta);border:2px solid var(--pq-tinta);
+  border-radius:12px 12px 4px 4px;padding:9px 16px;min-height:42px;max-width:220px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notas-pagina-ativa{background:var(--notas-cor);color:var(--notas-cor-txt);
+  box-shadow:3px 3px 0 rgba(23,32,58,.5)}
+.notas-pagina-nova{font:inherit;font-weight:900;font-size:14px;cursor:pointer;
+  background:transparent;color:inherit;border:2px dashed var(--pq-tinta);
+  border-radius:12px 12px 4px 4px;padding:9px 16px;min-height:42px;opacity:.8}
+.notas-pagina-nova:hover{opacity:1;background:var(--pq-creme)}
+.notas-pagina-titulo{width:100%;box-sizing:border-box;font:inherit;font-weight:900;
+  font-size:17px;background:transparent;color:inherit;border:0;outline:none;
+  padding:4px 0 6px}
+.notas-pagina-titulo::placeholder{opacity:.4;font-weight:700}
+.notas-texto{width:100%;box-sizing:border-box;font:inherit;font-size:16.5px;
+  line-height:29px;background:transparent;color:inherit;border:0;outline:none;
+  resize:none;padding:4px 0;min-height:320px;border-radius:8px;
+  background-image:repeating-linear-gradient(transparent,transparent 28px,rgba(23,32,58,.09) 28px,rgba(23,32,58,.09) 29px);
+  background-position:0 7px;background-attachment:local}
+.notas-texto:focus{outline:2px solid var(--notas-cor);outline-offset:5px}
+.notas-texto::placeholder{opacity:.45}
+.notas-editor-pe{display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;border-top:2px dashed rgba(23,32,58,.25);padding-top:10px}
+.notas-palavras{font-weight:700;font-size:13px;opacity:.65}
+.notas-inserir{display:flex;gap:8px}
+.notas-mini{font:inherit;font-weight:800;font-size:13.5px;cursor:pointer;
+  background:var(--pq-creme);color:var(--pq-tinta);border:2px solid var(--pq-tinta);
+  border-radius:999px;padding:8px 15px;min-height:40px}
+.notas-mini:active{transform:translate(1px,1px)}
+.notas-acoes{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.notas-perigo{color:#B3261E}
+.notas-perigo-armado{background:#E63B2E!important;color:#fff!important}
+.notas-dica{font-weight:600;font-size:14px;opacity:.75;margin:0 0 30px;max-width:62ch}
+
+/* folha de imprimir: só existe no papel, neutra e sem marca */
+.notas-folha{display:none}
+
+/* ---------- modo noturno ---------- */
+@media screen{
+html[data-tema="noturno"] .notas-capa,
+html[data-tema="noturno"] .notas-editor{box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .notas-capa-pe,
+html[data-tema="noturno"] .notas-meta-linha,
+html[data-tema="noturno"] .notas-editor-pe{border-color:rgba(240,237,223,.25)}
+html[data-tema="noturno"] .notas-texto{
+  background-image:repeating-linear-gradient(transparent,transparent 28px,rgba(240,237,223,.1) 28px,rgba(240,237,223,.1) 29px);
+  background-position:0 7px}
+html[data-tema="noturno"] .notas-salvo{color:#5BD6A8;background:rgba(23,166,115,.18)}
+html[data-tema="noturno"] .notas-perigo{color:#FF8A7A}
+html[data-tema="noturno"] .notas-cor-ativa{box-shadow:0 0 0 3px #21273F,0 0 0 6px #F0EDDF}
+html[data-tema="noturno"] .notas-vazio{background:#191E33}
+}
+
+/* ---------- impressão: só a folha neutra do bloco ---------- */
+@media print{
+  .notas-tela{display:none!important}
+  .notas-folha{display:block;background:#fff;color:#17203A;
+    font-family:'Inter',Arial,sans-serif;padding:6mm 4mm}
+  .notas-folha h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+    font-size:24px;letter-spacing:-.4px;margin:0 0 4px}
+  .notas-folha-meta{font-weight:700;font-size:13px;color:#5A6484;margin:0 0 18px;
+    border-bottom:2.5px solid #17203A;padding-bottom:10px}
+  .notas-folha h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;
+    font-size:17px;margin:20px 0 6px}
+  .notas-folha-texto{white-space:pre-wrap;font-size:14.5px;line-height:1.75}
+}
+@media (prefers-reduced-motion:reduce){
+  .notas-capa,.notas-novo-btn,.btn-notas,.notas-cor-bola,.notas-chip{transition:none}
+  .notas-capa:hover,.notas-novo-btn:hover,.btn-notas:hover{transform:none}
+}

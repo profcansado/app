@@ -1,0 +1,203 @@
+/* Planejamento — o ano da matéria do professor (2026-12-23)
+   Espinha anual: conteúdos por período, BNCC discreta, prova no fim
+   de cada bloco. O app se modela pela área de quem usa. */
+.plano-cab{margin:6px 0 18px;color:var(--pq-tinta)}
+.plano-kicker{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:1.6px;font-size:12px;color:var(--plano-cor,#1649C8);margin:0 0 4px}
+.plano-cab h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.5px;line-height:1.02;font-size:clamp(30px,5vw,46px);margin:0 0 6px}
+.plano-cab p{margin:0;font-size:16.5px;font-weight:600;max-width:62ch}
+.plano-troca{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.plano-troca>span{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+.plano-chip{font:inherit;font-weight:800;cursor:pointer;background:var(--pq-branco);
+  color:var(--pq-tinta);border:var(--pq-borda);border-radius:999px;padding:9px 16px;
+  min-height:44px;transition:transform .15s ease,background .15s ease}
+.plano-chip:hover{transform:translateY(-1px)}
+.plano-chip:active{transform:translateY(1px)}
+.plano-chip[aria-pressed="true"]{background:var(--plano-cor,#1649C8);color:#fff}
+.plano-chip small{font-weight:700;opacity:.75}
+
+.plano-bloco{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:20px 22px;margin-bottom:22px;color:var(--pq-tinta);
+  animation:plano-entra .45s ease both}
+.plano-bloco-atual{background:var(--pq-amarelo)}
+@keyframes plano-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.plano-bloco-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.plano-bloco-cab h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:1.2px;font-size:14px;margin:0}
+.plano-bloco-estado{font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:12px}
+.plano-conteudos{list-style:none;margin:14px 0 0;padding:0}
+.plano-conteudo{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  font:inherit;background:none;border:0;border-top:2px solid rgba(23,32,58,.14);
+  padding:13px 2px;cursor:pointer;color:inherit;min-height:48px}
+.plano-conteudo:first-child{border-top:0}
+.plano-caixa{flex:0 0 auto;width:28px;height:28px;border:var(--pq-borda);border-radius:9px;
+  background:var(--pq-branco);display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:16px;line-height:1;transition:transform .15s ease,background .15s ease}
+.plano-conteudo:active .plano-caixa{transform:scale(.92)}
+.plano-feito .plano-caixa{background:var(--pq-verde);color:#fff}
+.plano-aqui .plano-caixa{background:var(--pq-tinta);color:var(--pq-amarelo)}
+.plano-conteudo-txt{flex:1}
+.plano-conteudo-txt b{display:block;font-size:17px;line-height:1.25}
+.plano-depois .plano-conteudo-txt b{opacity:.62}
+.plano-conteudo-txt small{display:block;font-weight:700;opacity:.72;margin-top:2px}
+.plano-aqui-tag{display:inline-block;background:var(--pq-tinta);color:var(--pq-amarelo);
+  font-weight:900;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px}
+.plano-prova-linha{display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  border-top:2px dashed rgba(23,32,58,.35);margin-top:6px;padding-top:16px;font-weight:700}
+.plano-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.plano-btn{font:inherit;font-weight:900;cursor:pointer;border:var(--pq-borda);border-radius:999px;
+  padding:13px 24px;min-height:48px;background:var(--pq-branco);color:var(--pq-tinta);
+  box-shadow:4px 4px 0 var(--pq-tinta);transition:transform .15s ease,box-shadow .15s ease;
+  text-decoration:none;display:inline-block}
+.plano-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pq-tinta)}
+.plano-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pq-tinta)}
+.plano-btn-vermelho{background:var(--pq-vermelho);color:#fff}
+.plano-btn-azul{background:var(--plano-cor,#1649C8);color:#fff}
+.plano-btn-sm{padding:9px 18px;min-height:44px;font-size:14px}
+.plano-nota{font-weight:600;opacity:.78;margin:14px 0 0;max-width:62ch}
+
+/* conteúdo aberto: aulas ligadas */
+.plano-detalhe{background:var(--pq-creme);border:2px dashed var(--pq-tinta);border-radius:18px;
+  padding:16px 18px;margin:4px 0 14px;animation:plano-entra .35s ease both}
+.plano-detalhe h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:.6px;font-size:15px;margin:0 0 8px}
+.plano-aulas{list-style:none;margin:0 0 12px;padding:0}
+.plano-aulas li{border-top:1.5px solid rgba(23,32,58,.16)}
+.plano-aulas li:first-child{border-top:0}
+.plano-aulas a{display:flex;gap:10px;align-items:baseline;padding:10px 2px;min-height:44px;
+  color:inherit;text-decoration:none;font-weight:700}
+.plano-aulas a:hover{text-decoration:underline}
+.plano-aula-n{font-family:'Archivo',Arial,sans-serif;font-weight:900;color:var(--plano-cor,#1649C8)}
+.plano-vazio{font-weight:600;margin:0 0 12px}
+
+/* escolha da matéria (primeira vez) */
+.plano-escolha{background:var(--pq-branco);border:var(--pq-borda);border-radius:24px;
+  box-shadow:var(--pq-sombra);padding:24px;margin-bottom:22px;color:var(--pq-tinta)}
+.plano-escolha h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:-.4px;margin:0 0 6px;font-size:clamp(22px,4vw,32px);line-height:1.05}
+.plano-escolha p{font-weight:600;margin:0 0 16px;max-width:56ch}
+.plano-materias{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.plano-materia-card{font:inherit;text-align:left;cursor:pointer;color:#fff;border:var(--pq-borda);
+  border-radius:20px;box-shadow:var(--pq-sombra);padding:18px;min-height:104px;
+  transition:transform .15s ease,box-shadow .15s ease}
+.plano-materia-card:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pq-tinta)}
+.plano-materia-card:active{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--pq-tinta)}
+.plano-materia-card b{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:-.3px;font-size:19px;line-height:1.1}
+.plano-materia-card small{font-weight:700;opacity:.85}
+
+/* origem da prova do período (tela do professor) */
+.plano-origem{background:var(--pq-creme);border:2px dashed var(--pq-tinta);border-radius:18px;
+  padding:16px 18px;margin:24px 0 0;color:var(--pq-tinta)}
+.plano-selo{display:inline-block;background:var(--pq-tinta);color:var(--pq-creme);font-weight:800;
+  font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.plano-origem p{font-weight:600;margin:8px 0 0}
+.plano-origem a{color:inherit}
+
+/* noturno: painéis acompanham, folha da prova continua branca */
+html[data-tema="noturno"] .plano-bloco,html[data-tema="noturno"] .plano-escolha{
+  background:#21273F;color:#F2EFE6;border-color:#F2EFE6;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .plano-bloco-atual{background:#8A6D00;color:#FFF7E0}
+html[data-tema="noturno"] .plano-conteudo{border-top-color:rgba(242,239,230,.2)}
+html[data-tema="noturno"] .plano-caixa{background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+html[data-tema="noturno"] .plano-feito .plano-caixa{background:#159A6C;color:#fff}
+html[data-tema="noturno"] .plano-aqui .plano-caixa{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .plano-aqui-tag{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .plano-chip{background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+html[data-tema="noturno"] .plano-chip[aria-pressed="true"]{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .plano-btn{background:#262C47;color:#F2EFE6;border-color:#F2EFE6;
+  box-shadow:4px 4px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .plano-btn-vermelho{background:#E63B2E;color:#fff}
+html[data-tema="noturno"] .plano-detalhe,html[data-tema="noturno"] .plano-origem{
+  background:#262C47;color:#F2EFE6;border-color:#FFC400}
+html[data-tema="noturno"] .plano-prova-linha{border-top-color:rgba(242,239,230,.4)}
+
+@media(prefers-reduced-motion:reduce){
+  .plano-bloco,.plano-detalhe{animation:none}
+  .plano-chip,.plano-btn,.plano-materia-card,.plano-caixa{transition:none}
+}
+@media print{
+  .plano-troca,.plano-acoes,.plano-prova-linha{display:none!important}
+}
+.plano-conteudo-btn{background:none;border:0;font:inherit;color:inherit;text-align:left;
+  cursor:pointer;padding:0;min-height:44px}
+.plano-marcar{font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.plano-marcar input{font:inherit;font-weight:700;border:var(--pq-borda);border-radius:12px;
+  padding:9px 12px;min-height:44px;background:var(--pq-branco);color:var(--pq-tinta)}
+html[data-tema="noturno"] .plano-marcar input{background:#262C47;color:#F2EFE6;border-color:#F2EFE6}
+.plano-modo{margin-top:12px}
+.plano-modo .plano-chip{padding:7px 14px;min-height:40px;font-size:14px}
+.plano-quinzena{list-style:none;margin-top:10px}
+.plano-quinzena>h3{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  letter-spacing:1.1px;font-size:13px;margin:14px 0 2px;color:var(--plano-cor,#1649C8)}
+.plano-bloco-atual .plano-quinzena>h3{color:var(--pq-tinta)}
+
+/* documento pra coordenação: folha neutra, modelo da escola */
+.plano-doc{margin:0 0 24px}
+.plano-doc-acoes{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.plano-doc-folha{background:#fff;color:#17203A;border:var(--pq-borda);border-radius:6px;
+  box-shadow:10px 10px 0 var(--pq-tinta);padding:28px;box-sizing:border-box}
+.plano-doc-folha h1{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:22px;margin:0 0 10px;letter-spacing:-.3px}
+.plano-doc-folha h2{font-family:'Archivo',Arial,sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:14px;letter-spacing:1px;margin:20px 0 8px}
+.plano-doc-meta{font-weight:600;margin:0 0 6px;line-height:1.6}
+.plano-doc-tabela{width:100%;border-collapse:collapse;font-size:13.5px}
+.plano-doc-tabela th,.plano-doc-tabela td{border:1.5px solid #17203A;padding:8px 10px;
+  text-align:left;vertical-align:top;line-height:1.45}
+.plano-doc-tabela th{background:#F2EFE6;font-family:'Archivo',Arial,sans-serif;
+  text-transform:uppercase;letter-spacing:.6px;font-size:11.5px}
+.plano-doc-folha p{line-height:1.55}
+@media print{
+  body.plano-imprimindo-doc .topbar,body.plano-imprimindo-doc .bottomnav,
+  body.plano-imprimindo-doc .footer,body.plano-imprimindo-doc .plano-doc-acoes{display:none!important}
+  body.plano-imprimindo-doc .wrap>*:not(#plano-doc){display:none!important}
+  body.plano-imprimindo-doc .wrap{padding:0;max-width:none}
+  body.plano-imprimindo-doc .plano-doc-folha{border:0;box-shadow:none;border-radius:0;padding:0}
+  @page{size:A4;margin:14mm}
+}
+.plano-doc-tabela-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plano-doc-tabela{min-width:600px}
+@media print{.plano-doc-tabela-wrap{overflow:visible}.plano-doc-tabela{min-width:0}}
+.plano-materia-card b{font-size:clamp(17px,5.2vw,23px);overflow-wrap:break-word;hyphens:auto}
+.plano-materia-card b{font-size:clamp(15px,4.4vw,20px);hyphens:none;overflow-wrap:normal}
+
+/* Copiar e colar: botão grande e colorido, impossível de não ver
+   (Igor, 2026-12-23: "tem que ficar facil para os professores") */
+.plano-btn-copiar{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+  font:inherit;cursor:pointer;border:var(--pq-borda);border-radius:20px;
+  background:var(--pq-verde,#159A6C);color:#fff;padding:16px 20px;min-height:72px;
+  box-shadow:6px 6px 0 var(--pq-tinta);margin:16px 0 4px;
+  transition:transform .15s ease,box-shadow .15s ease,background .2s ease}
+.plano-btn-copiar:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pq-tinta)}
+.plano-btn-copiar:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--pq-tinta)}
+/* Um botão grande só, o do período (Igor, 2026-12-25: "achei
+   muito os dois botoes"). O ano inteiro continua a um toque,
+   como link discreto no topo, sem competir com o período. */
+.plano-copiar-ano-linha{display:flex;justify-content:flex-end;margin:2px 0 16px}
+.plano-copiar-ano{font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;
+  background:none;border:0;color:var(--plano-cor,#1649C8);padding:10px 4px;
+  min-height:44px;text-decoration:underline;text-underline-offset:4px;
+  text-decoration-thickness:2px}
+.plano-copiar-ano:hover{opacity:.75}
+.plano-copiar-ano:focus-visible{outline:3px solid var(--plano-cor,#1649C8);
+  outline-offset:2px;border-radius:6px}
+.plano-copiar-ano.plano-copiado{color:var(--pq-verde,#159A6C);text-decoration:none}
+html[data-tema="noturno"] .plano-copiar-ano{color:#FFC400}
+html[data-tema="noturno"] .plano-copiar-ano.plano-copiado{color:#4ADE80}
+.plano-copiar-icone{flex:0 0 auto;width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:900;line-height:1}
+.plano-copiar-txt{flex:1;min-width:0}
+.plano-copiar-txt b{display:block;font-family:'Archivo',Arial,sans-serif;font-weight:900;
+  text-transform:uppercase;letter-spacing:.3px;font-size:clamp(17px,4.6vw,21px);line-height:1.12}
+.plano-copiar-txt small{display:block;font-weight:700;font-size:14px;opacity:.92;margin-top:3px}
+.plano-btn-copiar.plano-copiado{background:var(--pq-tinta);color:var(--pq-amarelo)}
+.plano-btn-copiar.plano-copiado .plano-copiar-icone{background:var(--pq-amarelo);color:var(--pq-tinta)}
+html[data-tema="noturno"] .plano-btn-copiar{border-color:#F2EFE6;box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .plano-btn-copiar.plano-copiado{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .plano-btn-copiar.plano-copiado .plano-copiar-icone{background:#17203A;color:#FFC400}
+@media(prefers-reduced-motion:reduce){.plano-btn-copiar{transition:none}}
+@media print{.plano-btn-copiar,.plano-copiar-ano-linha{display:none!important}}
