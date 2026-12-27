@@ -247,7 +247,7 @@
         <a class="mais-item m-verde" href="#/meu-horario">${NAV_ICONS.horario}<b>Meu horário</b><small>Sua grade da semana, toque e monte</small></a>
         <a class="mais-item m-azul" href="#/planejamento">${NAV_ICONS.planejamento}<b>Planejamento</b><small>O ano da sua matéria, conteúdo a conteúdo</small></a>
         <a class="mais-item m-amarelo" href="#/materias">${NAV_ICONS.materias}<b>Pack de Planejamentos</b><small>Aula pronta da sua matéria e do seu ano</small></a>
-        <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Cronômetro, medidor, grupos e gerador de prompt</small></a>
+        <a class="mais-item m-verde" href="#/ferramentas">${NAV_ICONS.ferramentas}<b>Ferramentas</b><small>Prova, parecer, notas e ferramentas de sala</small></a>
         <a class="mais-item m-amarelo" href="#/notas">${NAV_ICONS.notas}<b>Bloco de notas</b><small>Anote e fica salvo sozinho</small></a>
         <a class="mais-item m-amarelo" href="#/imprimiveis">${NAV_ICONS.extras}<b>Imprimíveis</b><small>Caça-palavras, cruzadas, bingo e flashcards</small></a>
         <a class="mais-item m-azul" href="#/plano-bimestre">${NAV_ICONS.biblioteca}<b>Plano do Bimestre</b><small>Semana a semana, do acervo</small></a>
@@ -1821,7 +1821,7 @@
     if (r === "nivel") { app.innerHTML = viewNivel(a); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materias") { app.innerHTML = viewMaterias(); bindMaterias(); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "materia") { app.innerHTML = viewMateria(a); bindChrome(); window.scrollTo(0, 0); return; }
-    if (r === "prompts") { location.hash = "#/ferramentas?prompt=1"; return; }
+    if (r === "prompts") { location.hash = "#/ferramentas/prompt"; return; }
     if (r === "ano") { app.innerHTML = viewAno(a, b); bindChrome(); window.scrollTo(0, 0); return; }
     if (r === "volume" || r === "aula") {
       app.innerHTML = viewLoading(); bindChrome();
@@ -1865,13 +1865,23 @@
       else if (r === "biblioteca") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewBiblioteca(query) + "</main>" + footer(); PackParque.bindBiblioteca(query); }
       else if (r === "texto") { app.innerHTML = topbar("biblioteca") + '<main class="wrap">' + PackParque.viewTexto(a, query) + "</main>" + footer(); PackParque.bindTexto(a); }
       else {
-        app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas() + promptSectionHTML() + "</main>" + footer();
-        PackParque.bindFerramentas(); bindPrompts();
-        bindChrome();
-        if (query.get("prompt")) {
-          const alvo = document.getElementById("gerador-prompt");
-          if (alvo) { alvo.scrollIntoView(); return; }
+        // Ferramentas em blocos enumerados (Igor, 16:19): a grade
+        // mora em #/ferramentas e cada ferramenta tem sua página.
+        const ferramenta = query.get("prompt") ? "prompt" : a;
+        if (ferramenta === "prompt") {
+          const lista = PackParque.FERRAMENTAS || [];
+          const i = lista.findIndex(f => f.id === "prompt");
+          const cab = `<div class="pq ferr-pagina"><div class="ferr-pagina-cab">
+            <a class="ferr-voltar" href="#/ferramentas">← Ferramentas</a>
+            <div class="pq-cab ferr-cab"><h1><span class="ferr-cab-num" aria-hidden="true">${i + 1}</span> Gerador de prompt</h1>
+            <p>Três passos e o prompt sai pronto para colar no Gemini gratuito, sem pagar nada.</p></div></div>`;
+          app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + cab + promptSectionHTML() + "</div></main>" + footer();
+          bindPrompts();
+        } else {
+          app.innerHTML = topbar("ferramentas") + '<main class="wrap">' + PackParque.viewFerramentas(ferramenta) + "</main>" + footer();
+          PackParque.bindFerramentas();
         }
+        bindChrome();
         window.scrollTo(0, 0); return;
       }
       bindChrome(); window.scrollTo(0, 0); return;

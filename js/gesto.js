@@ -26,7 +26,7 @@
     "meu-horario": 2, semana: 2,
     planejamento: 3,
     ferramentas: 4, dinamicas: 4, prova: 4, correcao: 4,
-    imprimiveis: 4, "plano-bimestre": 4, notas: 4,
+    imprimiveis: 4, "plano-bimestre": 4, notas: 4, parecer: 4,
     enem: 5,
     biblioteca: 6, texto: 6,
     extras: 7, extra: 7

@@ -84,7 +84,12 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
                 id: a.id, nome: String(a.nome),
                 nota: Math.max(0, Math.min(10, Number(a.nota) || 0)),
                 variacao: Number(a.variacao) || 0,
-                textoEditado: typeof a.textoEditado === "string" ? a.textoEditado : ""
+                textoEditado: typeof a.textoEditado === "string" ? a.textoEditado : "",
+                // chips que direcionam o texto (Igor, 16:17)
+                direcoes: window.PackParecer
+                  ? window.PackParecer.direcoesValidas(a.direcoes) : {},
+                focos: window.PackParecer
+                  ? window.PackParecer.focosValidos(a.focos) : []
               };
             }),
           atualizado: Number(r.atualizado) || Date.now()
@@ -122,12 +127,47 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
     if (a.textoEditado) return a.textoEditado;
     return window.PackParecer.gerarParecer({
       nome: a.nome, nota: a.nota, materia: r.materia, ano: r.ano,
-      periodo: nomePeriodo(r), conteudos: conteudosDoPeriodo(r)
-    }, a.id + "|" + a.variacao + "|" + r.materia + "|" + nomePeriodo(r));
+      periodo: nomePeriodo(r), conteudos: conteudosDoPeriodo(r),
+      direcoes: a.direcoes || {}, focos: a.focos || []
+    }, a.id + "|" + a.variacao + "|" + r.materia + "|" + nomePeriodo(r) +
+      "|" + JSON.stringify(a.direcoes || {}) + "|" + (a.focos || []).join(","));
   }
   function cabecalhoAluno(r, a) {
     return a.nome + (r.turma ? " — " + r.turma : "") + " · " + r.materia +
       " · " + r.ano + " · " + nomePeriodo(r);
+  }
+
+  // ---------- chips que direcionam o texto (Igor, 16:17) ----------
+  // Toque gira a leitura da dimensão: forte → em desenvolvimento →
+  // pede apoio → desmarca. Rápido, sem formulário pesado.
+  var CICLO_DIRECAO = ["", "forte", "desenvolvimento", "apoio"];
+  function proximoEstado(estado) {
+    var i = CICLO_DIRECAO.indexOf(estado || "");
+    return CICLO_DIRECAO[(i + 1) % CICLO_DIRECAO.length];
+  }
+  var SIMBOLO_ESTADO = { forte: "✓", desenvolvimento: "◐", apoio: "!" };
+  function chipDimensao(dim, estado, atributo) {
+    var P = window.PackParecer;
+    var rotuloEstado = estado === "misto" ? "variado na turma"
+      : estado ? P.ESTADOS_DIRECAO[estado].toLowerCase() : "";
+    return '<button type="button" class="parecer-dim' +
+      (estado ? " parecer-dim-" + estado : "") + '" ' + atributo +
+      ' data-dim="' + dim.id + '" aria-pressed="' + !!estado + '"' +
+      ' aria-label="' + esc(dim.rotulo) + (rotuloEstado ? ": " + rotuloEstado : "") +
+      '. Toque para marcar forte, em desenvolvimento ou pede apoio.">' +
+      (estado && SIMBOLO_ESTADO[estado]
+        ? '<span aria-hidden="true">' + SIMBOLO_ESTADO[estado] + "</span> " : "") +
+      esc(dim.rotulo) +
+      (rotuloEstado ? ' <small>· ' + esc(rotuloEstado) + "</small>" : "") +
+      "</button>";
+  }
+  function estadoComumTurma(r, dimId) {
+    if (!r.alunos.length) return "";
+    var primeiro = (r.alunos[0].direcoes || {})[dimId] || "";
+    var todosIguais = r.alunos.every(function (a) {
+      return ((a.direcoes || {})[dimId] || "") === primeiro;
+    });
+    return todosIguais ? primeiro : "misto";
   }
 
   // ---------- tela ----------
@@ -165,6 +205,20 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         '" data-parecer-nota aria-label="Leitura de ' + esc(a.nome) + ' de 0 a 10">' +
         '<button type="button" class="parecer-passo" data-parecer-passo="0.5" aria-label="Aumentar">+</button>' +
         '<output class="parecer-nota-num" aria-hidden="true">' + String(a.nota).replace(".", ",") + "</output></div>" +
+        '<div class="parecer-direcoes" role="group" aria-label="Direcionar o parecer de ' + esc(a.nome) + '">' +
+        '<span class="parecer-direcoes-rotulo">Direcionar o texto <small>toque para marcar: ✓ forte · ◐ em desenvolvimento · ! pede apoio</small></span>' +
+        '<div class="parecer-dims">' +
+        P.DIMENSOES.map(function (dim) {
+          return chipDimensao(dim, (a.direcoes || {})[dim.id] || "", "data-parecer-dim");
+        }).join("") + "</div>" +
+        '<div class="parecer-focos">' +
+        '<span class="parecer-focos-rotulo">Foco do texto:</span>' +
+        P.FOCOS.map(function (foco) {
+          var ativo = (a.focos || []).indexOf(foco.id) >= 0;
+          return '<button type="button" class="parecer-chip parecer-foco' +
+            (ativo ? " ativo" : "") + '" data-parecer-foco="' + foco.id +
+            '" aria-pressed="' + ativo + '">' + esc(foco.rotulo) + "</button>";
+        }).join("") + "</div></div>" +
         '<label class="sr-only" for="texto-' + esc(a.id) + '">Parecer de ' + esc(a.nome) + "</label>" +
         '<textarea class="parecer-texto" id="texto-' + esc(a.id) + '" rows="7" data-parecer-texto>' +
         esc(textoDoAluno(r, a)) + "</textarea>" +
@@ -227,6 +281,14 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
           '<button type="button" class="pq-btn pq-btn-verde" id="parecer-copiar-todos">Copiar todos os pareceres</button>' +
           '<button type="button" class="pq-btn" id="parecer-imprimir">Imprimir folha neutra</button>' +
           "</div>" +
+          '<details class="parecer-painel parecer-turma-toda">' +
+          "<summary>Direcionar a turma toda de uma vez</summary>" +
+          '<p class="parecer-dica">Toque numa dimensão para marcar a turma inteira ' +
+          "(✓ forte · ◐ em desenvolvimento · ! pede apoio). Depois ajuste cada estudante no cartão dele.</p>" +
+          '<div class="parecer-dims">' +
+          P.DIMENSOES.map(function (dim) {
+            return chipDimensao(dim, estadoComumTurma(r, dim.id), "data-parecer-dim-turma");
+          }).join("") + "</div></details>" +
           '<section class="parecer-lista" aria-label="Pareceres da turma">' + alunosHTML + "</section>" +
           '<section class="parecer-painel parecer-conselho" aria-label="Resumo para o conselho de classe">' +
           "<h2>Resumo para o conselho de classe</h2>" +
@@ -298,6 +360,25 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
         atualizar(function (d, r) { r.periodo = Number(b.getAttribute("data-parecer-periodo")); });
       });
     });
+    // turma toda de uma vez; ajuste individual fica no cartão
+    raiz.querySelectorAll("[data-parecer-dim-turma]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dimId = b.getAttribute("data-dim");
+        atualizar(function (d, r) {
+          var comum = estadoComumTurma(r, dimId);
+          var proximo = proximoEstado(comum === "misto" ? "" : comum);
+          r.alunos.forEach(function (a) {
+            a.direcoes = a.direcoes || {};
+            if (proximo) a.direcoes[dimId] = proximo;
+            else delete a.direcoes[dimId];
+            a.textoEditado = "";
+          });
+        });
+        // reabrir o painel para seguir marcando sem caçar o botão
+        var painel = document.querySelector(".parecer-turma-toda");
+        if (painel) painel.open = true;
+      });
+    });
     var form = document.getElementById("parecer-add");
     if (form) form.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -307,7 +388,8 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       if (!nome) { nomeEl.focus(); return; }
       var nota = Math.max(0, Math.min(10, Number(notaEl.value) || 0));
       atualizar(function (d, r) {
-        r.alunos.push({ id: uid(), nome: nome, nota: nota, variacao: 0, textoEditado: "" });
+        r.alunos.push({ id: uid(), nome: nome, nota: nota, variacao: 0,
+          textoEditado: "", direcoes: {}, focos: [] });
       });
       var novoNome = document.getElementById("parecer-nome");
       if (novoNome) novoNome.focus();
@@ -333,6 +415,34 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       card.querySelectorAll("[data-parecer-passo]").forEach(function (b) {
         b.addEventListener("click", function () {
           aplicarNota((Number(range.value) || 0) + Number(b.getAttribute("data-parecer-passo")));
+        });
+      });
+      // chips socioemocionais: toque gira forte → desenvolvimento → apoio
+      card.querySelectorAll("[data-parecer-dim]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var dimId = b.getAttribute("data-dim");
+          atualizar(function (d, r) {
+            var a = r.alunos.find(function (x) { return x.id === id; });
+            if (!a) return;
+            a.direcoes = a.direcoes || {};
+            var proximo = proximoEstado(a.direcoes[dimId] || "");
+            if (proximo) a.direcoes[dimId] = proximo;
+            else delete a.direcoes[dimId];
+            a.textoEditado = "";
+          });
+        });
+      });
+      card.querySelectorAll("[data-parecer-foco]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var focoId = b.getAttribute("data-parecer-foco");
+          atualizar(function (d, r) {
+            var a = r.alunos.find(function (x) { return x.id === id; });
+            if (!a) return;
+            a.focos = a.focos || [];
+            var i = a.focos.indexOf(focoId);
+            if (i >= 0) a.focos.splice(i, 1); else a.focos.push(focoId);
+            a.textoEditado = "";
+          });
         });
       });
       if (texto) texto.addEventListener("input", function () {
@@ -404,6 +514,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
   window.PackParecerView = {
     LS: LS, ler: ler, gravar: gravar, normalizar: normalizar,
     registroAtual: registroAtual, nomePeriodo: nomePeriodo,
-    conteudosDoPeriodo: conteudosDoPeriodo, textoDoAluno: textoDoAluno
+    conteudosDoPeriodo: conteudosDoPeriodo, textoDoAluno: textoDoAluno,
+    proximoEstado: proximoEstado, estadoComumTurma: estadoComumTurma
   };
 })();

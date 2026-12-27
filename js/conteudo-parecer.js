@@ -387,6 +387,159 @@ window.PackParecer = (function () {
   AVANCOS = AVANCOS.concat(AVANCOS_EXTRA);
   AVANCOS2 = AVANCOS2.concat(AVANCOS2_EXTRA);
 
+  // ---------- direções do professor (chips clicáveis) ----------
+  // Igor, 2026-12-27 16:17: opções para o professor direcionar o
+  // texto clicando — dimensões socioemocionais com leitura simples
+  // por toque (forte / em desenvolvimento / pede apoio) e focos do
+  // texto. O motor usa os chips para escolher evidências e tom das
+  // 4 partes, mantendo escala invisível, variedade e sem rótulos:
+  // o texto descreve o que se observa, nunca carimba o estudante.
+  var ESTADOS_DIRECAO = {
+    forte: "Forte", desenvolvimento: "Em desenvolvimento", apoio: "Pede apoio"
+  };
+  var DIMENSOES = [
+    { id: "convivencia", rotulo: "Convivência",
+      forte: [
+        "Na convivência, {nome} escuta os colegas, respeita combinados e ajuda a resolver conflitos conversando.",
+        "{nome} convive bem com a turma: divide materiais, espera a vez e acolhe quem chega novo.",
+        "Merece registro a forma como {nome} se relaciona com o grupo, com respeito e disposição para cooperar."],
+      desenvolvimento: [
+        "Na convivência, {nome} vem aprendendo a escutar antes de responder e a respeitar os combinados da turma.",
+        "{nome} está desenvolvendo a convivência em grupo, participando mais das atividades coletivas do que no início."],
+      apoio: [
+        "Na convivência, ainda pede apoio aprender a resolver divergências conversando, sem se afastar nem elevar o tom.",
+        "A meta na convivência é respeitar combinados e a vez dos colegas, com mediação próxima no começo.",
+        "Vale apoiar {nome} nas situações de grupo, combinando antes como participar e como pedir a palavra."] },
+    { id: "autonomia", rotulo: "Autonomia",
+      forte: [
+        "Na autonomia, {nome} organiza materiais, inicia as tarefas sem esperar comando e revisa o que fez.",
+        "{nome} demonstra autonomia crescente: planeja o tempo, cuida dos pertences e busca soluções antes de pedir ajuda.",
+        "É visível a autonomia de {nome} na rotina — sabe o que fazer, faz e confere o resultado."],
+      desenvolvimento: [
+        "Na autonomia, {nome} vem ganhando independência: já inicia atividades conhecidas com pouca mediação.",
+        "{nome} está desenvolvendo autonomia na organização dos materiais e no cuidado com os registros."],
+      apoio: [
+        "Na autonomia, ainda pede apoio iniciar e concluir tarefas sem mediação constante, em passos combinados.",
+        "A meta na autonomia é organizar materiais e rotina com apoio decrescente, celebrando cada passo dado sozinho.",
+        "Vale apoiar {nome} com combinados visuais e tarefas curtas, para construir independência aos poucos."] },
+    { id: "participacao", rotulo: "Participação",
+      forte: [
+        "Na participação, {nome} contribui nas rodas e discussões trazendo exemplos e perguntas pertinentes.",
+        "{nome} participa com constância: levanta a mão, compartilha ideias e se envolve nas propostas coletivas.",
+        "A participação de {nome} enriquece a turma, com intervenções respeitosas e bem fundamentadas."],
+      desenvolvimento: [
+        "Na participação, {nome} vem se soltando: já compartilha ideias em duplas e, aos poucos, com a turma toda.",
+        "{nome} está desenvolvendo a participação oral, respondendo quando convidado e arriscando mais do que no início."],
+      apoio: [
+        "Na participação, ainda pede apoio ganhar confiança para falar em grupo, começando por duplas e pequenos grupos.",
+        "A meta na participação é contribuir ao menos uma vez por aula, oralmente ou por escrito, com convite acolhedor.",
+        "Vale apoiar {nome} com perguntas preparadas e tempo para pensar antes de responder à turma."] },
+    { id: "persistencia", rotulo: "Persistência",
+      forte: [
+        "Na persistência, {nome} não desiste diante do erro: revisa, tenta outro caminho e conclui o que começou.",
+        "{nome} demonstra persistência admirável, sustentando o esforço mesmo nas tarefas mais exigentes.",
+        "Diante de desafios, {nome} mantém a calma, pede ajuda pontual e segue até terminar."],
+      desenvolvimento: [
+        "Na persistência, {nome} vem aprendendo a não abandonar a tarefa na primeira dificuldade.",
+        "{nome} está desenvolvendo persistência: já revisa respostas e tenta novamente com mais frequência."],
+      apoio: [
+        "Na persistência, ainda pede apoio sustentar o esforço quando a tarefa aperta, com metas curtas e pausas combinadas.",
+        "A meta na persistência é concluir atividades em etapas, reconhecendo cada parte vencida.",
+        "Vale apoiar {nome} dividindo tarefas longas em passos pequenos, com retorno frequente sobre o avanço."] },
+    { id: "organizacao", rotulo: "Organização",
+      forte: [
+        "Na organização, {nome} mantém caderno, materiais e prazos em ordem, o que sustenta o bom desempenho.",
+        "{nome} é organizado com registros e entregas, e isso aparece na qualidade do que produz.",
+        "A organização de {nome} — agenda, materiais, revisão — é um ponto forte do percurso."],
+      desenvolvimento: [
+        "Na organização, {nome} vem melhorando registros e prazos, com menos esquecimentos do que no início.",
+        "{nome} está desenvolvendo organização: já usa a agenda e confere o material com mais regularidade."],
+      apoio: [
+        "Na organização, ainda pede apoio cuidar de materiais, registros e prazos, com conferência diária combinada.",
+        "A meta na organização é trazer o material completo e registrar as tarefas, criando hábito com apoio da família.",
+        "Vale apoiar {nome} com uma rotina simples de conferência da mochila e da agenda, sempre no mesmo horário."] },
+    { id: "colegas", rotulo: "Relação com colegas",
+      forte: [
+        "Na relação com os colegas, {nome} é parceiro: ajuda quem tem dificuldade e celebra as conquistas dos outros.",
+        "{nome} se relaciona bem com os colegas, sendo procurado para trabalhos em grupo pela postura colaborativa.",
+        "Merece registro o cuidado de {nome} com os colegas, incluindo quem costuma ficar de fora."],
+      desenvolvimento: [
+        "Na relação com os colegas, {nome} vem ampliando o círculo e trabalhando melhor em duplas variadas.",
+        "{nome} está desenvolvendo a parceria com colegas, dividindo tarefas com mais equilíbrio."],
+      apoio: [
+        "Na relação com os colegas, ainda pede apoio ampliar vínculos e trabalhar com duplas diferentes das habituais.",
+        "A meta na relação com colegas é participar de trabalhos em grupo cumprindo a parte combinada.",
+        "Vale apoiar {nome} em atividades cooperativas planejadas, com papéis claros para cada um."] },
+    { id: "expressao", rotulo: "Expressão e criatividade",
+      forte: [
+        "Na expressão, {nome} cria com originalidade e comunica ideias por fala, escrita, desenho ou corpo com segurança.",
+        "{nome} demonstra criatividade nas produções, arriscando soluções próprias e bem justificadas.",
+        "A expressividade de {nome} enriquece as aulas: imagina, propõe e sustenta o que cria."],
+      desenvolvimento: [
+        "Na expressão, {nome} vem arriscando mais nas produções, soltando ideias que antes guardava.",
+        "{nome} está desenvolvendo a criatividade, experimentando materiais e formas novas de se expressar."],
+      apoio: [
+        "Na expressão, ainda pede apoio ganhar confiança para criar e mostrar o que produz, sem medo do julgamento.",
+        "A meta na expressão é experimentar linguagens variadas e compartilhar ao menos uma produção por período.",
+        "Vale apoiar {nome} valorizando o processo criativo e oferecendo escolhas de como se expressar."] },
+    { id: "responsabilidade", rotulo: "Responsabilidade",
+      forte: [
+        "Na responsabilidade, {nome} cumpre combinados, prazos e tarefas assumidas sem precisar ser cobrado.",
+        "{nome} demonstra responsabilidade com a própria aprendizagem e com os compromissos da turma.",
+        "É confiável a postura de {nome}: o que combina, cumpre — e avisa quando algo sai do planejado."],
+      desenvolvimento: [
+        "Na responsabilidade, {nome} vem cumprindo prazos e combinados com mais constância do que no início.",
+        "{nome} está desenvolvendo responsabilidade pelas entregas, assumindo as consequências dos esquecimentos."],
+      apoio: [
+        "Na responsabilidade, ainda pede apoio cumprir prazos e combinados, com acompanhamento próximo e metas semanais.",
+        "A meta na responsabilidade é entregar as tarefas no prazo combinado, com conferência da família no começo.",
+        "Vale apoiar {nome} com combinados claros e poucos de cada vez, reconhecendo cada cumprimento."] }
+  ];
+  var FOCOS = [
+    { id: "avanco", rotulo: "Destacar avanço" },
+    { id: "familia", rotulo: "Pedir apoio da família" },
+    { id: "meta", rotulo: "Meta do próximo período" }
+  ];
+  var FOCO_AVANCO = [
+    "Vale destacar, com todas as letras, o quanto {nome} avançou neste período — é um percurso para reconhecer e celebrar.",
+    "Se um ponto merece destaque, é o avanço de {nome}: o que hoje faz com segurança, no início pedia muito apoio.",
+    "O avanço de {nome} neste período é evidente e merece ser reconhecido pela escola e pela família.",
+    "Destaca-se o progresso de {nome}, percebido nas produções, na participação e na confiança com que enfrenta o novo.",
+    "Entre tantos registros, fica o principal: {nome} avançou de verdade neste período, passo a passo.",
+    "É justo destacar a evolução de {nome}, fruto de esforço próprio e do acompanhamento recebido."
+  ];
+  var FOCO_FAMILIA = [
+    "Encaminhamentos: contamos com a família para acompanhar de perto — conferir agenda e caderno, conversar sobre a escola e manter rotina de estudo e descanso.",
+    "Pedimos o apoio da família neste momento: presença nas conversas da escola, acompanhamento das tarefas e incentivo diário fazem diferença real para {nome}.",
+    "Combinado com a família: acompanhar entregas e prazos, garantir horário de estudo em casa e nos procurar sempre que algo preocupar.",
+    "Para avançarmos juntos, a família pode ajudar conferindo o material, perguntando o que foi aprendido no dia e valorizando cada conquista de {nome}.",
+    "Encaminhamento: reunião com a família para alinharmos rotina, acompanhamento e metas — a parceria de casa é decisiva neste percurso.",
+    "Contamos com a família como parceira: rotina, presença e incentivo em casa sustentam o que a escola constrói com {nome}."
+  ];
+  var FOCO_META = [
+    "Meta para o próximo período: consolidar o que foi construído e avançar com a mesma constância, em passos combinados.",
+    "Para o próximo período, a meta é transformar o avanço de agora em hábito, mantendo rotina e revisão do próprio trabalho.",
+    "Meta do próximo período: ganhar ainda mais autonomia e segurança, enfrentando os conteúdos novos com o repertório já construído.",
+    "No próximo período, perseguiremos uma meta clara: constância nas entregas e profundidade crescente nas produções.",
+    "Meta para o próximo período: seguir avançando no ritmo de {nome}, com metas curtas, verificáveis e celebradas.",
+    "Para o próximo período, fica a meta de manter o progresso e cuidar dos pontos que ainda pedem apoio, sem perder a confiança."
+  ];
+
+  function direcoesValidas(direcoes) {
+    var limpas = {};
+    if (!direcoes || typeof direcoes !== "object") return limpas;
+    DIMENSOES.forEach(function (dim) {
+      var estado = direcoes[dim.id];
+      if (ESTADOS_DIRECAO[estado]) limpas[dim.id] = estado;
+    });
+    return limpas;
+  }
+  function focosValidos(focos) {
+    if (!Array.isArray(focos)) return [];
+    return FOCOS.map(function (f) { return f.id; })
+      .filter(function (id) { return focos.indexOf(id) >= 0; });
+  }
+
   // ---------- gerador com semente ----------
   function hash(s) {
     var h = 2166136261; s = String(s || "");
@@ -446,9 +599,52 @@ window.PackParecer = (function () {
     var avanco = preencher(escolher(rand, AVANCOS));
     if (conteudosFrase && avanco.indexOf(conteudos[0].titulo.toLowerCase()) < 0)
       avanco = "No período, trabalhamos " + conteudosFrase.replace(/^ — | —$/g, "") + ". " + avanco;
-    var p2 = avanco + " " + preencher(escolher(rand, AVANCOS2));
-    var p3 = preencher(escolher(rand, APOIO[f]));
-    var p4 = preencher(escolher(rand, ENCAMINHAMENTOS[f]));
+    // direções do professor: chips socioemocionais + focos do texto
+    var direcoes = direcoesValidas(ctx.direcoes);
+    var focos = focosValidos(ctx.focos);
+    var marcadas = DIMENSOES.filter(function (dim) { return direcoes[dim.id]; });
+    var positivas = marcadas.filter(function (dim) { return direcoes[dim.id] !== "apoio"; });
+    var pedemApoio = marcadas.filter(function (dim) { return direcoes[dim.id] === "apoio"; });
+    function embaralhar(lista) {
+      var copia = lista.slice();
+      for (var k = copia.length - 1; k > 0; k--) {
+        var m = Math.floor(rand() * (k + 1)); var t = copia[k]; copia[k] = copia[m]; copia[m] = t;
+      }
+      return copia;
+    }
+    // parte 2: evidências das dimensões marcadas entram no lugar da
+    // evidência genérica — o texto fala do que o professor marcou
+    var frasesP2 = [avanco];
+    if (positivas.length) {
+      // forte primeiro, sem esconder o que está em desenvolvimento
+      var ordenadas = embaralhar(positivas).sort(function (a, b) {
+        return (direcoes[a.id] === "forte" ? 0 : 1) - (direcoes[b.id] === "forte" ? 0 : 1);
+      });
+      ordenadas.slice(0, 2).forEach(function (dim) {
+        frasesP2.push(preencher(escolher(rand, dim[direcoes[dim.id]])));
+      });
+    } else {
+      frasesP2.push(preencher(escolher(rand, AVANCOS2)));
+    }
+    if (focos.indexOf("avanco") >= 0)
+      frasesP2.push(preencher(escolher(rand, FOCO_AVANCO)));
+    var p2 = frasesP2.join(" ");
+    // parte 3: dimensões que pedem apoio viram a meta, sem rótulo
+    var frasesP3 = [];
+    if (pedemApoio.length) {
+      embaralhar(pedemApoio).slice(0, 2).forEach(function (dim) {
+        frasesP3.push(preencher(escolher(rand, dim.apoio)));
+      });
+    } else {
+      frasesP3.push(preencher(escolher(rand, APOIO[f])));
+    }
+    if (focos.indexOf("meta") >= 0)
+      frasesP3.push(preencher(escolher(rand, FOCO_META)));
+    var p3 = frasesP3.join(" ");
+    // parte 4: foco família convoca a parceria de casa com todas as letras
+    var p4 = focos.indexOf("familia") >= 0
+      ? preencher(escolher(rand, FOCO_FAMILIA))
+      : preencher(escolher(rand, ENCAMINHAMENTOS[f]));
     return [p1, p2, p3, p4].join("\n\n");
   }
 
@@ -471,6 +667,24 @@ window.PackParecer = (function () {
         linhas.push(ROTULO_FAIXA[f] + " (" + grupo.length + "): " +
           grupo.map(function (a) { return a.nome; }).join(", ") + ".");
     });
+    // socioemocional marcado nos chips: o conselho enxerga a turma
+    var apoioSocio = [], forteSocio = [];
+    DIMENSOES.forEach(function (dim) {
+      var pedem = comNota.filter(function (a) {
+        return direcoesValidas(a.direcoes)[dim.id] === "apoio";
+      });
+      if (pedem.length) apoioSocio.push(dim.rotulo.toLowerCase() + " (" +
+        pedem.map(function (a) { return primeiroNome(a.nome); }).join(", ") + ")");
+      var fortes = comNota.filter(function (a) {
+        return direcoesValidas(a.direcoes)[dim.id] === "forte";
+      });
+      if (fortes.length) forteSocio.push(dim.rotulo.toLowerCase() + " (" +
+        fortes.map(function (a) { return primeiroNome(a.nome); }).join(", ") + ")");
+    });
+    if (forteSocio.length)
+      linhas.push("Socioemocional, pontos fortes marcados: " + forteSocio.join("; ") + ".");
+    if (apoioSocio.length)
+      linhas.push("Socioemocional, pede apoio: " + apoioSocio.join("; ") + ".");
     var cuidar = comNota.filter(function (a) { return faixa(a.nota) === "atencao" || faixa(a.nota) === "apoio"; });
     if (cuidar.length)
       linhas.push("Encaminhamentos sugeridos: conversa com as famílias de " +
@@ -485,6 +699,10 @@ window.PackParecer = (function () {
     faixa: faixa, ROTULO_FAIXA: ROTULO_FAIXA, MATERIAS: MATERIAS, ANOS: ANOS,
     HABILIDADES: HABILIDADES, gerarParecer: gerarParecer, resumoConselho: resumoConselho,
     primeiroNome: primeiroNome,
-    _banco: { PARTIDA: PARTIDA, AVANCOS: AVANCOS, AVANCOS2: AVANCOS2, APOIO: APOIO, ENCAMINHAMENTOS: ENCAMINHAMENTOS }
+    DIMENSOES: DIMENSOES, ESTADOS_DIRECAO: ESTADOS_DIRECAO, FOCOS: FOCOS,
+    direcoesValidas: direcoesValidas, focosValidos: focosValidos,
+    _banco: { PARTIDA: PARTIDA, AVANCOS: AVANCOS, AVANCOS2: AVANCOS2, APOIO: APOIO,
+      ENCAMINHAMENTOS: ENCAMINHAMENTOS, FOCO_AVANCO: FOCO_AVANCO,
+      FOCO_FAMILIA: FOCO_FAMILIA, FOCO_META: FOCO_META }
   };
 })();

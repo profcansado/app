@@ -363,7 +363,7 @@
         <p>Poesia, texto de 1 página e leituras ilustradas de arte e patrimônio regional.</p></a>
       <a class="pq-mundo pq-m-verde" href="#/ferramentas"><span class="pq-mundo-num" aria-hidden="true">4</span>
         <span class="pq-mundo-tag">Usar na hora</span><h3>Ferramentas da Sala</h3>
-        <p>Cronômetro, sorteador, barulho, grupos e gerador de prompt.</p></a>
+        <p>Prova pronta, parecer, notas, dinâmicas e ferramentas de sala.</p></a>
       <a class="pq-mundo pq-m-rosa" href="#/enem"><span class="pq-mundo-num" aria-hidden="true">5</span>
         <span class="pq-mundo-tag">Reta final</span><h3>Terra do ENEM</h3>
         <p>Temas, simulado e redações nota 1000.</p></a>
@@ -919,79 +919,68 @@
   }
 
   // ---------- Ferramentas da Sala ----------
-  function viewFerramentas() {
-    return `<div class="pq">
-      <div class="pq-cab"><h1>Ferramentas <span class="pq-marcado">da Sala</span></h1>
-      <p>Para usar na hora da aula, projetando ou no celular: dinâmicas, tempo, sorteio, barulho, grupos sem papelzinho perdido — e o gerador de prompt com IA gratuita, logo abaixo.</p></div>
-      <nav class="prova-entrada" aria-label="Prova pronta, correção rápida, bloco de notas e conselho e parecer">
-        <a class="prova-card-entrada prova-card-prova" href="#/prova">
-          <span class="prova-num" aria-hidden="true">1</span>
-          <span class="prova-selo">Novo · frente e verso</span>
-          <h2>Prova pronta</h2>
-          <p>Ano, matéria e conteúdo em poucos toques. Folha neutra, cartão-resposta e gabarito comentado só na sua tela.</p>
-        </a>
-        <a class="prova-card-entrada prova-card-correcao" href="#/correcao">
-          <span class="prova-num" aria-hidden="true">2</span>
-          <span class="prova-selo">Novo · por toque</span>
-          <h2>Correção rápida</h2>
-          <p>Toque na letra que o aluno marcou: nota na hora e mapa de erros da turma com retomada sugerida.</p>
-        </a>
-        <a class="prova-card-entrada prova-card-notas" href="#/notas">
-          <span class="prova-num" aria-hidden="true">3</span>
-          <span class="prova-selo">Novo · sempre salvo</span>
-          <h2>Bloco de notas</h2>
-          <p>Um bloco para cada turma ou reunião, com páginas dentro. Escreveu, guardou — sem botão salvar.</p>
-        </a>
-        <a class="prova-card-entrada prova-card-parecer" href="#/parecer">
-          <span class="prova-num" aria-hidden="true">4</span>
-          <span class="prova-selo">Novo · fim de período</span>
-          <h2>Conselho e parecer</h2>
-          <p>Sua leitura de cada estudante vira parecer descritivo pronto, com base na BNCC. O número é só seu.</p>
-        </a>
-      </nav>
-      <section class="pq-dinamicas-destaque" aria-label="Dinâmicas">
-        <div class="pq-dd-texto">
-          <span class="pq-dd-selo">Turma agitada?</span>
-          <h2>Terra das <span class="pq-dd-marcado">Dinâmicas</span></h2>
-          <p>Atividade lúdica para qualquer situação e tempo: escolha pela situação da turma e aplique agora.</p>
-          <div class="pq-dd-acoes">
-            <a class="pq-btn pq-btn-vermelho" href="#/dinamicas">Ver todas as dinâmicas</a>
-            <a class="pq-chip" href="#/dinamicas?situacao=agitada">Turma agitada</a>
-            <a class="pq-chip" href="#/dinamicas?situacao=sobrou-tempo">Sobraram 10 minutos</a>
-            <a class="pq-chip" href="#/dinamicas?situacao=sem-material">Sem material</a>
-          </div>
-        </div>
-        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
-      </section>
-      <section class="pq-dinamicas-destaque" aria-label="Imprimíveis e plano do bimestre" style="margin-top:18px">
-        <div class="pq-dd-texto">
-          <span class="pq-dd-selo">Novo · papel na mão do aluno</span>
-          <h2>Imprimíveis <span class="pq-dd-marcado">da revisão</span></h2>
-          <p>Cole as palavras do conteúdo e saia com caça-palavras, palavras cruzadas, bingo ou flashcards prontos para imprimir, com gabarito.</p>
-          <div class="pq-dd-acoes">
-            <a class="pq-btn pq-btn-vermelho" href="#/imprimiveis">Criar imprimível</a>
-            <a class="pq-chip" href="#/imprimiveis?tipo=caca">Caça-palavras</a>
-            <a class="pq-chip" href="#/imprimiveis?tipo=cruzadas">Cruzadas</a>
-            <a class="pq-chip" href="#/imprimiveis?tipo=bingo">Bingo</a>
-            <a class="pq-chip" href="#/imprimiveis?tipo=flash">Flashcards</a>
-          </div>
-        </div>
-        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
-      </section>
-      <section class="pq-dinamicas-destaque" aria-label="Plano do bimestre" style="margin-top:18px">
-        <div class="pq-dd-texto">
-          <span class="pq-dd-selo">Novo · semana a semana</span>
-          <h2>Plano do <span class="pq-dd-marcado">Bimestre</span></h2>
-          <p>Escolha matéria e ano e o app monta o bimestre com aulas reais do acervo — você troca, remove, reordena, salva e imprime a tabela.</p>
-          <div class="pq-dd-acoes">
-            <a class="pq-btn pq-btn-azul" href="#/plano-bimestre">Montar meu plano</a>
-          </div>
-        </div>
-        <div class="pq-dd-formas" aria-hidden="true"><span class="pq-dd-circ"></span><span class="pq-dd-meio"></span><span class="pq-dd-barra"></span></div>
-      </section>
-      ${mapaSalaHTML()}
-      <div class="pq-ferramentas">
-        <section class="pq-painel pq-ferramenta" aria-label="Cronômetro">
+  // Igor, 2026-12-27 16:19: tudo em blocos enumerados 1, 2, 3...;
+  // tocar entra na página da ferramenta. Grade Gestalt: cor +
+  // número gigante + título + frase de solução, sem contagem de
+  // acervo. No celular, dois blocos por linha e transição fluida.
+  const FERRAMENTAS = [
+    { id: "prova", titulo: "Prova pronta", selo: "Frente e verso",
+      frase: "Folha neutra frente e verso, gabarito só na sua tela.",
+      href: "#/prova", cor: "prova-card-prova" },
+    { id: "correcao", titulo: "Correção rápida", selo: "Por toque",
+      frase: "Nota na hora e mapa de erros da turma, por toque.",
+      href: "#/correcao", cor: "prova-card-correcao" },
+    { id: "notas", titulo: "Bloco de notas", selo: "Sempre salvo",
+      frase: "Um bloco por turma. Escreveu, guardou — sem salvar.",
+      href: "#/notas", cor: "prova-card-notas" },
+    { id: "parecer", titulo: "Conselho e parecer", selo: "Fim de período",
+      frase: "Parecer descritivo pronto, com base na BNCC.",
+      href: "#/parecer", cor: "prova-card-parecer" },
+    { id: "dinamicas", titulo: "Dinâmicas", selo: "Turma agitada?",
+      frase: "Atividade lúdica para a situação da turma, agora.",
+      href: "#/dinamicas", cor: "ferr-card-vermelho" },
+    { id: "imprimiveis", titulo: "Imprimíveis da revisão", selo: "Papel na mão do aluno",
+      frase: "Caça-palavras, cruzadas, bingo e flashcards com gabarito.",
+      href: "#/imprimiveis", cor: "ferr-card-azul" },
+    { id: "plano-bimestre", titulo: "Plano do Bimestre", selo: "Semana a semana",
+      frase: "O bimestre montado com aulas prontas, semana a semana.",
+      href: "#/plano-bimestre", cor: "ferr-card-laranja" },
+    { id: "mapa", titulo: "Mapa da sala", selo: "Imprime em PDF",
+      frase: "Cada aluno na sua carteira, pronto para imprimir.",
+      href: "#/ferramentas/mapa", cor: "ferr-card-turquesa" },
+    { id: "cronometro", titulo: "Cronômetro", selo: "Projetável",
+      frase: "Tempo da atividade visível para a turma toda.",
+      href: "#/ferramentas/cronometro", cor: "ferr-card-amarelo-claro" },
+    { id: "sorteador", titulo: "Sorteador", selo: "Sem papelzinho",
+      frase: "Nome ou número sorteado sem papelzinho perdido.",
+      href: "#/ferramentas/sorteador", cor: "ferr-card-rosa-claro" },
+    { id: "barulho", titulo: "Medidor de barulho", selo: "Em decibéis",
+      frase: "O barulho da sala em decibéis, na tela.",
+      href: "#/ferramentas/barulho", cor: "ferr-card-verde-claro" },
+    { id: "grupos", titulo: "Formador de grupos", selo: "Turma dividida",
+      frase: "Cole a lista e receba os grupos prontos.",
+      href: "#/ferramentas/grupos", cor: "ferr-card-lilas" },
+    { id: "prompt", titulo: "Gerador de prompt", selo: "IA gratuita",
+      frase: "Prompt pronto para colar no Gemini gratuito.",
+      href: "#/ferramentas/prompt", cor: "ferr-card-indigo" }
+  ];
+  function blocoFerramenta(f, i) {
+    return `<a class="prova-card-entrada ferr-bloco ${f.cor}" href="${f.href}">
+          <span class="prova-num" aria-hidden="true">${i + 1}</span>
+          <span class="prova-selo">${f.selo}</span>
+          <h2>${f.titulo}</h2>
+          <p>${f.frase}</p>
+          <span class="ferr-entrar" aria-hidden="true">Entrar →</span>
+        </a>`;
+  }
+  function cabecalhoFerramenta(f, i) {
+    return `<div class="ferr-pagina-cab">
+      <a class="ferr-voltar" href="#/ferramentas">← Ferramentas</a>
+      <div class="pq-cab ferr-cab"><h1><span class="ferr-cab-num" aria-hidden="true">${i + 1}</span> ${f.titulo}</h1>
+      <p>${f.frase}</p></div></div>`;
+  }
+  function painelCronometro() {
+    return `<section class="pq-painel pq-ferramenta" aria-label="Cronômetro">
           <h2>Cronômetro</h2><p class="pq-painel-sub">Tempo da atividade, visível para a turma toda.</p>
           <div class="pq-timer-num" id="pq-timer-num">05:00</div>
           <div class="pq-barra"><i id="pq-timer-barra"></i></div>
@@ -1004,9 +993,10 @@
             <button class="pq-btn" id="pq-timer-reset">Zerar</button>
             <button class="pq-btn btn-projetor" id="pq-projetor-timer">⛶ Projetor</button>
           </div>
-        </section>
-
-        <section class="pq-painel pq-ferramenta" aria-label="Sorteador">
+        </section>`;
+  }
+  function painelSorteador() {
+    return `<section class="pq-painel pq-ferramenta" aria-label="Sorteador">
           <h2>Sorteador</h2><p class="pq-painel-sub">Um nome ou número por linha. Sorteia sem repetir se você marcar.</p>
           <label class="pq-rotulo" for="pq-sorteio-lista">Nomes ou números</label><textarea class="pq-textarea" id="pq-sorteio-lista" placeholder="Ana&#10;Bruno&#10;Carla&#10;…ou números: 1, 2, 3"></textarea>
           <div class="pq-resultado" id="pq-sorteio-resultado" aria-live="polite">?</div>
@@ -1014,9 +1004,10 @@
             <button class="pq-btn pq-btn-vermelho" id="pq-sortear">Sortear</button>
             <label style="font-weight:700;align-self:center"><input type="checkbox" id="pq-sortear-remover" checked> tirar o sorteado</label>
           </div>
-        </section>
-
-        <section class="pq-painel pq-ferramenta" aria-label="Medidor de Barulho">
+        </section>`;
+  }
+  function painelBarulho() {
+    return `<section class="pq-painel pq-ferramenta" aria-label="Medidor de Barulho">
           <h2>Medidor de Barulho</h2><p class="pq-painel-sub">Ligue o microfone e mostre pra turma, em decibéis, o tamanho do barulho da sala.</p>
           <div class="pq-db-num" id="pq-db-num" aria-hidden="true"><span class="pq-db-traco">—</span><small> dB</small></div>
           <p class="pq-db-comp" id="pq-db-comp" aria-live="polite">Ligue o microfone e descubra: a turma está mais para biblioteca ou para aspirador de pó?</p>
@@ -1036,9 +1027,10 @@
             <summary>Como funciona a medição</summary>
             <p>Medição <b>aproximada</b>, feita neste aparelho: nada é gravado nem enviado, e não é instrumento calibrado. Para comparar: ~40 dB biblioteca · ~60 dB conversa normal · ~70 dB aspirador de pó · ~80–85 dB trânsito pesado. A escala é logarítmica: +10 dB ≈ o dobro do barulho percebido. Valores típicos em dBA (CDC/NIOSH e OMS) — <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener">fonte</a>.</p>
           </details>
-        </section>
-
-        <section class="pq-painel pq-ferramenta" aria-label="Formador de grupos">
+        </section>`;
+  }
+  function painelGrupos() {
+    return `<section class="pq-painel pq-ferramenta" aria-label="Formador de grupos">
           <h2>Formador de grupos</h2><p class="pq-painel-sub">Cole a lista da turma e escolha o tamanho do grupo.</p>
           <label class="pq-rotulo" for="pq-grupos-lista">Lista da turma</label><textarea class="pq-textarea" id="pq-grupos-lista" placeholder="Um nome por linha"></textarea>
           <div class="pq-form-linha" style="margin-top:10px">
@@ -1052,8 +1044,27 @@
             <button class="pq-btn" id="pq-grupos-copiar" disabled>Copiar grupos</button>
           </div>
           <div class="pq-grupos-saida" id="pq-grupos-saida"></div>
-        </section>
-      </div>
+        </section>`;
+  }
+  const PAINEIS_FERRAMENTA = {
+    mapa: () => mapaSalaHTML(),
+    cronometro: painelCronometro,
+    sorteador: painelSorteador,
+    barulho: painelBarulho,
+    grupos: painelGrupos
+  };
+  function viewFerramentas(ferramenta) {
+    const i = FERRAMENTAS.findIndex(f => f.id === ferramenta);
+    if (i >= 0 && PAINEIS_FERRAMENTA[ferramenta]) {
+      return `<div class="pq ferr-pagina">` + cabecalhoFerramenta(FERRAMENTAS[i], i) +
+        PAINEIS_FERRAMENTA[ferramenta]() + `</div>`;
+    }
+    return `<div class="pq">
+      <div class="pq-cab"><h1>Ferramentas <span class="pq-marcado">da Sala</span></h1>
+      <p>Tudo em blocos: toque numa ferramenta e entre direto nela — para usar na hora da aula, projetando ou no celular.</p></div>
+      <nav class="prova-entrada ferr-grade" aria-label="Ferramentas da sala">
+        ${FERRAMENTAS.map(blocoFerramenta).join("")}
+      </nav>
     </div>`;
   }
   function embaralha(lista) {
@@ -1686,7 +1697,7 @@
     viewDinamicas, bindDinamicas,
     viewBiblioteca, bindBiblioteca,
     viewTexto, bindTexto,
-    viewFerramentas, bindFerramentas,
+    viewFerramentas, bindFerramentas, FERRAMENTAS,
     pararFerramentas, buscarParque, filtrarBusca, todosParque, sugestoesBusca, comparativoDb
   };
 })();
