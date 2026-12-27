@@ -201,3 +201,15 @@ html[data-tema="noturno"] .plano-btn-copiar.plano-copiado{background:#FFC400;col
 html[data-tema="noturno"] .plano-btn-copiar.plano-copiado .plano-copiar-icone{background:#17203A;color:#FFC400}
 @media(prefers-reduced-motion:reduce){.plano-btn-copiar{transition:none}}
 @media print{.plano-btn-copiar,.plano-copiar-ano-linha{display:none!important}}
+
+/* Menu de turmas e planejamentos: sempre ali, poucos cliques */
+.plano-menu-turmas{border:var(--pq-borda);border-radius:18px;background:var(--pq-branco);
+  padding:16px 18px;margin:0 0 18px;box-shadow:5px 5px 0 var(--pq-tinta)}
+.plano-menu-turmas h2{margin:0 0 10px;font-size:19px}
+.plano-nova-turma{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.plano-nova-turma label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:13px}
+.plano-nova-turma input,.plano-nova-turma select{font:inherit;font-weight:700;min-height:44px;
+  border:var(--pq-borda);border-radius:12px;padding:8px 12px;background:var(--pq-branco);color:inherit}
+html[data-tema="noturno"] .plano-menu-turmas{background:#262C47;border-color:#F2EFE6;box-shadow:5px 5px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .plano-nova-turma input,html[data-tema="noturno"] .plano-nova-turma select{background:#1B2038;border-color:#F2EFE6}
+@media print{.plano-menu-turmas{display:none!important}}
