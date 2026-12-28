@@ -231,7 +231,7 @@ window.PACK_VIEWS = window.PACK_VIEWS || {};
       <div class="plano-cab">
         <p class="plano-kicker">Planejamento</p>
         <h1>Monte o seu ano</h1>
-        <p>Cada professor é de uma área. Escolha a sua matéria e o ano da turma —
+        <p>Escolha a sua matéria e o ano da turma —
         o planejamento anual se monta a partir daí, com os conteúdos, as aulas
         prontas e a prova de cada período ligados.</p>
       </div>
