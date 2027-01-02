@@ -1,0 +1,140 @@
+/* Podcast Professor Cansado no app (Igor, 2027-01-02). Player
+   colorido no padrão aprovado no blog: cartão creme, borda tinta,
+   sombra dura, cor viva por episódio. Só tela; impressão sem player. */
+@media screen{
+.podcast{max-width:860px;margin:0 auto}
+.podcast-hero{display:flex;gap:26px;align-items:center;margin:6px 0 20px}
+.podcast-hero-txt{flex:1 1 0;min-width:0}
+.podcast-kicker{font-weight:900;letter-spacing:2px;text-transform:uppercase;
+  font-size:12.5px;color:#E63B2E;margin:0 0 8px}
+.podcast-hero h1{font-family:Archivo,Inter,sans-serif;font-weight:900;
+  font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 12px;
+  color:var(--pq-tinta,#17203A);overflow-wrap:break-word}
+.podcast-azul{color:#1649C8}
+.podcast-marcado{background:#FFC400;padding:0 10px;border-radius:10px;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.podcast-sub{font-size:16.5px;line-height:1.55;font-weight:600;margin:0;
+  color:var(--pq-tinta,#17203A)}
+.podcast-capa{flex:0 0 auto;width:min(300px,38vw);height:auto;border:3px solid #17203A;
+  border-radius:18px;box-shadow:7px 7px 0 #17203A;background:#fff}
+@media(max-width:640px){
+  .podcast-hero{flex-direction:column;align-items:flex-start;gap:16px}
+  .podcast-capa{width:min(260px,72vw)}
+}
+
+.podcast-continuar{display:flex;gap:14px;align-items:center;width:100%;
+  box-sizing:border-box;text-align:left;cursor:pointer;margin:0 0 18px;
+  background:#159A6C;color:#FFF6E9;border:3px solid #17203A;border-radius:18px;
+  box-shadow:6px 6px 0 #17203A;padding:14px 18px;font:inherit;
+  transition:transform .15s ease,box-shadow .15s ease}
+.podcast-continuar:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #17203A}
+.podcast-continuar-play{flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+  background:#FFF6E9;color:#159A6C;border:3px solid #17203A;display:flex;
+  align-items:center;justify-content:center;font-size:20px}
+.podcast-continuar-txt{flex:1 1 0;min-width:0}
+.podcast-continuar-txt b{display:block;font-size:19px;font-weight:900}
+.podcast-continuar-txt small{display:block;font-weight:700;opacity:.92;
+  overflow-wrap:break-word}
+
+.podcast-player{background:#FFF6E9;border:3px solid #17203A;border-radius:22px;
+  box-shadow:8px 8px 0 #17203A;overflow:hidden;margin-bottom:18px}
+.podcast-player-topo{background:#17203A;color:#FFC400;font-weight:900;
+  letter-spacing:2px;font-size:12px;padding:11px 18px}
+.podcast-lcd{margin:16px;background:#fff;border:3px solid #17203A;border-radius:16px;
+  padding:16px;box-shadow:5px 5px 0 #E63B2E}
+.podcast-cor-amarelo .podcast-lcd{box-shadow:5px 5px 0 #FFC400}
+.podcast-cor-azul .podcast-lcd{box-shadow:5px 5px 0 #1649C8}
+.podcast-cor-verde .podcast-lcd{box-shadow:5px 5px 0 #159A6C}
+.podcast-cor-rosa .podcast-lcd{box-shadow:5px 5px 0 #FF8FA3}
+.podcast-agora{font-size:clamp(18px,4.6vw,22px);font-weight:900;color:#17203A;
+  line-height:1.25;overflow-wrap:break-word}
+.podcast-erro{margin-top:8px;font-weight:800;color:#B42318}
+.podcast-tempos{display:flex;justify-content:space-between;color:#1649C8;
+  font-weight:900;margin-top:10px;font-variant-numeric:tabular-nums}
+.podcast-barra{width:100%;accent-color:#E63B2E;cursor:pointer;margin-top:8px;
+  height:28px;touch-action:pan-y}
+.podcast-cor-amarelo .podcast-barra{accent-color:#E8A800}
+.podcast-cor-azul .podcast-barra{accent-color:#1649C8}
+.podcast-cor-verde .podcast-barra{accent-color:#159A6C}
+.podcast-cor-rosa .podcast-barra{accent-color:#E55A7A}
+.podcast-botoes{display:flex;gap:10px;align-items:center;justify-content:center;
+  padding:0 16px 18px;flex-wrap:wrap}
+.podcast-btn{border:3px solid #17203A;color:#17203A;border-radius:999px;
+  min-width:52px;min-height:52px;padding:10px 16px;font-weight:900;cursor:pointer;
+  box-shadow:3px 3px 0 #17203A;font-size:15px;background:#FFC400;font:inherit;
+  transition:transform .12s ease,box-shadow .12s ease}
+.podcast-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #17203A}
+.podcast-play{background:#E63B2E;color:#FFF6E9;font-size:21px;padding:13px 30px;
+  min-width:84px;min-height:60px}
+.podcast-cor-amarelo .podcast-play{background:#FFC400;color:#17203A}
+.podcast-cor-azul .podcast-play{background:#1649C8;color:#FFF6E9}
+.podcast-cor-verde .podcast-play{background:#159A6C;color:#FFF6E9}
+.podcast-cor-rosa .podcast-play{background:#FF8FA3;color:#17203A}
+.podcast-btn-ant{background:#FF8FA3}
+.podcast-btn-prox{background:#159A6C;color:#FFF6E9}
+.podcast-btn-vel{background:#1649C8;color:#FFF6E9}
+
+.podcast-lista{list-style:none;margin:0;padding:0 14px 16px}
+.podcast-faixa{display:flex;gap:12px;align-items:center;padding:13px;
+  border:3px solid #17203A;border-radius:16px;margin-top:11px;background:#fff;
+  color:#17203A;box-shadow:4px 4px 0 #E63B2E;transition:transform .12s ease}
+.podcast-faixa.podcast-cor-amarelo{box-shadow:4px 4px 0 #FFC400}
+.podcast-faixa.podcast-cor-azul{box-shadow:4px 4px 0 #1649C8}
+.podcast-faixa.podcast-cor-verde{box-shadow:4px 4px 0 #159A6C}
+.podcast-faixa.podcast-cor-rosa{box-shadow:4px 4px 0 #FF8FA3}
+.podcast-faixa.ativa{background:#17203A;color:#FFF6E9}
+.podcast-num{flex:0 0 auto;font-weight:900;background:#FFC400;color:#17203A;
+  border:2px solid #17203A;border-radius:999px;padding:5px 11px;font-size:14px}
+.podcast-nome{flex:1 1 0;min-width:0;font-weight:800;font-size:16.5px;
+  line-height:1.3;overflow-wrap:break-word}
+.podcast-nome small{display:block;font-weight:600;opacity:.78;font-size:14px;
+  margin-top:2px}
+.podcast-progresso{display:block;height:6px;border-radius:99px;background:#E7E2D2;
+  margin-top:8px;overflow:hidden}
+.podcast-progresso i{display:block;height:100%;background:#159A6C;border-radius:99px}
+.podcast-dur{flex:0 0 auto;font-weight:900;color:#1649C8;font-size:14.5px;
+  font-variant-numeric:tabular-nums}
+.podcast-faixa.ativa .podcast-dur{color:#FFC400}
+.podcast-faixa-play{flex:0 0 auto;width:52px;height:52px;border-radius:50%;
+  border:3px solid #17203A;background:#E63B2E;color:#FFF6E9;font-size:17px;
+  cursor:pointer;box-shadow:3px 3px 0 #17203A;font:inherit;
+  transition:transform .12s ease,box-shadow .12s ease}
+.podcast-faixa.podcast-cor-amarelo .podcast-faixa-play{background:#FFC400;color:#17203A}
+.podcast-faixa.podcast-cor-azul .podcast-faixa-play{background:#1649C8}
+.podcast-faixa.podcast-cor-verde .podcast-faixa-play{background:#159A6C}
+.podcast-faixa.podcast-cor-rosa .podcast-faixa-play{background:#FF8FA3;color:#17203A}
+.podcast-faixa-play:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #17203A}
+@media(max-width:420px){
+  .podcast-faixa{gap:9px;padding:11px}
+  .podcast-num{padding:4px 8px;font-size:12.5px}
+  .podcast-nome{font-size:15.5px}
+  .podcast-dur{font-size:13px}
+  .podcast-faixa-play{width:46px;height:46px}
+  .podcast-btn{min-width:48px;padding:9px 12px}
+}
+.podcast-rodape{font-weight:600;line-height:1.55;color:var(--pq-tinta,#17203A)}
+
+html[data-tema="noturno"] .podcast-hero h1,
+html[data-tema="noturno"] .podcast-sub,
+html[data-tema="noturno"] .podcast-rodape{color:#F0EDDF}
+html[data-tema="noturno"] .podcast-azul{color:#8FB0FF}
+html[data-tema="noturno"] .podcast-marcado{color:#17203A}
+html[data-tema="noturno"] .podcast-capa{border-color:#4A5484;
+  box-shadow:7px 7px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .podcast-player{background:#191E33;
+  border-color:#4A5484;box-shadow:8px 8px 0 rgba(0,0,0,.55)}
+html[data-tema="noturno"] .podcast-lcd{background:#21273F;border-color:#4A5484}
+html[data-tema="noturno"] .podcast-agora{color:#F0EDDF}
+html[data-tema="noturno"] .podcast-tempos{color:#8FB0FF}
+html[data-tema="noturno"] .podcast-faixa{background:#21273F;color:#F0EDDF;
+  border-color:#4A5484}
+html[data-tema="noturno"] .podcast-faixa.ativa{background:#FFC400;color:#17203A}
+html[data-tema="noturno"] .podcast-faixa.ativa .podcast-dur{color:#1649C8}
+html[data-tema="noturno"] .podcast-dur{color:#8FB0FF}
+html[data-tema="noturno"] .podcast-progresso{background:#323B63}
+html[data-tema="noturno"] .podcast-continuar{border-color:#4A5484;
+  box-shadow:6px 6px 0 rgba(0,0,0,.55)}
+}
+@media print{
+  .podcast-player,.podcast-continuar,.podcast-capa{display:none}
+}
